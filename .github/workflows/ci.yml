@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Skill and decks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Skill format (Agent Skills specification)
+        run: npx --yes skills-ref@0.1.5 validate .
+
+      - name: Static check of every deck
+        run: |
+          for deck in assets/template.html examples/*/*.html; do
+            echo "::group::$deck"
+            python -I scripts/check_deck.py "$deck" || exit 1
+            echo "::endgroup::"
+          done
+
+      - name: Repository check (frontmatter, links, line endings, versions, manifests)
+        run: python -I .github/scripts/check_repo.py
+
+      - name: Layout walk of every deck in a headless browser
+        run: |
+          pip install --quiet playwright
+          python -m playwright install --with-deps --only-shell chromium
+          for deck in assets/template.html examples/*/*.html; do
+            echo "::group::$deck"
+            python scripts/walk_headless.py "$deck" --timeout 240 || exit 1
+            echo "::endgroup::"
+          done

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "chalkboard-slides",
+  "owner": {
+    "name": "khanhbq56",
+    "url": "https://github.com/khanhbq56"
+  },
+  "description": "The chalkboard-slides skill, installable as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "chalkboard-slides",
+      "source": "./",
+      "description": "Hand-drawn chalkboard-style HTML slide decks that draw themselves: one key press per beat, one self-contained file.",
+      "category": "productivity",
+      "tags": ["slides", "presentation", "html", "svg", "diagrams"]
+    }
+  ]
+}

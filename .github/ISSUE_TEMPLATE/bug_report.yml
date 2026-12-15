@@ -1,0 +1,42 @@
+name: Bug report
+description: A deck renders wrong, a check reports something untrue, or a script fails.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: deck
+    attributes:
+      label: The deck
+      description: Paste the smallest deck file (or the slide) that shows the problem, or attach it.
+      render: html
+    validations:
+      required: false
+  - type: textarea
+    id: output
+    attributes:
+      label: Output of the checks
+      description: The output of `python -I scripts/check_deck.py deck.html` and of `python scripts/walk_headless.py deck.html`.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and operating system
+      description: For example "Claude Code 2.1, Windows 11" or "Codex, macOS 15".
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the skill
+      description: The tag you installed, or the commit.
+    validations:
+      required: false

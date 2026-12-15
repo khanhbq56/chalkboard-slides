@@ -1,0 +1,7 @@
+# Every text file is stored and checked out with LF, whatever the platform: the deck and its
+# checkers take a carriage return as a problem.
+* text=auto eol=lf
+
+*.gif binary
+*.png binary
+*.webp binary

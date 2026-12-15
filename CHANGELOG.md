@@ -1,0 +1,32 @@
+# Changelog
+
+Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
+
+## [1.0.0] - 2026-12-15
+
+First public release. The skill was extracted from a 20-slide technical talk built with an agent
+and reviewed over many rounds; the design rules are those rounds.
+
+### Added
+
+- The workflow in `SKILL.md`: research, outline and approval, build, verify, deliver and lock,
+  and the speaking script on request.
+- `references/design-rules.md`: titles, the order of the talk, what goes on one slide, beats,
+  diagrams, numbers and sources, special slides, language, review rounds, the speaking script, and
+  the checklist before handover.
+- `references/patterns.md`: seven kinds of slide, each tied to a sample slide of the template.
+- `references/library.md`: the drawing library of the template, its colours and type sizes, and
+  the height budget of a slide.
+- `references/testing.md`: the checks, and how to run them.
+- `assets/template.html`: a seven-slide sample deck with the engine and the drawing library.
+- `assets/script-template.md`: the skeleton of the speaking script.
+- `scripts/check_deck.py`, the static check; `scripts/deck_check.js`, which walks a deck in a
+  browser; `scripts/check_script.py`, a speaking script against its deck; `scripts/browser_walk.mjs`,
+  which drives the ZCode in-app browser.
+- `scripts/walk_headless.py`: the same walk in a headless browser, with the text dump of every
+  beat and a picture of each.
+- A Claude Code plugin manifest and marketplace, an example deck, a CI workflow, and the pictures
+  of this README with the script that makes them.
+
+[1.0.0]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.0.0

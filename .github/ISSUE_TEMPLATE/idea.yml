@@ -1,0 +1,31 @@
+name: Pattern or rule
+description: A kind of slide the skill does not build yet, or a design rule that is wrong.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about
+      options:
+        - A kind of slide the skill does not build yet
+        - A design rule that is wrong or missing
+        - The template or the drawing library
+        - A check (static, browser, script)
+        - The workflow (research, outline, approval, deliver)
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: The case it comes from
+      description: A real deck where the current rules gave a wrong or ugly result. Rules here come from review rounds, so a screenshot of the slide before and after the fix is the best evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should happen instead
+      description: The rule in one or two sentences, or the slide in a picture.
+    validations:
+      required: true

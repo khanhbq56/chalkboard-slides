@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duyệt báo chi phí — bộ slide mẫu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playpen+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   BLACKBOARD DECK — CORE STYLES. Do not edit; add rules for your slides
+   in the SLIDE STYLES block at the end.
+   Design space 1280 × 720, scaled to fit the window. Content width 1152.
+   Palette: gold = what the talk introduces · sky = models / neural nets
+            sage = verified / win · coral = risk / limits · amber = input
+            gray = what already exists · chalk = just added / neutral
+   ========================================================================== */
+:root {
+  --bg: #0A0D14;
+  --surface: #111622;
+  --surface-line: rgba(226, 232, 240, 0.09);
+  --chalk: #F1F5F9;
+  --chalk-dim: #94A3B8;
+  --chalk-faint: #64748B;
+  --gold: #F5C451;
+  --sky: #5CC8FF;
+  --sage: #52D6A4;
+  --coral: #F47C7C;
+  --amber: #F2A65A;
+  --font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  --font-hand: 'Playpen Sans', 'Comic Sans MS', cursive;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #06080D; }
+body { color: var(--chalk); font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+
+#stage { width: 100vw; height: 100vh; display: grid; place-items: center; background: #06080D; }
+#deck {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  flex: none;
+  transform-origin: center center;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.hairline { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; }
+.hairline i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--sky));
+  opacity: 0.85;
+  transition: width 0.25s ease;
+}
+
+.pager {
+  position: fixed; right: 24px; bottom: 18px; z-index: 50;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0.56;
+  transition: opacity 0.2s ease;
+}
+.pager:hover { opacity: 1; }
+.pager button {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid rgba(226, 232, 240, 0.16);
+  background: rgba(17, 22, 34, 0.92);
+  color: var(--chalk); font-size: 13px; cursor: pointer;
+  display: grid; place-items: center;
+}
+.pager button:hover { border-color: var(--gold); color: var(--gold); }
+.pager-num { font: 500 12px var(--font-mono); color: var(--chalk-dim); min-width: 54px; text-align: center; }
+.step-dots { display: flex; gap: 4px; margin-right: 4px; }
+.step-dots i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(226, 232, 240, 0.22);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.step-dots i.on { background: var(--gold); transform: scale(1.18); }
+
+.slide {
+  position: absolute; inset: 0;
+  padding: 46px 64px 50px;
+  display: none; flex-direction: column;
+  background:
+    radial-gradient(920px 520px at 50% 18%, rgba(30, 41, 70, 0.42), transparent 72%),
+    radial-gradient(640px 420px at 88% 88%, rgba(245, 196, 81, 0.045), transparent 68%),
+    var(--bg);
+}
+.slide.active { display: flex; animation: slideFade 0.24s ease-out; }
+@keyframes slideFade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Progressive reveal: everything with data-step="k" appears at beat k and stays. */
+[data-step] { opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.32s ease, transform 0.32s ease; }
+[data-step].shown { opacity: 1; transform: translateY(0); pointer-events: auto; }
+svg [data-step] { transform: none; }
+
+.eyebrow {
+  font: 600 11.5px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chalk-faint);
+}
+.slide h1 { font-size: 66px; font-weight: 800; line-height: 1.06; letter-spacing: -0.026em; color: var(--chalk); }
+.slide h2 { font-size: 38px; font-weight: 700; line-height: 1.18; letter-spacing: -0.018em; color: var(--chalk); margin-top: 6px; }
+.y { color: var(--gold); }
+.c { color: var(--sky); }
+.m { color: var(--sage); }
+.r { color: var(--coral); }
+.a { color: var(--amber); }
+
+/* Text classes used by the drawing helpers. */
+.hand-label { font-family: var(--font-hand); font-weight: 500; }
+.hand-num { font-family: var(--font-hand); font-weight: 700; }
+.mono-lbl { font-family: var(--font-mono); font-weight: 600; }
+
+.svg-main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.svg-main svg { width: 100%; height: auto; max-height: 100%; display: block; overflow: visible; }
+
+.row-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.head-mini { flex: none; width: 380px; height: 70px; overflow: visible; margin-bottom: 3px; }
+.legend {
+  display: flex; gap: 18px;
+  font: 500 13px var(--font-hand);
+  color: var(--chalk-dim);
+  padding-bottom: 5px;
+}
+.legend i {
+  display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 6px; vertical-align: middle;
+}
+
+/* Bottom one-line takeaway. */
+.punch {
+  min-height: 44px;
+  display: flex; align-items: center; gap: 14px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.18);
+  padding-top: 12px;
+  font-size: 15.5px;
+  color: var(--chalk);
+}
+.punch-pill {
+  font: 700 11.5px var(--font-mono);
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--gold); color: #0A0D14;
+  white-space: nowrap;
+}
+.punch-pill.sage { background: var(--sage); }
+.punch-pill.sky { background: var(--sky); }
+.punch-pill.coral { background: var(--coral); }
+.punch-pill.gray { background: var(--chalk-dim); }
+
+/* Title slide. */
+.s-title { justify-content: space-between; padding-top: 72px; padding-bottom: 50px; }
+
+.takeaway {
+  border-left: 3px solid var(--gold);
+  padding: 13px 20px;
+  background: rgba(245, 196, 81, 0.06);
+  border-radius: 0 10px 10px 0;
+  font-size: 17.5px; line-height: 1.5;
+  color: var(--chalk);
+}
+
+/* ---- PATTERN: self-drawing beat ------------------------------------------------
+   A [data-step] group with class .cs-draw: strokes draw themselves, text fades in
+   after them. Child groups .cs-part carry --i (set in drawing order) so the parts
+   of one beat appear one after another. --cs-d on the <svg> is the gap between parts. */
+.cs-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cs-draw text { opacity: 0; }
+.cs-draw .cs-part { opacity: 0; }
+.cs-draw.shown path { animation: drawStroke 0.55s ease-out both; animation-delay: calc(var(--i, 0) * var(--cs-d, 0.12s)); }
+.cs-draw.shown text { animation: fadeIn 0.4s ease-out both; animation-delay: calc(0.3s + var(--i, 0) * var(--cs-d, 0.12s)); }
+.cs-draw.shown .cs-part { animation: fadeIn 0.35s ease-out both; animation-delay: calc(var(--i, 0) * var(--cs-d, 0.14s)); }
+@keyframes drawStroke {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  10% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* A dashed stroke cannot self-draw (pathLength = 1 would stretch the dashes): give it .cs-plain. */
+.cs-draw path.cs-plain { stroke-dasharray: 5 5; stroke-dashoffset: 0; }
+.cs-draw.shown path.cs-plain { animation: none; }
+/* A bar (.bar) grows from its left edge. */
+.cs-draw .bar { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.cs-draw.shown .bar { animation: growX 0.6s cubic-bezier(0.4, 0.8, 0.4, 1) both; animation-delay: calc(var(--i, 0) * var(--cs-d, 0.12s)); }
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- PATTERN: stage — one picture per press -------------------------------------
+   Groups with class .stage (and data-step = their first beat) replace each other;
+   the engine marks the current one .stage-on. The group with .stage-all is what print keeps. */
+.stage:not(.stage-on) { opacity: 0; pointer-events: none; }
+
+/* ---- PATTERN: exclusive lines — one line per beat -------------------------------
+   A container with data-xgroup shows only the child whose data-x is the largest value ≤ the beat. */
+[data-xgroup] > [data-x] { display: none; }
+[data-xgroup] > [data-x].x-on { display: var(--x-display, inline); }
+
+/* ---- PATTERN: ring that lights up ------------------------------------------------
+   A ring with data-lit="1-2 7" gets class .lit while the beat is inside one of its ranges.
+   .soft rings (a miniature in the title row) show their number only while lit. */
+.ring > circle, .ring > path { transition: fill-opacity 0.3s ease, stroke-opacity 0.3s ease; }
+.ring > text { transition: opacity 0.25s ease; }
+.ring.soft > .ring-fill { fill-opacity: 0; }
+.ring.soft > path { stroke-opacity: 0.4; }
+.ring.soft > text { opacity: 0; }
+.ring.soft.lit { filter: drop-shadow(0 0 6px rgba(245, 196, 81, 0.55)); }
+.ring.soft.lit > .ring-fill { fill-opacity: 0.25; }
+.ring.soft.lit > path { stroke-opacity: 0.96; }
+.ring.soft.lit > text { opacity: 1; }
+
+/* ---- PATTERN: clickable station --------------------------------------------------
+   Anything with data-goto="N" jumps to slide N with every beat revealed.
+   A .link group turns the strokes of its .frame children chalk on hover. */
+.hit { cursor: pointer; }
+.frame path { transition: stroke 0.25s ease; }
+.frame rect { transition: fill 0.25s ease, fill-opacity 0.25s ease; }
+.link:hover .frame path { stroke: var(--chalk); }
+.link:hover .frame rect { fill: var(--chalk); fill-opacity: 0.05; }
+
+/* ---- PATTERN: code box (use only when the schema itself is the topic) ------------ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; min-height: 0; margin-top: 14px; }
+.plug-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.plug-sketch-sm { height: 110px; }
+.plug-sketch-sm svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.code-box {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--surface-line);
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 1; min-height: 0;
+}
+.code-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.08);
+  font: 600 11.5px var(--font-mono);
+  color: var(--chalk-dim);
+}
+.code-tabs { display: flex; gap: 6px; }
+.stab {
+  font: 600 11px var(--font-mono);
+  padding: 3px 9px; border-radius: 6px; border: 0;
+  background: transparent; color: var(--chalk-dim); cursor: pointer;
+}
+.stab.active { background: rgba(245, 196, 81, 0.16); color: var(--gold); }
+.code-pre {
+  display: none;
+  padding: 13px 16px;
+  font: 12.2px/1.52 var(--font-mono);
+  color: #E2E8F0;
+  overflow: auto;
+  flex: 1;
+}
+.code-pre.active { display: block; }
+.t-fn { color: var(--sky); }
+.t-k { color: var(--gold); }
+.t-s { color: var(--sage); }
+.t-n { color: var(--amber); }
+.t-c { color: #64748B; }
+
+/* ---- PATTERN: source list at the foot of a slide ---------------------------------
+   One row per source. The title is the link; the only link signal is a coloured ↗
+   after white text. Give the slide class .has-links so the list sits at the bottom edge. */
+.slide.has-links { padding-bottom: 20px; }
+.links {
+  display: flex; flex-direction: column;
+  border-top: 1px dashed rgba(148, 163, 184, 0.18);
+  padding-top: 8px;
+  font-size: 13.5px;
+  color: var(--chalk);
+}
+.links > div { display: flex; align-items: baseline; gap: 18px; white-space: nowrap; line-height: 19px; }
+.links .lnk-src { font: 600 11.5px var(--font-mono); letter-spacing: 0.06em; color: var(--gold); min-width: 122px; }
+.links a, .links .lnk-txt { font-family: var(--font-hand); font-weight: 500; color: var(--chalk); text-decoration: none; }
+.links a::after { content: " ↗"; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--sky); display: inline-block; }
+.links a:hover { color: var(--gold); }
+
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: #0A0D14; }
+  #stage { display: block; width: auto; height: auto; }
+  #deck { transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1280px; height: 720px; page-break-after: always; animation: none; }
+  [data-step] { opacity: 1 !important; transform: none !important; }
+  .cs-draw path { stroke-dashoffset: 0; }
+  .cs-draw text, .cs-draw .cs-part { opacity: 1; }
+  .cs-draw .bar { transform: none; }
+  .cs-draw.shown path, .cs-draw.shown text, .cs-draw.shown .cs-part, .cs-draw.shown .bar { animation: none; }
+  .stage { display: none !important; }
+  .stage.stage-all { display: inline !important; opacity: 1 !important; }
+  .pager, .hairline { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide.active { animation: none; }
+  .cs-draw.shown path, .cs-draw.shown text, .cs-draw.shown .cs-part, .cs-draw.shown .bar { animation: none; }
+  .cs-draw text, .cs-draw .cs-part { opacity: 1; }
+  .cs-draw path { stroke-dashoffset: 0; }
+  .cs-draw .bar { transform: none; }
+  .ring > circle, .ring > path, .ring > text { transition: none; }
+}
+
+/* ==========================================================================
+   SLIDE STYLES — rules for your own slides go here.
+   ========================================================================== */
+
+</style>
+</head>
+<body>
+
+<div class="hairline"><i id="progressBar"></i></div>
+
+<div id="stage">
+  <div id="deck">
+
+    <!-- ====================================================================
+         SLIDE 01 — title. Pattern: title + a pipeline strip (no beats).
+         The strip shows the plain flow of the topic, never the solution.
+         ==================================================================== -->
+    <section class="slide s-title active" data-num="01">
+      <div>
+        <div class="eyebrow">Demo · bộ slide mẫu</div>
+        <h1>Duyệt <span class="y">báo chi phí</span></h1>
+      </div>
+      <div class="svg-main">
+        <svg id="s01" viewBox="0 0 1152 300" aria-label="Luồng duyệt báo chi phí: nộp đơn, kiểm tra, hàng chờ, duyệt, có biên lai"></svg>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 02 — existing options and where each fails.
+         Pattern: cards that draw themselves, then one limit per card, then the punch.
+         beat 1 three ways appear one after another · beat 2 the limit of each · beat 3 punch
+         ==================================================================== -->
+    <section class="slide" data-num="02">
+      <div>
+        <div class="eyebrow">Phần 1 · Hiện trạng</div>
+        <h2>Hiện tại báo chi phí được duyệt <span class="y">thế nào</span>?</h2>
+      </div>
+      <div class="svg-main">
+        <svg id="s02" viewBox="0 0 1152 440" aria-label="Ba cách duyệt báo chi phí hiện nay: giấy, email, bảng tính; mỗi cách có ba chỗ hay sai"></svg>
+      </div>
+      <div class="punch" data-step="3">
+        <span class="punch-pill coral">HIỆN TẠI</span>
+        <span>Cả ba cách đều <b>đã gửi đơn đi tiếp</b> trước khi ai đó kiểm tra nó đủ thông tin chưa.</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 03 — one flow that gains a part per beat.
+         Pattern: a flow on a lane; beat 2 inserts a ring (a narrow question) at a joint;
+         beat 3 adds the two exits below it. The punch line changes on every beat.
+         ==================================================================== -->
+    <section class="slide" data-num="03">
+      <div>
+        <div class="eyebrow">Phần 2 · Luồng duyệt</div>
+        <h2>Một luồng duyệt <span class="y">cần thêm gì</span>?</h2>
+      </div>
+      <div class="svg-main">
+        <svg id="s03" viewBox="0 0 1152 440" aria-label="Luồng duyệt: nộp đơn, kiểm tra form, duyệt, thanh toán, có biên lai; một vòng kiểm tra chèn trước bước kiểm tra form với hai lối: đủ thì đi tiếp, thiếu thì trả về người nộp"></svg>
+      </div>
+      <div class="punch" data-step="1" data-xgroup>
+        <span class="punch-pill gray">LUỒNG HIỆN TẠI</span>
+        <span data-x="1">Ba bước nối thẳng: <b>không bước nào hỏi lại</b>.</span>
+        <span data-x="2">Chèn <b>một câu hỏi hẹp</b> ngay trước bước kiểm tra.</span>
+        <span data-x="3">Đủ thì đi tiếp. <b>Thiếu thì trả về ngay</b>, không chờ tới bước duyệt.</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 04 — each press shows one picture that replaces the previous one.
+         Pattern: stage. The miniature in the title row shows where the current
+         picture sits; its ring lights up for the beats that talk about it.
+         beat 1 check the form · beat 2 compare with the limit · beat 3 overview (kept in print)
+         ==================================================================== -->
+    <section class="slide" data-num="04">
+      <div class="row-head">
+        <div>
+          <div class="eyebrow">Phần 3 · Hai bước kiểm tra</div>
+          <h2>Mỗi bước <span class="y">kiểm tra cái gì</span>?</h2>
+        </div>
+        <svg id="s04m" class="head-mini" viewBox="0 0 400 74" data-step="1" aria-hidden="true"></svg>
+      </div>
+      <div class="svg-main">
+        <svg id="s04" viewBox="0 0 1152 520" aria-label="Ba hình thay nhau: bước kiểm tra form hỏi còn thiếu thông tin không; bước so hạn mức hỏi số tiền có vượt hạn mức không; hình cuối là toàn cảnh với hai vòng kiểm tra"></svg>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 05 — evidence. Pattern: chart. The axis and both end labels arrive in
+         one press; the bars in the next; the delta and the punch in the last.
+         One chart per press at full width. Sources sit at the bottom edge.
+         ==================================================================== -->
+    <section class="slide has-links" data-num="05">
+      <div class="row-head">
+        <div>
+          <div class="eyebrow">Phần 4 · Kết quả</div>
+          <h2>Thời gian chờ <span class="y">thay đổi thế nào</span>?</h2>
+        </div>
+        <div class="legend" data-step="2">
+          <span><i style="background: #94A3B8;"></i>trước</span>
+          <span><i style="background: var(--sage);"></i>sau</span>
+        </div>
+      </div>
+      <div class="svg-main">
+        <svg id="s05" viewBox="0 0 1152 420" aria-label="Biểu đồ thanh ngang, đơn vị ngày: thời gian chờ trước là 9 ngày, sau là 4 ngày"></svg>
+      </div>
+      <div class="punch" data-step="3">
+        <span class="punch-pill sage">KẾT QUẢ</span>
+        <span>Thời gian chờ giảm từ <b>9 ngày</b> xuống <b>4 ngày</b>.</span>
+      </div>
+      <div class="links">
+        <div><span class="lnk-src">MINH HỌA</span><span class="lnk-txt">Số trong slide này là dữ liệu mẫu để minh họa cách vẽ, không phải số đo được.</span></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 06 — schema. Pattern: two columns, each a small sketch above a code box;
+         the right box has tabs. Use a code box only when the call itself is the topic.
+         The calls below are illustrative, not a real SDK: replace them with the real call
+         of the talk, and keep the sketch, the code and the response saying the same numbers.
+         beat 1 left column · beat 2 right column
+         ==================================================================== -->
+    <section class="slide" data-num="06">
+      <div>
+        <div class="eyebrow">Phần 5 · Cách đặt câu hỏi</div>
+        <h2>Một câu hỏi kiểm tra <span class="y">viết thế nào</span>?</h2>
+      </div>
+      <div class="two-col">
+        <div class="plug-col" data-step="1">
+          <div class="plug-sketch-sm"><svg id="s06a" viewBox="0 0 540 110" aria-hidden="true"></svg></div>
+          <div class="code-box">
+            <div class="code-bar"><span>Bước 1 · kiểm tra form</span></div>
+<pre class="code-pre active" id="code-a">client.<span class="t-fn">check</span>(
+  <span class="t-k">form</span>=<span class="t-s">"expense"</span>, <span class="t-k">state</span>=raw_form,
+  <span class="t-k">questions</span>={
+    <span class="t-s">"complete"</span>: <span class="t-fn">yes_no</span>(
+      <span class="t-k">ask</span>=<span class="t-s">"Is every required field filled?"</span>,
+      <span class="t-k">yes</span>=<span class="t-s">"All fields present"</span>, <span class="t-k">no</span>=<span class="t-s">"Something is missing"</span>),
+  },
+)</pre>
+          </div>
+        </div>
+        <div class="plug-col" data-step="2">
+          <div class="plug-sketch-sm"><svg id="s06b" viewBox="0 0 540 110" aria-hidden="true"></svg></div>
+          <div class="code-box">
+            <div class="code-bar">
+              <span>Bước 2 · so hạn mức</span>
+              <div class="code-tabs">
+                <button class="stab active" data-tab="sdk">Python</button>
+                <button class="stab" data-tab="json">JSON output</button>
+              </div>
+            </div>
+<pre class="code-pre active" id="code-sdk">client.<span class="t-fn">check</span>(
+  <span class="t-k">form</span>=<span class="t-s">"expense"</span>,
+  <span class="t-k">state</span>={<span class="t-k">"amount"</span>: amt, <span class="t-k">"limit"</span>: lim},
+  <span class="t-k">questions</span>={
+    <span class="t-s">"approval"</span>: <span class="t-fn">pick_one</span>(
+      <span class="t-k">ask</span>=<span class="t-s">"Who should approve this amount?"</span>,
+      <span class="t-k">among</span>={
+        <span class="t-s">"manager"</span>: <span class="t-s">"Within the team limit"</span>,
+        <span class="t-s">"director"</span>: <span class="t-s">"Above the team limit"</span>,
+      },
+    ),
+  },
+)</pre>
+<pre class="code-pre" id="code-json">{
+  <span class="t-k">"answers"</span>: {
+    <span class="t-k">"approval"</span>: {
+      <span class="t-k">"choice"</span>: <span class="t-s">"manager"</span>,
+      <span class="t-k">"confidence"</span>: <span class="t-n">0.95</span>,
+      <span class="t-k">"probabilities"</span>: {
+        <span class="t-k">"manager"</span>: <span class="t-n">0.95</span>,
+        <span class="t-k">"director"</span>: <span class="t-n">0.05</span>
+      }
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 07 — wrap-up. Pattern: picture row. Stations alternate above and below
+         a shared axis (three over two); each station is a way back into its part.
+         ==================================================================== -->
+    <section class="slide" data-num="07">
+      <div>
+        <div class="eyebrow">Duyệt báo chi phí</div>
+        <h2>Tổng kết &amp; <span class="y">Q&amp;A</span></h2>
+      </div>
+      <div class="svg-main">
+        <svg id="s07" viewBox="0 0 1152 545" aria-label="Tổng kết năm phần của bài: Hiện trạng, Luồng duyệt, Hai bước kiểm tra, Thời gian chờ, Cách đặt câu hỏi; nhấn vào một phần để quay về phần đó"></svg>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="pager">
+  <div class="step-dots" id="stepDots"></div>
+  <button id="btnPrev" aria-label="Bước trước">&#8592;</button>
+  <span class="pager-num" id="pagerNum">01 / 07</span>
+  <button id="btnNext" aria-label="Bước tiếp">&#8594;</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ========================================================================
+     DECK LIB — hand-drawn primitives. Do not edit; draw slides with these.
+     Coordinates are those of the slide's <svg viewBox>; (0,0) is its top-left.
+     ======================================================================== */
+  const NS = 'http://www.w3.org/2000/svg';
+  const C = {
+    bg: '#0A0D14', chalk: '#F1F5F9', gray: '#94A3B8', dim: '#64748B', faint: '#334155',
+    gold: '#F5C451', sky: '#5CC8FF', sage: '#52D6A4', coral: '#F47C7C', amber: '#F2A65A'
+  };
+
+  // Seeded random: the same seed gives the same wobble on every load. Use one per slide.
+  function makeRng(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 4294967296;
+    };
+  }
+
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  // A <g>; step > 0 adds data-step so the engine reveals it at that beat.
+  function grp(parent, step, extraAttrs) {
+    const a = Object.assign({}, extraAttrs || {});
+    if (step) a['data-step'] = String(step);
+    return el('g', a, parent);
+  }
+
+  // ---- strokes (every stroke is a slightly bowed double line) ----
+  function sLine(parent, x1, y1, x2, y2, color, sw, rng, passes) {
+    const n = passes || 2;
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const bow = Math.min(2.4, len * 0.016);
+    for (let p = 0; p < n; p++) {
+      const j = function (a) { return (rng() - 0.5) * a; };
+      const mx = (x1 + x2) / 2 + j(bow * 2.1);
+      const my = (y1 + y2) / 2 + j(bow * 2.1);
+      const d = 'M ' + (x1 + j(1.5)).toFixed(1) + ' ' + (y1 + j(1.5)).toFixed(1) +
+                ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ', ' +
+                (x2 + j(1.5)).toFixed(1) + ' ' + (y2 + j(1.5)).toFixed(1);
+      el('path', {
+        d: d, fill: 'none', stroke: color,
+        'stroke-width': (sw * (p === 0 ? 1 : 0.72)).toFixed(2),
+        'stroke-linecap': 'round',
+        'stroke-opacity': p === 0 ? '0.95' : '0.62'
+      }, parent);
+    }
+  }
+  function sRect(parent, x, y, w, h, color, sw, rng, fillOpacity) {
+    if (fillOpacity) {
+      el('rect', { x: x, y: y, width: w, height: h, rx: 4, fill: color, 'fill-opacity': String(fillOpacity) }, parent);
+    }
+    sLine(parent, x - 1, y, x + w + 1.4, y, color, sw, rng, 2);
+    sLine(parent, x + w, y - 1, x + w, y + h + 1.4, color, sw, rng, 2);
+    sLine(parent, x + w + 1, y + h, x - 1.4, y + h, color, sw, rng, 2);
+    sLine(parent, x, y + h + 1, x, y - 1.4, color, sw, rng, 2);
+  }
+  function sCircle(parent, cx, cy, r, color, sw, rng, fill) {
+    if (fill) {
+      el('circle', { cx: cx, cy: cy, r: r, fill: fill, 'fill-opacity': '0.09' }, parent);
+    }
+    for (let p = 0; p < 2; p++) {
+      const pts = [];
+      const steps = 16;
+      const start = rng() * Math.PI * 2;
+      for (let i = 0; i <= steps + 1; i++) {
+        const a = start + (i / steps) * Math.PI * 2;
+        const rr = r + (rng() - 0.5) * 2.6;
+        pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+      }
+      let d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const xc = (pts[i][0] + pts[i + 1][0]) / 2;
+        const yc = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ' Q ' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1) + ', ' + xc.toFixed(1) + ' ' + yc.toFixed(1);
+      }
+      el('path', {
+        d: d, fill: 'none', stroke: color,
+        'stroke-width': (sw * (p === 0 ? 1.05 : 0.7)).toFixed(2),
+        'stroke-linecap': 'round',
+        'stroke-opacity': p === 0 ? '0.96' : '0.68'
+      }, parent);
+    }
+  }
+  function sArrow(parent, x1, y1, x2, y2, color, sw, rng) {
+    sLine(parent, x1, y1, x2, y2, color, sw, rng, 2);
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    const hd = 9;
+    sLine(parent, x2, y2, x2 - hd * Math.cos(a - 0.44), y2 - hd * Math.sin(a - 0.44), color, sw, rng, 1);
+    sLine(parent, x2, y2, x2 - hd * Math.cos(a + 0.44), y2 - hd * Math.sin(a + 0.44), color, sw, rng, 1);
+  }
+  // Text. cls: 'hand-label' (default) · 'hand-num' (bold numbers, names) · 'mono-lbl' (small labels).
+  function sText(parent, x, y, txt, color, size, anchor, cls) {
+    const t = el('text', {
+      x: x, y: y, fill: color, 'font-size': size,
+      'text-anchor': anchor || 'middle', 'class': cls || 'hand-label'
+    }, parent);
+    t.textContent = txt;
+    return t;
+  }
+  // A dashed stroke that must not self-draw.
+  function dashed(parent, d, color, sw) {
+    return el('path', {
+      'class': 'cs-plain', d: d, fill: 'none', stroke: color, 'stroke-width': sw || 1.6,
+      'stroke-dasharray': '5 5', 'stroke-linecap': 'round'
+    }, parent);
+  }
+
+  // ---- shapes ----
+  function drawDocCard(g, x, y, w, h, color, rng) {
+    sRect(g, x, y, w, h, color, 2.0, rng);
+    sLine(g, x + w * 0.16, y + h * 0.40, x + w * 0.80, y + h * 0.40, color, 1.9, rng, 2);
+    sLine(g, x + w * 0.16, y + h * 0.68, x + w * 0.56, y + h * 0.68, color, 1.9, rng, 2);
+  }
+  function drawFunnel(g, cx, cy, w, h, color, rng) {
+    const topY = cy - h / 2, midY = cy + h * 0.10, botY = cy + h / 2, neck = w * 0.13;
+    sLine(g, cx - w / 2, topY, cx + w / 2, topY, color, 2.1, rng, 2);
+    sLine(g, cx - w / 2, topY, cx - neck, midY, color, 2.1, rng, 2);
+    sLine(g, cx + w / 2, topY, cx + neck, midY, color, 2.1, rng, 2);
+    sLine(g, cx - neck, midY, cx - neck, botY, color, 2.1, rng, 2);
+    sLine(g, cx + neck, midY, cx + neck, botY, color, 2.1, rng, 2);
+    sLine(g, cx - neck, botY, cx + neck, botY, color, 2.1, rng, 2);
+  }
+  function drawBarStack(g, x, y, w, h, count, color, rng) {
+    const gap = h / (count - 1);
+    for (let i = 0; i < count; i++) {
+      const yy = y + i * gap;
+      sLine(g, x + (rng() - 0.5) * 3, yy, x + w + (rng() - 0.5) * 3, yy, color, count > 8 ? 1.5 : 2.1, rng, 1);
+    }
+  }
+  function drawNeuralBox(g, x, y, w, h, color, rng) {
+    sRect(g, x, y, w, h, color, 2.2, rng, 0.05);
+    const layers = [4, 6, 6, 4];
+    const padX = w * 0.14, padY = h * 0.16;
+    const colGap = (w - padX * 2) / (layers.length - 1);
+    const pts = [];
+    for (let c = 0; c < layers.length; c++) {
+      const n = layers[c], cx = x + padX + c * colGap, rg = (h - padY * 2) / (n - 1), col = [];
+      for (let r = 0; r < n; r++) col.push([cx, y + padY + r * rg]);
+      pts.push(col);
+    }
+    for (let c = 0; c < pts.length - 1; c++) {
+      for (let i = 0; i < pts[c].length; i++) {
+        for (let j = 0; j < pts[c + 1].length; j++) {
+          el('line', {
+            x1: pts[c][i][0].toFixed(1), y1: pts[c][i][1].toFixed(1),
+            x2: pts[c + 1][j][0].toFixed(1), y2: pts[c + 1][j][1].toFixed(1),
+            stroke: color, 'stroke-width': '0.9', 'stroke-opacity': '0.42'
+          }, g);
+        }
+      }
+    }
+    for (let c = 0; c < pts.length; c++) {
+      for (let i = 0; i < pts[c].length; i++) {
+        el('circle', {
+          cx: pts[c][i][0].toFixed(1), cy: pts[c][i][1].toFixed(1), r: '3.1',
+          fill: C.bg, stroke: color, 'stroke-width': '1.6'
+        }, g);
+      }
+    }
+  }
+  function drawCylinder(g, cx, cy, rx, h, color, rng) {
+    el('ellipse', { cx: cx, cy: cy - h / 2, rx: rx, ry: rx * 0.3, fill: 'none', stroke: color, 'stroke-width': '1.9' }, g);
+    sLine(g, cx - rx, cy - h / 2, cx - rx, cy + h / 2, color, 1.9, rng, 1);
+    sLine(g, cx + rx, cy - h / 2, cx + rx, cy + h / 2, color, 1.9, rng, 1);
+    el('path', {
+      d: 'M ' + (cx - rx) + ' ' + (cy + h / 2) + ' A ' + rx + ' ' + (rx * 0.3) + ' 0 0 0 ' + (cx + rx) + ' ' + (cy + h / 2),
+      fill: 'none', stroke: color, 'stroke-width': '1.9'
+    }, g);
+  }
+  function drawCheck(g, cx, cy, size, color, rng) {
+    sLine(g, cx - size * 0.45, cy, cx - size * 0.08, cy + size * 0.45, color, 2.5, rng, 2);
+    sLine(g, cx - size * 0.08, cy + size * 0.45, cx + size * 0.55, cy - size * 0.42, color, 2.5, rng, 2);
+  }
+  function drawCross(g, cx, cy, size, color, rng) {
+    const r = size * 0.45;
+    sLine(g, cx - r, cy - r, cx + r, cy + r, color, 2.5, rng, 2);
+    sLine(g, cx + r, cy - r, cx - r, cy + r, color, 2.5, rng, 2);
+  }
+  // A disc with three outgoing lines: a router / a fork.
+  function drawBranch(g, x, y, r, color, rng) {
+    el('circle', { cx: x, cy: y, r: r, fill: C.bg }, g);
+    sCircle(g, x, y, r, color, 2.2, rng);
+    sLine(g, x - 9, y, x + 8, y - 9, color, 1.7, rng, 1);
+    sLine(g, x - 9, y, x + 11, y, color, 1.7, rng, 1);
+    sLine(g, x - 9, y, x + 8, y + 9, color, 1.7, rng, 1);
+    el('circle', { cx: x - 9, cy: y, r: 2.4, fill: color }, g);
+  }
+  // A filled bar that grows from its left edge.
+  function bar(g, x, y, w, h, color, rng) {
+    el('rect', { 'class': 'bar', x: x, y: y, width: w, height: h, rx: 4, fill: color, 'fill-opacity': '0.3' }, g);
+    sRect(g, x, y, w, h, color, 1.6, rng);
+  }
+
+  // ---- components ----
+  // Name under an icon node, with an optional small mono line under the name.
+  function cap(g, x, y, name, sub, color, subColor) {
+    sText(g, x, y, name, color || C.gray, 15.5);
+    if (sub) sText(g, x, y + 19, sub, subColor || C.dim, 11.5, 'middle', 'mono-lbl');
+  }
+  // A numbered ring: a step the talk adds. opt.strike = not used; opt.soft = a miniature ring
+  // (number shown only while lit, see data-lit).
+  function ring(parent, x, y, r, num, color, rng, opt) {
+    const o = opt || {};
+    const g = grp(parent, 0, { 'class': 'ring' + (o.soft ? ' soft' : '') });
+    el('circle', { cx: x, cy: y, r: r, fill: C.bg }, g);
+    el('circle', { cx: x, cy: y, r: r, 'class': 'ring-fill', fill: color, 'fill-opacity': o.soft ? '0' : '0.2' }, g);
+    sCircle(g, x, y, r, color, 2.5, rng);
+    if (o.strike) {
+      sLine(g, x - r - 5, y + r + 5, x + r + 5, y - r - 5, color, 2.2, rng, 2);
+      el('rect', { x: x - 12, y: y - 9, width: 24, height: 24, rx: 5, fill: C.bg }, g);
+    }
+    const big = r >= 20;
+    sText(g, x, y + (big ? 7 : 4.5), num, color, r >= 26 ? 21 : big ? 19 : 12, 'middle', 'hand-num');
+    return g;
+  }
+  // A "verified" badge at the corner of a node.
+  function stamp(g, x, y, rng) {
+    sCircle(g, x, y, 12, C.sage, 2, rng, C.sage);
+    drawCheck(g, x, y, 14, C.sage, rng);
+  }
+  // The narrow question a ring asks, in a bubble whose tail points down at the ring.
+  function callout(g, cx, by, txt, w) {
+    const t = sText(g, cx, by - 11, txt, C.chalk, 15);
+    const box = el('rect', { x: cx - w / 2, y: by - 36, width: w, height: 36, rx: 9, fill: C.bg, stroke: C.gold, 'stroke-width': '1.5', 'stroke-opacity': '0.85' }, g);
+    const tail = el('path', { d: 'M ' + (cx - 7) + ' ' + (by - 1) + ' L ' + cx + ' ' + (by + 11) + ' L ' + (cx + 7) + ' ' + (by - 1), fill: C.bg, stroke: C.gold, 'stroke-width': '1.5', 'stroke-opacity': '0.85', 'stroke-linejoin': 'round' }, g);
+    g.insertBefore(tail, t);
+    g.insertBefore(box, tail);
+  }
+  // A "label → what the code does" card. ax = distance from the card's left edge to the action text.
+  function chip(g, x, y, w, h, label, color, action, ax, rng) {
+    sRect(g, x, y, w, h, color, 1.6, rng, 0.08);
+    sText(g, x + 18, y + h / 2 + 5, label, color, 13.5, 'start', 'mono-lbl');
+    sText(g, x + ax, y + h / 2 + 5, action, C.chalk, 15, 'start');
+  }
+
+  // ---- beat groups ----
+  let ord = 0;   // order of a part inside the beat being drawn
+  // One press: a [data-step].cs-draw group whose strokes draw themselves.
+  function dg(parent, step, drawFn) {
+    const g = grp(parent, step, step ? { 'class': 'cs-draw' } : undefined);
+    ord = 0;
+    drawFn(g);
+    g.querySelectorAll('path').forEach(function (p) { if (!p.classList.contains('cs-plain')) p.setAttribute('pathLength', '1'); });
+    return g;
+  }
+  // One part of a beat: parts appear in the order they are created.
+  function sg(parent, drawFn) {
+    const g = grp(parent, 0, { 'class': 'cs-part', 'style': '--i: ' + (ord++) });
+    drawFn(g);
+    return g;
+  }
+  // One picture of a stage slide (data-step = its first beat). all = the overview print keeps.
+  function stage(parent, step, drawFn, all) {
+    const s = grp(parent, step, { 'class': 'stage' + (all ? ' stage-all' : '') });
+    drawFn(s);
+    return s;
+  }
+
+  // ---- icons: drawn around (0,0) inside a translated group ----
+  const icon = {
+    docs: function (g, color, rng) { drawDocCard(g, -30, -25, 60, 50, color, rng); },
+    embed: function (g, color, rng) {
+      sRect(g, -35, -25, 70, 50, color, 1.9, rng);
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          el('circle', { cx: -24 + c * 16, cy: -13 + r * 13, r: 2.7, fill: 'none', stroke: color, 'stroke-width': 1.7 }, g);
+        }
+      }
+    },
+    graph: function (g, color, rng) {
+      const p = [[-26, -14], [24, -20], [-14, 18], [28, 14]];
+      [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]].forEach(function (k) {
+        sLine(g, p[k[0]][0], p[k[0]][1], p[k[1]][0], p[k[1]][1], color, 1.7, rng, 1);
+      });
+      p.forEach(function (q) { sCircle(g, q[0], q[1], 5.5, color, 2.0, rng); });
+    },
+    image: function (g, color, rng) {
+      sRect(g, -38, -26, 76, 52, color, 1.9, rng);
+      el('path', { d: 'M -31 14 Q -20 0 -12 -8 Q -5 -1 2 6 Q 9 -1 16 -8 Q 24 2 31 14', fill: 'none', stroke: color, 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      sCircle(g, 19, -13, 4.2, color, 1.7, rng);
+    },
+    globe: function (g, color, rng) {
+      sCircle(g, 0, 0, 22, color, 1.9, rng);
+      el('ellipse', { cx: 0, cy: 0, rx: 9.5, ry: 22, fill: 'none', stroke: color, 'stroke-width': 1.7 }, g);
+      sLine(g, -22, 0, 22, 0, color, 1.7, rng, 1);
+      sLine(g, -19.3, -10.5, 19.3, -10.5, color, 1.7, rng, 1);
+      sLine(g, -19.3, 10.5, 19.3, 10.5, color, 1.7, rng, 1);
+    },
+    pencil: function (g, color, rng) {
+      drawDocCard(g, -40, -16, 60, 46, color, rng);
+      sLine(g, 6, -34, 28, -12, color, 1.9, rng, 1);
+      sLine(g, 0, -28, 22, -6, color, 1.9, rng, 1);
+      sLine(g, 6, -34, 0, -28, color, 1.9, rng, 1);
+      sLine(g, 28, -12, 25, -3, color, 1.9, rng, 1);
+      sLine(g, 22, -6, 25, -3, color, 1.9, rng, 1);
+    },
+    search: function (g, color, rng) { drawFunnel(g, 0, 0, 96, 104, color, rng); },
+    rerank: function (g, color, rng) {
+      [[-30, 30], [-12, 12], [-22, 22], [-7, 7]].forEach(function (b, i) {
+        sLine(g, b[0], -19 + i * 13, b[1], -19 + i * 13, color, 2.1, rng, 1);
+      });
+      sArrow(g, 38, -8, 38, -22, color, 1.7, rng);
+      sArrow(g, 38, 10, 38, 24, color, 1.7, rng);
+    },
+    compress: function (g, color, rng) {
+      sRect(g, -22, -20, 44, 40, color, 1.9, rng);
+      sLine(g, -12, -8, 12, -8, color, 1.8, rng, 1);
+      sLine(g, -12, 0, 8, 0, color, 1.8, rng, 1);
+      sLine(g, -12, 8, 12, 8, color, 1.8, rng, 1);
+      sLine(g, -40, -16, -28, 0, color, 1.9, rng, 1);
+      sLine(g, -28, 0, -40, 16, color, 1.9, rng, 1);
+      sLine(g, 40, -16, 28, 0, color, 1.9, rng, 1);
+      sLine(g, 28, 0, 40, 16, color, 1.9, rng, 1);
+    },
+    gen: function (g, color, rng) { drawNeuralBox(g, -58, -33, 116, 66, color, rng); },
+    answer: function (g, color, rng) {
+      drawDocCard(g, -32, -25, 64, 50, color, rng);
+      sCircle(g, 26, 21, 10, color, 1.9, rng);
+      drawCheck(g, 26, 21, 11, color, rng);
+    },
+    route: function (g, color, rng) {
+      const r = 23;
+      el('path', { d: 'M 0 ' + (-r) + ' L ' + r + ' 0 L 0 ' + r + ' L ' + (-r) + ' 0 Z', fill: C.bg }, g);
+      sLine(g, 0, -r, r, 0, color, 1.9, rng, 2);
+      sLine(g, r, 0, 0, r, color, 1.9, rng, 2);
+      sLine(g, 0, r, -r, 0, color, 1.9, rng, 2);
+      sLine(g, -r, 0, 0, -r, color, 1.9, rng, 2);
+      sLine(g, -11, 0, -2, 0, color, 1.65, rng, 1);
+      sLine(g, -2, 0, 9, -7, color, 1.65, rng, 1);
+      sLine(g, -2, 0, 10, 0, color, 1.65, rng, 1);
+      sLine(g, -2, 0, 9, 7, color, 1.65, rng, 1);
+    },
+    rule: function (g, color, rng) {
+      const r = 22;
+      el('path', { d: 'M 0 ' + (-r) + ' L ' + r + ' 0 L 0 ' + r + ' L ' + (-r) + ' 0 Z', fill: C.bg }, g);
+      sLine(g, 0, -r, r, 0, color, 1.9, rng, 2);
+      sLine(g, r, 0, 0, r, color, 1.9, rng, 2);
+      sLine(g, 0, r, -r, 0, color, 1.9, rng, 2);
+      sLine(g, -r, 0, 0, -r, color, 1.9, rng, 2);
+      sText(g, 0, 6.5, '?', color, 18, 'middle');
+    }
+  };
+
+  /* ========================================================================
+     SLIDES — one block per slide. Each block draws into its <svg id="sNN">.
+     Delete these blocks and the matching <section>s when you build your own deck.
+     ======================================================================== */
+
+  // ---- SLIDE 01: the plain flow, drawn once (no beats) ----
+  (function () {
+    const svg = document.getElementById('s01');
+    if (!svg) return;
+    const rng = makeRng(101);
+    const Y = 130;
+    const g = grp(svg, 0);
+    drawDocCard(g, 60, Y - 25, 60, 50, C.amber, rng);
+    cap(g, 90, Y + 68, 'nộp đơn', null, C.amber);
+    sArrow(g, 130, Y, 230, Y, C.gray, 1.7, rng);
+    drawFunnel(g, 310, Y, 84, 72, C.gray, rng);
+    cap(g, 310, Y + 68, 'kiểm tra');
+    sArrow(g, 362, Y, 460, Y, C.gray, 1.7, rng);
+    drawBarStack(g, 510, Y - 30, 84, 60, 7, C.sage, rng);
+    cap(g, 552, Y + 68, 'hàng chờ', null, C.sage);
+    sArrow(g, 606, Y, 704, Y, C.gray, 1.7, rng);
+    drawNeuralBox(g, 750, Y - 36, 150, 72, C.sky, rng);
+    cap(g, 825, Y + 68, 'duyệt', null, C.sky);
+    sArrow(g, 912, Y, 1000, Y, C.gray, 1.7, rng);
+    drawDocCard(g, 1046, Y - 25, 60, 50, C.sage, rng);
+    drawCheck(g, 1076, Y + 21, 13, C.sage, rng);
+    cap(g, 1076, Y + 68, 'có biên lai', null, C.sage);
+  })();
+
+  // ---- SLIDE 02: three existing ways, then the limit of each ----
+  (function () {
+    const svg = document.getElementById('s02');
+    if (!svg) return;
+    const rng = makeRng(202);
+    svg.style.setProperty('--cs-d', '0.1s');
+    const X = [24, 406, 788], W = 340, Y0 = 30, H = 260;
+    const CARDS = [
+      ['1. Giấy', icon.docs, ['dễ thất lạc', 'không ai biết đang ở bước nào', 'số phải gõ lại']],
+      ['2. Email', icon.pencil, ['đơn rải rác qua các hộp thư', 'duyệt chỉ là một dòng trả lời', 'cuối tháng phải tổng hợp tay']],
+      ['3. Bảng tính', icon.graph, ['mỗi người một file', 'trạng thái ghi đè nhau', 'không còn dấu vết ai đã duyệt']]
+    ];
+    // beat 1: the three cards, one after another
+    dg(svg, 1, function (G) {
+      CARDS.forEach(function (cd, i) {
+        const cx = X[i] + W / 2;
+        sg(G, function (k) {
+          sRect(k, X[i], Y0, W, H, C.chalk, 2.0, rng, 0.04);
+          cd[1](el('g', { transform: 'translate(' + cx + ' ' + (Y0 + 100) + ') scale(1.6)' }, k), C.chalk, rng);
+          sText(k, cx, Y0 + H - 40, cd[0], C.chalk, 21, 'middle', 'hand-num');
+        });
+      });
+    });
+    // beat 2: three limits under each card
+    dg(svg, 2, function (G) {
+      CARDS.forEach(function (cd, i) {
+        sg(G, function (k) {
+          cd[2].forEach(function (txt, j) {
+            sText(k, X[i] + 4, Y0 + H + 44 + j * 27, '✕ ' + txt, C.coral, 13.5, 'start');
+          });
+        });
+      });
+    });
+  })();
+
+  // ---- SLIDE 03: a flow that gains a part on each beat ----
+  (function () {
+    const svg = document.getElementById('s03');
+    if (!svg) return;
+    const rng = makeRng(303);
+    svg.style.setProperty('--cs-d', '0.08s');
+    const L = 190;
+    function box(k, x, w, name) {
+      sRect(k, x, L - 28, w, 56, C.gray, 1.7, rng, 0.04);
+      sText(k, x + w / 2, L + 5, name, C.chalk, 13.5, 'middle', 'mono-lbl');
+    }
+    // beat 1: the plain flow. The arrow before the first box is long: the ring of beat 2 lands on it.
+    dg(svg, 1, function (G) {
+      sg(G, function (k) { drawDocCard(k, 168, L - 25, 56, 50, C.amber, rng); cap(k, 196, L + 52, 'nộp đơn', null, C.amber); });
+      sg(G, function (k) { sArrow(k, 230, L, 408, L, C.gray, 1.7, rng); box(k, 414, 120, 'kiểm tra form'); });
+      sg(G, function (k) { sArrow(k, 540, L, 586, L, C.gray, 1.7, rng); box(k, 592, 110, 'duyệt'); });
+      sg(G, function (k) { sArrow(k, 708, L, 754, L, C.gray, 1.7, rng); box(k, 760, 120, 'thanh toán'); });
+      sg(G, function (k) {
+        sArrow(k, 886, L, 932, L, C.gray, 1.7, rng);
+        drawDocCard(k, 938, L - 25, 56, 50, C.sage, rng);
+        drawCheck(k, 966, L + 21, 12, C.sage, rng);
+        cap(k, 966, L + 52, 'có biên lai', null, C.sage);
+      });
+    });
+    // beat 2: a ring (one narrow question) lands on the arrow before the first box
+    dg(svg, 2, function (G) {
+      sg(G, function (k) { ring(k, 310, L, 22, '1', C.gold, rng); sText(k, 340, L - 22, 'kiểm tra', C.gold, 17, 'start'); });
+      sg(G, function (k) { callout(k, 310, L - 52, 'đơn này đủ thông tin chưa?', 300); });
+    });
+    // beat 3: the two exits of the ring, drawn under the lane so nothing crosses
+    dg(svg, 3, function (G) {
+      sg(G, function (k) {
+        sLine(k, 310, L + 26, 310, L + 86, C.gold, 1.7, rng, 2);
+        sLine(k, 310, L + 86, 966, L + 86, C.gold, 1.7, rng, 2);
+        sArrow(k, 647, L + 86, 647, L + 98, C.gold, 1.7, rng);
+        sArrow(k, 966, L + 86, 966, L + 98, C.gold, 1.7, rng);
+      });
+      sg(G, function (k) { chip(k, 517, L + 100, 260, 42, 'đủ', C.sage, 'gắn nhãn chờ duyệt', 70, rng); });
+      sg(G, function (k) { chip(k, 836, L + 100, 294, 42, 'thiếu', C.amber, 'trả về người nộp', 88, rng); });
+    });
+  })();
+
+  // ---- SLIDE 04: one picture per press ----
+  (function () {
+    const svg = document.getElementById('s04');
+    const msvg = document.getElementById('s04m');
+    if (!svg || !msvg) return;
+    const rng = makeRng(404);
+    svg.style.setProperty('--cs-d', '0.09s');
+    const L = 260;
+    // The shared right half of a picture: ring → fork → two cards.
+    function exits(g, num, name, question, qw, up, down) {
+      sg(g, function (k) { ring(k, 290, L, 28, num, C.gold, rng); sText(k, 290, L + 58, name, C.gold, 17); });
+      sg(g, function (k) { callout(k, 290, L - 56, question, qw); });
+      sg(g, function (k) {
+        sLine(k, 322, L, 470, L, C.gold, 1.7, rng, 2);
+        sLine(k, 470, L - 60, 470, L + 60, C.gold, 1.7, rng, 2);
+        sArrow(k, 470, L - 60, 530, L - 60, C.gold, 1.7, rng);
+        sArrow(k, 470, L + 60, 530, L + 60, C.gold, 1.7, rng);
+      });
+      sg(g, function (k) { chip(k, 536, L - 81, 440, 42, up[0], up[1], up[2], up[3], rng); });
+      sg(g, function (k) { chip(k, 536, L + 39, 440, 42, down[0], down[1], down[2], down[3], rng); });
+    }
+    // picture 1 (beat 1)
+    stage(svg, 1, function (s) {
+      dg(s, 1, function (g) {
+        sg(g, function (k) { drawDocCard(k, 40, L - 25, 60, 50, C.amber, rng); cap(k, 70, L + 52, 'đơn đã nộp', null, C.amber); });
+        sg(g, function (k) { sArrow(k, 106, L, 254, L, C.gray, 1.7, rng); });
+        exits(g, '1', 'kiểm tra form', 'thông tin còn thiếu không?', 300,
+          ['đủ', C.sage, 'gắn nhãn chờ duyệt', 70], ['thiếu', C.amber, 'trả về người nộp', 88]);
+      });
+    });
+    // picture 2 (beat 2)
+    stage(svg, 2, function (s) {
+      dg(s, 2, function (g) {
+        sg(g, function (k) {
+          sRect(k, 30, L - 28, 150, 56, C.gray, 1.7, rng, 0.04);
+          sText(k, 105, L + 5, 'đơn đã đủ', C.chalk, 14, 'middle', 'mono-lbl');
+        });
+        sg(g, function (k) { sArrow(k, 186, L, 254, L, C.gray, 1.7, rng); });
+        exits(g, '2', 'so hạn mức', 'số tiền có vượt hạn mức không?', 300,
+          ['trong hạn mức', C.sage, 'duyệt ngay', 140], ['vượt hạn mức', C.amber, 'chuyển giám đốc', 132]);
+      });
+    });
+    // picture 3 (beat 3): the whole flow with both rings; print keeps this one
+    stage(svg, 3, function (s) {
+      dg(s, 3, function (g) {
+        const Y = 235;
+        const node = function (k, x, w, name) {
+          sRect(k, x, Y - 28, w, 56, C.gray, 1.7, rng, 0.04);
+          sText(k, x + w / 2, Y + 5, name, C.chalk, 14, 'middle', 'mono-lbl');
+        };
+        const plug = function (k, x, num, name, sub) {
+          ring(k, x, Y, 24, num, C.gold, rng);
+          sText(k, x, Y + 50, name, C.gold, 16.5);
+          sText(k, x, Y + 72, sub, C.gray, 13);
+        };
+        sg(g, function (k) { drawDocCard(k, 130, Y - 25, 56, 50, C.amber, rng); sText(k, 158, Y + 48, 'nộp đơn', C.amber, 16.5); });
+        sg(g, function (k) { sArrow(k, 192, Y, 318, Y, C.gray, 1.7, rng); });
+        sg(g, function (k) { plug(k, 346, '1', 'kiểm tra form', 'trước khi duyệt'); });
+        sg(g, function (k) { sArrow(k, 374, Y, 482, Y, C.gold, 1.7, rng); });
+        sg(g, function (k) { plug(k, 510, '2', 'so hạn mức', 'tự động'); });
+        sg(g, function (k) { sArrow(k, 538, Y, 602, Y, C.gold, 1.7, rng); node(k, 608, 110, 'duyệt'); });
+        sg(g, function (k) { sArrow(k, 724, Y, 780, Y, C.gray, 1.7, rng); node(k, 786, 130, 'thanh toán'); });
+        sg(g, function (k) {
+          sArrow(k, 922, Y, 978, Y, C.gray, 1.7, rng);
+          drawDocCard(k, 984, Y - 25, 56, 50, C.sage, rng);
+          stamp(k, 1028, Y - 22, rng);
+          sText(k, 1012, Y + 48, 'có biên lai', C.sage, 16.5);
+        });
+      });
+    }, true);
+    // The miniature in the title row: the same flow without labels; its rings light up per beat.
+    const MY = 40, mini = grp(msvg, 0);
+    const wire = function (x1, x2) { sLine(mini, x1, MY, x2, MY, C.gray, 1.3, rng, 2); };
+    drawDocCard(mini, 6, MY - 12, 30, 24, C.gray, rng);
+    wire(38, 70);
+    wire(92, 118);
+    drawBarStack(mini, 118, MY - 15, 28, 30, 10, C.gray, rng);
+    wire(148, 180);
+    wire(202, 224);
+    drawNeuralBox(mini, 224, MY - 15, 44, 30, C.sky, rng);
+    wire(270, 296);
+    wire(318, 344);
+    drawDocCard(mini, 344, MY - 12, 30, 24, C.gray, rng);
+    [['1', 81, '1 3'], ['2', 191, '2 3']].forEach(function (r) {
+      ring(mini, r[1], MY, 11, r[0], C.gold, rng, { soft: true }).setAttribute('data-lit', r[2]);
+    });
+  })();
+
+  // ---- SLIDE 05: one chart, built in three presses ----
+  (function () {
+    const svg = document.getElementById('s05');
+    if (!svg) return;
+    const rng = makeRng(505);
+    svg.style.setProperty('--cs-d', '0.12s');
+    const X0 = 150, PXD = 80, AY = 280;   // axis start, pixels per day, axis y
+    const dx = function (d) { return X0 + d * PXD; };
+    // beat 1: the axis with both end labels and its unit, in one press
+    dg(svg, 1, function (G) {
+      sg(G, function (k) {
+        sArrow(k, 120, AY, 990, AY, C.gray, 1.8, rng);
+        sText(k, dx(0), AY + 28, '0', C.dim, 12, 'middle', 'mono-lbl');
+        sText(k, dx(10), AY + 28, '10', C.dim, 12, 'middle', 'mono-lbl');
+        sText(k, 1006, AY + 5, 'ngày', C.chalk, 14, 'start');
+      });
+      sg(G, function (k) {
+        for (let d = 2; d < 10; d += 2) {
+          sLine(k, dx(d), AY, dx(d), AY + 8, C.gray, 1.5, rng, 1);
+          sText(k, dx(d), AY + 28, String(d), C.dim, 12, 'middle', 'mono-lbl');
+        }
+      });
+    });
+    // beat 2: before and after, as one comparison
+    dg(svg, 2, function (G) {
+      sg(G, function (k) {
+        sText(k, 132, 136, 'trước', C.chalk, 15.5, 'end');
+        bar(k, X0, 112, dx(9) - X0, 42, C.gray, rng);
+        sText(k, dx(9) + 14, 140, '9 ngày', C.chalk, 17, 'start', 'hand-num');
+      });
+      sg(G, function (k) {
+        sText(k, 132, 220, 'sau', C.chalk, 15.5, 'end');
+        bar(k, X0, 196, dx(4) - X0, 42, C.sage, rng);
+        sText(k, dx(4) + 14, 224, '4 ngày', C.sage, 17, 'start', 'hand-num');
+      });
+    });
+    // beat 3: the delta, on a dashed guide dropped from the end of the shorter bar
+    dg(svg, 3, function (G) {
+      sg(G, function (k) {
+        dashed(k, 'M ' + dx(4) + ' 100 L ' + dx(4) + ' 250', C.dim, 1.5);
+        sText(k, dx(4) + 14, 181, 'bớt 5 ngày', C.sage, 17, 'start', 'hand-num');
+      });
+    });
+  })();
+
+  // ---- SLIDE 06: small sketches above the code boxes (static) ----
+  (function () {
+    const a = document.getElementById('s06a');
+    if (a) {
+      const rng = makeRng(601), g = grp(a, 0), Y = 50;
+      drawDocCard(g, 20, Y - 23, 56, 46, C.gray, rng);
+      sText(g, 48, Y + 46, 'form', C.gray, 15.5);
+      sArrow(g, 90, Y, 150, Y, C.gray, 1.7, rng);
+      ring(g, 184, Y, 28, '1', C.gold, rng);
+      sArrow(g, 220, Y, 290, Y, C.gold, 1.7, rng);
+      sText(g, 304, Y - 4, 'complete = 0,90', C.sage, 15, 'start');
+      sText(g, 304, Y + 20, 'thiếu thì trả về ngay', C.dim, 13, 'start');
+    }
+    const b = document.getElementById('s06b');
+    if (b) {
+      const rng = makeRng(602), g = grp(b, 0), Y = 50;
+      sRect(g, 20, Y - 23, 96, 46, C.gray, 1.7, rng, 0.04);
+      sText(g, 68, Y + 5, 'amount', C.chalk, 13, 'middle', 'mono-lbl');
+      sArrow(g, 126, Y, 150, Y, C.gray, 1.7, rng);
+      ring(g, 184, Y, 28, '2', C.gold, rng);
+      sArrow(g, 220, Y, 290, Y, C.gold, 1.7, rng);
+      sText(g, 304, Y - 4, 'approval = "manager"', C.sage, 15, 'start');
+      sText(g, 304, Y + 20, 'confidence 0,95', C.dim, 13, 'start');
+    }
+  })();
+
+  // ---- SLIDE 07: wrap-up as a picture row; each station jumps back into its part ----
+  (function () {
+    const svg = document.getElementById('s07');
+    if (!svg) return;
+    const rng = makeRng(707);
+    svg.style.setProperty('--cs-d', '0.14s');
+    const AY = 264, PH = 178, TOP_Y = 54, BOT_Y = 294;
+    // [part label, station name, accent, above the axis?, slide to jump to, miniature]
+    const ST = [
+      ['PHẦN 1', 'Hiện trạng', C.sky, true, 2, function (g, cx, cy) {
+        [-96, 0, 96].forEach(function (ox, j) {
+          drawDocCard(g, cx + ox - 26, cy - 32, 52, 60, j === 2 ? C.coral : C.gray, rng);
+        });
+      }],
+      ['PHẦN 2', 'Luồng duyệt', C.gold, false, 3, function (g, cx, cy) {
+        drawDocCard(g, cx - 140, cy - 18, 36, 36, C.amber, rng);
+        sArrow(g, cx - 100, cy, cx - 82, cy, C.gray, 1.5, rng);
+        ring(g, cx - 60, cy, 16, '1', C.gold, rng);
+        sArrow(g, cx - 42, cy, cx - 18, cy, C.gold, 1.5, rng);
+        sRect(g, cx - 12, cy - 18, 64, 36, C.gray, 1.5, rng, 0.08);
+        sArrow(g, cx + 56, cy, cx + 86, cy, C.gray, 1.5, rng);
+        drawDocCard(g, cx + 92, cy - 18, 36, 36, C.sage, rng);
+      }],
+      ['PHẦN 3', 'Hai bước kiểm tra', C.gold, true, 4, function (g, cx, cy) {
+        callout(g, cx - 78, cy - 18, 'đủ thông tin?', 136);
+        callout(g, cx + 78, cy - 18, 'vượt hạn mức?', 146);
+        ring(g, cx - 78, cy + 18, 20, '1', C.gold, rng);
+        ring(g, cx + 78, cy + 18, 20, '2', C.gold, rng);
+        sArrow(g, cx - 56, cy + 18, cx - 8, cy + 18, C.gold, 1.5, rng);
+        sArrow(g, cx + 102, cy + 18, cx + 140, cy + 18, C.gray, 1.5, rng);
+      }],
+      ['PHẦN 4', 'Thời gian chờ', C.sage, false, 5, function (g, cx, cy) {
+        el('line', { x1: cx - 130, y1: cy + 44, x2: cx + 130, y2: cy + 44, stroke: C.gray, 'stroke-width': 1.5 }, g);
+        bar(g, cx - 130, cy - 30, 220, 24, C.gray, rng);
+        bar(g, cx - 130, cy + 6, 100, 24, C.sage, rng);
+      }],
+      ['PHẦN 5', 'Cách đặt câu hỏi', C.gold, true, 6, function (g, cx, cy) {
+        callout(g, cx, cy - 24, 'đơn này đủ thông tin chưa?', 250);
+        sLine(g, cx, cy - 22, cx, cy + 18, C.gold, 1.4, rng, 1);
+        ring(g, cx, cy + 44, 20, '?', C.gold, rng);
+      }],      // a trailing comma: the next station is one more line
+    ];
+    // Stations alternate above and below the axis, S apart, the row centred on the slide with a
+    // margin at both ends. Frames on the same side sit 2 * S apart. Add or remove an entry in ST and
+    // the row, the frame width and the scale of the miniatures follow.
+    const N = ST.length, EDGE = 14;
+    const fit = function (w) { return Math.min(264, (1152 - 2 * EDGE - w) / Math.max(1, N - 1)); };
+    const S0 = fit(N <= 5 ? 332 : N === 6 ? 312 : 258);
+    const PW = Math.min(332, 2 * S0 - 30);       // frame width
+    const S = fit(PW), X0 = (1152 - (N - 1) * S) / 2;
+    const K = PW >= 312 ? 1 : PW / 312;          // scale of a miniature, which is drawn for a 332-wide frame
+    dg(svg, 1, function (G) {
+      sg(G, function (k) { sArrow(k, 10, AY, 1144, AY, C.gray, 2.0, rng); });
+      ST.forEach(function (st, i) {
+        const cx = X0 + i * S, py = st[3] ? TOP_Y : BOT_Y, cy = py + PH / 2;
+        sg(G, function (g) {
+          g.classList.add('link');
+          sText(g, cx, st[3] ? 18 : 503, st[0], C.dim, 11.5, 'middle', 'mono-lbl');
+          sText(g, cx, st[3] ? 46 : 529, st[1], C.chalk, 18.5, 'middle', 'hand-num');
+          sRect(el('g', { 'class': 'frame' }, g), cx - PW / 2, py, PW, PH, C.faint, 1.3, rng, 0.03);
+          st[5](K === 1 ? g : el('g', { transform: 'translate(' + cx + ' ' + cy + ') scale(' + K.toFixed(3) + ') translate(' + (-cx) + ' ' + (-cy) + ')' }, g), cx, cy);
+          sLine(el('g', { 'class': 'frame' }, g), cx, st[3] ? py + PH + 2 : AY + 18, cx, st[3] ? AY - 18 : py - 2, C.faint, 1.4, rng, 1);
+          el('circle', { cx: cx, cy: AY, r: 15, fill: C.bg }, g);
+          sCircle(g, cx, AY, 15, st[2], 2.1, rng, st[2]);
+          sText(g, cx, AY + 5.5, String(i + 1), st[2], 15.5, 'middle', 'hand-num');
+          // Transparent hit area over the name, the frame and the number on the axis.
+          const hw = PW / 2 + 4, hs = 22;
+          const yA = st[3] ? 4 : AY - 15, yB = st[3] ? py + PH + 4 : py - 4, yZ = st[3] ? AY + 15 : 540;
+          const pts = st[3]
+            ? [[cx - hw, yA], [cx + hw, yA], [cx + hw, yB], [cx + hs, yB], [cx + hs, yZ], [cx - hs, yZ], [cx - hs, yB], [cx - hw, yB]]
+            : [[cx - hs, yA], [cx + hs, yA], [cx + hs, yB], [cx + hw, yB], [cx + hw, yZ], [cx - hw, yZ], [cx - hw, yB], [cx - hs, yB]];
+          const hit = el('path', {
+            'class': 'hit', 'data-goto': String(st[4]),
+            d: 'M ' + pts.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L ') + ' Z',
+            fill: 'transparent', stroke: 'none'
+          }, g);
+          el('title', {}, hit).textContent = 'Nhấn để về ' + st[0] + ' · ' + st[1];
+        });
+      });
+    });
+  })();
+
+  /* ========================================================================
+     ENGINE — do not edit.
+     Keys: → ↓ PageDown Space = next beat · ← ↑ PageUp = previous beat
+           Shift + → / ← = next / previous slide with every beat revealed
+           Home / End = first / last slide · #slide-N in the URL opens slide N
+     From a script: window.Deck.go(index, revealAll) with index from 0. Do not set location.hash by
+     hand: the engine rewrites the hash after every step, and the browser's own hashchange then
+     arrives later and repeats the navigation.
+     ======================================================================== */
+  const deck = document.getElementById('deck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const totalSlides = slides.length;
+  const pagerNum = document.getElementById('pagerNum');
+  const stepDots = document.getElementById('stepDots');
+  const progressBar = document.getElementById('progressBar');
+  let curSlide = 0;
+  let curStep = 0;
+  let writtenHash = null;   // the hash the engine itself wrote last (see syncFromHash)
+
+  function stepOf(n) { return parseInt(n.getAttribute('data-step'), 10) || 0; }
+  function maxStepOf(slideEl) {
+    let m = 0;
+    slideEl.querySelectorAll('[data-step]').forEach(function (n) {
+      const v = stepOf(n);
+      if (v > m) m = v;
+    });
+    return m;
+  }
+  // data-lit="1-2 7" = lit from beat 1 to 2 and again at beat 7
+  function inRanges(spec, step) {
+    return String(spec).trim().split(/[\s,]+/).some(function (r) {
+      if (!r) return false;
+      const p = r.split('-');
+      const a = +p[0], b = p.length > 1 ? +p[1] : a;
+      return step >= a && step <= b;
+    });
+  }
+
+  // Put one slide into the state of beat `step` (used for the screen and for print).
+  // instant = the slide was just opened or printed: a hook may skip its animation.
+  function applyStates(s, step, instant) {
+    s.querySelectorAll('[data-step]').forEach(function (n) {
+      n.classList.toggle('shown', stepOf(n) <= step);
+    });
+    // stage: the last picture that has started is the one on screen
+    const stages = Array.from(s.querySelectorAll('.stage'));
+    let on = null;
+    stages.forEach(function (n) {
+      if (stepOf(n) <= step && (!on || stepOf(n) >= stepOf(on))) on = n;
+    });
+    stages.forEach(function (n) { n.classList.toggle('stage-on', n === on); });
+    // exclusive lines: the child with the largest data-x ≤ step
+    s.querySelectorAll('[data-xgroup]').forEach(function (g) {
+      let best = null;
+      g.querySelectorAll('[data-x]').forEach(function (n) {
+        const v = +n.getAttribute('data-x');
+        if (v <= step && (!best || v >= best.v)) best = { n: n, v: v };
+      });
+      g.querySelectorAll('[data-x]').forEach(function (n) { n.classList.toggle('x-on', !!best && n === best.n); });
+    });
+    // rings that light up
+    s.querySelectorAll('[data-lit]').forEach(function (n) {
+      n.classList.toggle('lit', inRanges(n.getAttribute('data-lit'), step));
+    });
+    // per-slide hooks: svg.__apply = function (step, instant) { … }
+    s.querySelectorAll('svg, [data-hook]').forEach(function (n) {
+      if (n.__apply) n.__apply(step, !!instant);
+    });
+  }
+
+  function applyStep(instant) {
+    const s = slides[curSlide];
+    applyStates(s, curStep, instant);
+    if (instant) {
+      // a slide just opened: jump to the final frame of its entrance animations
+      s.getAnimations({ subtree: true }).forEach(function (a) { try { a.finish(); } catch (e) {} });
+    }
+    const maxS = maxStepOf(s);
+    stepDots.innerHTML = '';
+    if (maxS > 0) {
+      for (let i = 1; i <= maxS; i++) {
+        const dot = document.createElement('i');
+        if (i <= curStep) dot.className = 'on';
+        stepDots.appendChild(dot);
+      }
+    }
+    pagerNum.textContent = String(curSlide + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+    progressBar.style.width = ((curSlide + 1) / totalSlides * 100) + '%';
+    writtenHash = '#slide-' + (curSlide + 1);
+    try { history.replaceState(null, '', writtenHash); } catch (e) {}
+  }
+
+  function goSlide(index, revealAll) {
+    curSlide = Math.max(0, Math.min(totalSlides - 1, index));
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === curSlide); });
+    curStep = revealAll ? maxStepOf(slides[curSlide]) : 0;
+    applyStep(true);
+  }
+  function stepNext() {
+    if (curStep < maxStepOf(slides[curSlide])) {
+      curStep++;
+      applyStep(false);
+    } else if (curSlide < totalSlides - 1) {
+      goSlide(curSlide + 1, false);
+    }
+  }
+  function stepPrev() {
+    if (curStep > 0) {
+      curStep--;
+      applyStep(false);
+    } else if (curSlide > 0) {
+      goSlide(curSlide - 1, true);
+    }
+  }
+
+  function fit() {
+    const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    deck.style.transform = 'scale(' + scale + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  document.getElementById('btnNext').addEventListener('click', stepNext);
+  document.getElementById('btnPrev').addEventListener('click', stepPrev);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.target && e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault();
+      if (e.shiftKey) goSlide(curSlide + 1, true); else stepNext();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      if (e.shiftKey) goSlide(curSlide - 1, true); else stepPrev();
+    } else if (e.key === 'Home') {
+      e.preventDefault(); goSlide(0, false);
+    } else if (e.key === 'End') {
+      e.preventDefault(); goSlide(totalSlides - 1, true);
+    }
+  });
+
+  let tx = 0;
+  document.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 50) { if (dx < 0) stepNext(); else stepPrev(); }
+  }, { passive: true });
+
+  // Click on anything with data-goto="N": open slide N with every beat revealed.
+  document.addEventListener('click', function (e) {
+    const t = e.target;
+    const h = t && t.closest ? t.closest('[data-goto]') : null;
+    if (h) goSlide(parseInt(h.getAttribute('data-goto'), 10) - 1, true);
+  });
+
+  // Code tabs: a .stab with data-tab="x" shows the .code-pre with id "code-x" of its .code-box.
+  document.querySelectorAll('.code-tabs').forEach(function (tabs) {
+    const box = tabs.closest('.code-box');
+    tabs.querySelectorAll('.stab').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        tabs.querySelectorAll('.stab').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        box.querySelectorAll('.code-pre').forEach(function (p) { p.classList.toggle('active', p.id === 'code-' + btn.dataset.tab); });
+        btn.blur();   // the keys stay with the deck: a focused button also reacts to Space and Enter
+      });
+    });
+  });
+  // A newline right before </pre> would render as an empty line and can overflow the box.
+  document.querySelectorAll('.code-pre').forEach(function (p) { p.textContent = p.textContent.replace(/\s+$/, ''); });
+
+  function syncFromHash() {
+    if (location.hash === writtenHash) return;   // a change the engine itself made
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) {
+      goSlide(parseInt(hashMatch[1], 10) - 1, location.hash.includes('all'));
+    } else {
+      goSlide(0, false);
+    }
+  }
+  window.addEventListener('hashchange', syncFromHash);
+
+  // Print shows every slide in its final state; a stage slide keeps only its .stage-all picture.
+  window.addEventListener('beforeprint', function () {
+    slides.forEach(function (s) { applyStates(s, maxStepOf(s), true); });
+  });
+  window.addEventListener('afterprint', function () { applyStep(true); });
+
+  window.Deck = { go: goSlide, next: stepNext, prev: stepPrev, apply: applyStep, slides: slides };
+  syncFromHash();
+})();
+</script>
+</body>
+</html>

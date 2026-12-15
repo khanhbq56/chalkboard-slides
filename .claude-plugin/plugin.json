@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "chalkboard-slides",
+  "displayName": "Chalkboard Slides",
+  "description": "Hand-drawn chalkboard-style HTML slide decks that draw themselves: one key press per beat, one self-contained file.",
+  "author": {
+    "name": "khanhbq56",
+    "url": "https://github.com/khanhbq56"
+  },
+  "homepage": "https://github.com/khanhbq56/chalkboard-slides#readme",
+  "repository": "https://github.com/khanhbq56/chalkboard-slides",
+  "license": "MIT",
+  "keywords": [
+    "slides",
+    "presentation",
+    "html",
+    "svg",
+    "chalkboard",
+    "blackboard",
+    "hand-drawn",
+    "diagrams",
+    "agent-skills"
+  ]
+}
