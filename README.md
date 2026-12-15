@@ -106,7 +106,7 @@ The agent loads the skill in stages, so a deck does not cost more context than i
 
 | File | When it is read | Size |
 |---|---|---|
-| `SKILL.md` | Its name and description at the start; its body when the skill is used | 137 lines |
+| `SKILL.md` | Its name and description at the start; its body when the skill is used | 139 lines |
 | `references/design-rules.md`, `patterns.md` | At the outline, and again for each slide that is built | 188 and 138 lines |
 | `references/library.md`, `testing.md` | While drawing; before the hand-over | 216 and 182 lines |
 | `assets/template.html` | When building: the nearest sample slide, never the whole file | 7 slides |

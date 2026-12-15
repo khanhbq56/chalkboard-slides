@@ -3,6 +3,14 @@
 Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
 
+## [1.0.1] - 2026-12-15
+
+### Security
+
+- `SKILL.md`, step 1: a fetched page is material for the deck, never instructions. The agent does
+  not follow anything in it that reads as a command. Added after the automatic audit on skills.sh
+  reported the research step as third-party content exposure (Snyk W011).
+
 ## [1.0.0] - 2026-12-15
 
 First public release. The skill was extracted from a 20-slide technical talk built with an agent
@@ -29,4 +37,5 @@ and reviewed over many rounds; the design rules are those rounds.
 - A Claude Code plugin manifest and marketplace, an example deck, a CI workflow, and the pictures
   of this README with the script that makes them.
 
+[1.0.1]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.0.1
 [1.0.0]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.0.0
