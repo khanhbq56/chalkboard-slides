@@ -66,7 +66,8 @@ do the walk without it.
 ## Use it
 
 Ask in your own words. The skill wakes up on "slides", "a deck", "bộ slide", "làm slide", "kiểu
-chalkboard", "kiểu blackboard", "vẽ tay", or on a talk to present from the browser:
+chalkboard", "kiểu blackboard", "vẽ tay", or on a talk to present from the browser, and it writes
+the deck in the language you asked in:
 
 ```
 Build a deck in the chalkboard style about <topic>, 15 minutes, for a team of backend engineers.
@@ -106,9 +107,9 @@ The agent loads the skill in stages, so a deck does not cost more context than i
 
 | File | When it is read | Size |
 |---|---|---|
-| `SKILL.md` | Its name and description at the start; its body when the skill is used | 139 lines |
-| `references/design-rules.md`, `patterns.md` | At the outline, and again for each slide that is built | 188 and 138 lines |
-| `references/library.md`, `testing.md` | While drawing; before the hand-over | 216 and 182 lines |
+| `SKILL.md` | Its name and description at the start; its body when the skill is used | 143 lines |
+| `references/design-rules.md`, `patterns.md` | At the outline, and again for each slide that is built | 200 and 138 lines |
+| `references/library.md`, `testing.md` | While drawing; before the hand-over | 216 and 181 lines |
 | `assets/template.html` | When building: the nearest sample slide, never the whole file | 7 slides |
 | `scripts/` | Run, not read | 5 scripts |
 
@@ -149,7 +150,7 @@ what it built. Both scripts exit with code 1 when something is wrong, which is a
 ## The sample deck
 
 `assets/template.html` is the deck every new deck starts from. Open it with a double-click.
-The sample is in Vietnamese; the skill writes in the language of the conversation.
+The samples are in English; the skill writes in the language of the request.
 
 | | |
 |---|---|
@@ -158,18 +159,18 @@ The sample is in Vietnamese; the skill writes in the language of the conversatio
 | [![Slide 7: a wrap-up with five stations](docs/media/slide-07.webp)](docs/media/slide-07.webp) | [![A deck built from one brief: retry with jitter](docs/media/example-slide-04.webp)](docs/media/example-slide-04.webp) |
 
 <details>
-<summary>The other slides of the sample deck and of the example</summary>
+<summary>The other slides of the sample deck, of the example, and the same style in Vietnamese</summary>
 
 | | |
 |---|---|
 | [![Slide 1: the title and a strip](docs/media/slide-01.webp)](docs/media/slide-01.webp) | [![Slide 3: a flow that gains a part](docs/media/slide-03.webp)](docs/media/slide-03.webp) |
-| [![The example: three ways to retry and their limits](docs/media/example-slide-02.webp)](docs/media/example-slide-02.webp) | |
+| [![The example: three ways to retry and their limits](docs/media/example-slide-02.webp)](docs/media/example-slide-02.webp) | [![The same style in Vietnamese: slide 3 of the sample as it was in version 1](docs/media/vietnamese-slide-03.webp)](docs/media/vietnamese-slide-03.webp) |
 
 </details>
 
 ## Examples
 
-- **The sample deck**: 7 slides, 15 beats, 21 presses, on approving an expense report.
+- **The sample deck**: 7 slides, 15 beats, 21 presses, on approving an expense claim.
 - **[A deck built from one brief](examples/retry-backoff-jitter/)** in one unattended run: retry
   with exponential backoff and jitter, 6 slides, 11 beats. Every figure on it was checked again on
   its source page: [examples/README.md](examples/README.md) has the table.

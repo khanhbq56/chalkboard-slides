@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Makes the pictures of the README from the sample deck.
+"""Makes the pictures of the README from the sample deck and the example.
 
-    python docs/media/make_media.py               # slide-NN.webp, demo.gif, social-preview.png
+    python docs/media/make_media.py    # slide-NN.webp, example-slide-NN.webp, demo.gif, social-preview.png
 
 Needs Playwright with Chromium (pip install playwright; python -m playwright install chromium),
 Pillow for the stills, and ffmpeg on the PATH for the GIF. Every picture comes from
-assets/template.html as it is: nothing is drawn here.
+assets/template.html and from the example as they are: nothing is drawn here.
+vietnamese-slide-03.webp is kept from version 1.0, when the sample was in Vietnamese, and is not
+made here.
 
 The GIF does not record the deck in real time. Every animation of a beat is paused at its start and
 then moved to fixed times, so the frames are exact and the file stays small.
@@ -24,6 +26,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import walk_headless as walk  # noqa: E402
 
 DECK = ROOT / "assets" / "template.html"
+EXAMPLE = ROOT / "examples" / "retry-backoff-jitter" / "retry-backoff-jitter-slides.html"
+EXAMPLE_SHOTS = (2, 4)               # the slides of the example that the README shows
 OUT = pathlib.Path(__file__).resolve().parent
 GIF_SLIDE, GIF_BEATS = 3, 3          # the flow that gains a part: three beats
 STEP_MS, TILL_MS, HOLD = 100, 1300, 4  # one frame every 100 ms up to 1.3 s, then 4 frames of rest
@@ -36,16 +40,37 @@ PAUSE = """() => {
 SEEK = """t => document.getAnimations().forEach(function (a) { try { a.currentTime = t; } catch (e) {} })"""
 
 
-def stills(browser, tmp):
-    """The last beat of every slide, as 1280 × 720 WebP."""
-    page, _ = walk.open_deck(browser, DECK, scale=2)
+def last_beats(browser, deck, tmp):
+    """A PNG of the last beat of every slide of a deck, as the walk saves them."""
+    page, _ = walk.open_deck(browser, deck, scale=2)
     walk.shoot(page, tmp, last_only=True)
     page.close()
-    for png in sorted(tmp.glob("slide-*_beat-*.png")):
-        img = Image.open(png).convert("RGB")
-        img.resize((1280, 720), Image.LANCZOS).save(OUT / (png.name[:8] + ".webp"), quality=86, method=6)
-        png.unlink()
+    return sorted(tmp.glob("slide-*_beat-*.png"))
+
+
+def to_webp(png, name):
+    """A PNG of the walk as a 1280 × 720 WebP in the media folder; the PNG is removed."""
+    img = Image.open(png).convert("RGB")
+    img.resize((1280, 720), Image.LANCZOS).save(OUT / name, quality=86, method=6)
+    png.unlink()
+
+
+def stills(browser, tmp):
+    """The last beat of every slide of the sample deck."""
+    for png in last_beats(browser, DECK, tmp):
+        to_webp(png, png.name[:8] + ".webp")
     return sorted(p.name for p in OUT.glob("slide-*.webp"))
+
+
+def example(browser, tmp):
+    """The last beat of the slides of the example that the README shows."""
+    for png in last_beats(browser, EXAMPLE, tmp):
+        number = int(png.name[6:8])
+        if number in EXAMPLE_SHOTS:
+            to_webp(png, "example-slide-%02d.webp" % number)
+        else:
+            png.unlink()
+    return sorted(p.name for p in OUT.glob("example-slide-*.webp"))
 
 
 def frames(browser, tmp):
@@ -103,6 +128,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             print("stills:", ", ".join(stills(browser, tmp)))
+            print("example:", ", ".join(example(browser, tmp)))
             names, count = frames(browser, tmp)
             print("frames: %d, animations per beat: %s" % (len(names), count))
             social(browser, tmp)

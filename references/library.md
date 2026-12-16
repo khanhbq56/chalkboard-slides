@@ -9,8 +9,8 @@ Coordinates are those of the slide's `<svg viewBox>`; (0,0) is its top-left corn
 ```html
 <section class="slide" data-num="03">                      <!-- 01..NN in order, zero-padded -->
   <div>
-    <div class="eyebrow">Phần 2 · Luồng duyệt</div>          <!-- small mono line above the title -->
-    <h2>Một luồng duyệt <span class="y">cần thêm gì</span>?</h2>
+    <div class="eyebrow">Part 2 · The flow</div>                  <!-- small mono line above the title -->
+    <h2>What does the flow <span class="y">still need</span>?</h2>
   </div>
   <div class="svg-main">
     <svg id="s03" viewBox="0 0 1152 440" aria-label="what the picture shows, for a screen reader"></svg>
@@ -159,11 +159,11 @@ One colour means one thing across the whole deck. In HTML the same colours are t
 | Number in a ring | `hand-num` | 19 px (r 22), 21 px (r ≥ 26) |
 | Value on a chart | `hand-num` | 17 px |
 | Tick on an axis | `mono-lbl`, `C.dim` | 12 px |
-| Part label (`PHẦN 1`) | `mono-lbl`, `C.dim` | 11.5 px |
+| Part label (`PART 1`) | `mono-lbl`, `C.dim` | 11.5 px |
 
-Measured width per character (Playpen Sans and JetBrains Mono, Vietnamese text):
-handwriting ≈ 0.51 × size (`hand-num` 0.53), monospace = 0.60 × size.
-So `'kiểm tra form'` at 17 px is about 13 × 8.6 = 112 px wide. Estimates can be off by 20 % for
+Measured width per character (Playpen Sans and JetBrains Mono; the figures hold for English and
+Vietnamese text): handwriting ≈ 0.51 × size (`hand-num` 0.53), monospace = 0.60 × size.
+So `'check form'` at 17 px is about 10 × 8.6 = 86 px wide. Estimates can be off by 20 % for
 short strings: measure in the browser before tightening a layout (`text.getComputedTextLength()`).
 
 ## HTML-side pieces
@@ -171,24 +171,24 @@ short strings: measure in the browser before tightening a layout (`text.getCompu
 ```html
 <!-- Bottom line that changes on every beat. The pill is always visible from beat 1. -->
 <div class="punch" data-step="1" data-xgroup>
-  <span class="punch-pill gray">LUỒNG HIỆN TẠI</span>      <!-- .sage .sky .coral .gray -->
-  <span data-x="1">Ba bước nối thẳng: <b>không bước nào hỏi lại</b>.</span>
-  <span data-x="2">Chèn <b>một câu hỏi hẹp</b> ngay trước bước kiểm tra.</span>
+  <span class="punch-pill gray">CURRENT FLOW</span>      <!-- .sage .sky .coral .gray -->
+  <span data-x="1">Three steps in a row: <b>none of them asks again</b>.</span>
+  <span data-x="2">Insert <b>one narrow question</b> just before the check.</span>
 </div>
 
 <!-- Legend in the title row, shown with the things it names -->
 <div class="row-head">
   <div> <div class="eyebrow">…</div> <h2>…</h2> </div>
   <div class="legend" data-step="2">
-    <span><i style="background: #94A3B8;"></i>trước</span>
-    <span><i style="background: var(--sage);"></i>sau</span>
+    <span><i style="background: #94A3B8;"></i>before</span>
+    <span><i style="background: var(--sage);"></i>after</span>
   </div>
 </div>
 
 <!-- Sources at the bottom edge. The slide needs class "has-links". -->
 <div class="links">
-  <div><span class="lnk-src">TÊN NGUỒN</span><a href="https://…">Title of the page</a></div>
-  <div><span class="lnk-src">MINH HỌA</span><span class="lnk-txt">A note that is not a link</span></div>
+  <div><span class="lnk-src">SOURCE NAME</span><a href="https://…">Title of the page</a></div>
+  <div><span class="lnk-src">ILLUSTRATIVE</span><span class="lnk-txt">A note that is not a link</span></div>
 </div>
 ```
 

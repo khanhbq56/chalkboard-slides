@@ -3,6 +3,29 @@
 Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
 
+## [1.1.0] - 2026-12-16
+
+### Changed
+
+- The sample deck, the example deck, the skeleton of the speaking script and every example in the
+  references are in English. The skill writes a deck in the language of the request; the phrases
+  that wake it in Vietnamese stay in the description of `SKILL.md`.
+- `references/design-rules.md`, section 8: the copy conventions of English, next to those of
+  Vietnamese.
+- The speaking rate behind the estimate of a script: about 150 words a minute in English and 190 in
+  Vietnamese, both assumed and never timed. `scripts/check_script.py` takes 150 by default, and
+  reads the beat headings of a script in either language.
+- The pictures of the README were made again from the English decks. One picture shows the sample
+  of version 1 in Vietnamese.
+- `docs/media/make_media.py` also makes the two pictures of the example.
+
+### Fixed
+
+- Slide 3 of the sample: the two exits sit further apart, so that a longer label keeps its margin.
+- Slide 1 of the example: the title is short enough to stay on one line.
+
+[1.1.0]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.1.0
+
 ## [1.0.1] - 2026-12-15
 
 ### Security

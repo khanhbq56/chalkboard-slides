@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Retry với exponential backoff và jitter — gọi giữa các service</title>
+<title>Retry with exponential backoff and jitter — calls between services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playpen+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -327,11 +327,11 @@ svg [data-step] { transform: none; }
          ==================================================================== -->
     <section class="slide s-title active" data-num="01">
       <div>
-        <div class="eyebrow">Retry với exponential backoff và jitter · cho đội backend</div>
-        <h1>Service A gọi service B — <span class="y">lỗi tạm thời thì sao</span>?</h1>
+        <div class="eyebrow">Retry with exponential backoff and jitter · for a backend team</div>
+        <h1>A call fails — <span class="y">then what</span>?</h1>
       </div>
       <div class="svg-main">
-        <svg id="s01" viewBox="0 0 1152 300" aria-label="Luồng hôm nay: service A gọi service B, gặp lỗi tạm thời như timeout hay 503, mọi client gọi lại ngay lập tức, service trở nên quá tải"></svg>
+        <svg id="s01" viewBox="0 0 1152 300" aria-label="Today's flow: service A calls service B, meets a transient error such as a timeout or a 503, every client retries at once, the service becomes overloaded"></svg>
       </div>
     </section>
 
@@ -342,19 +342,19 @@ svg [data-step] { transform: none; }
          ==================================================================== -->
     <section class="slide has-links" data-num="02">
       <div>
-        <div class="eyebrow">Phần 1 · Hiện trạng</div>
-        <h2>Retry ngay khi gặp lỗi — <span class="y">điều gì xảy ra</span>?</h2>
+        <div class="eyebrow">Part 1 · Today</div>
+        <h2>Retrying right after an error — <span class="y">what happens</span>?</h2>
       </div>
       <div class="svg-main">
-        <svg id="s02" viewBox="0 0 1152 440" aria-label="Ba cách retry phổ biến: retry ngay lập tức, delay cố định, retry ở mọi layer; mỗi cách có hai giới hạn"></svg>
+        <svg id="s02" viewBox="0 0 1152 440" aria-label="Three common ways to retry: retry at once, a fixed delay, retry in every layer; each way has two limits"></svg>
       </div>
       <div class="punch" data-step="3">
-        <span class="punch-pill coral">HIỆN TẠI</span>
-        <span>Cả ba cách đều tạo ra <b>retry đồng thời hoặc đều nhịp</b> — service chưa hồi phục đã chịu thêm traffic.</span>
+        <span class="punch-pill coral">TODAY</span>
+        <span>All three ways produce <b>retries at once or in step</b> — traffic lands on a service that has not recovered.</span>
       </div>
       <div class="links">
-        <div><span class="lnk-src">AWS BUILDERS' LIB</span><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter (2019) — retry ở 5 layer nhân load lên 243×</a></div>
-        <div><span class="lnk-src">AZURE ARCH CENTER</span><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/retry">Retry pattern — retry policy hung hăng làm service đang quá tải thêm xấu</a></div>
+        <div><span class="lnk-src">AWS BUILDERS' LIB</span><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter (2019) — retries in 5 layers multiply the load by 243×</a></div>
+        <div><span class="lnk-src">AZURE ARCH CENTER</span><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/retry">Retry pattern — an aggressive retry policy makes an overloaded service worse</a></div>
       </div>
     </section>
 
@@ -365,21 +365,21 @@ svg [data-step] { transform: none; }
          ==================================================================== -->
     <section class="slide has-links" data-num="03">
       <div>
-        <div class="eyebrow">Phần 2 · Exponential backoff</div>
-        <h2>Nên chờ bao lâu trước khi <span class="y">bấm lại</span>?</h2>
+        <div class="eyebrow">Part 2 · Exponential backoff</div>
+        <h2>How long to wait before <span class="y">trying again</span>?</h2>
       </div>
       <div class="svg-main">
-        <svg id="s03" viewBox="0 0 1152 270" aria-label="Bốn lần gọi với khoảng chờ nhân đôi sau mỗi lần thất bại: 100 ms, 200 ms, 400 ms, 800 ms; công thức sleep bằng min của cap và base nhân 2 mũ attempt"></svg>
+        <svg id="s03" viewBox="0 0 1152 270" aria-label="Four calls with a wait that doubles after each failure: 100 ms, 200 ms, 400 ms, 800 ms; the sleep formula is the minimum of the cap and base times 2 to the power of the attempt"></svg>
       </div>
       <div class="punch" data-step="1" data-xgroup>
-        <span class="punch-pill gray">CHỜ TRƯỚC KHI BẤM LẠI</span>
-        <span data-x="1">Gặp lỗi thì <b>chờ rồi mới bấm lại</b>, không bấm ngay.</span>
-        <span data-x="2">Sleep <b>nhân đôi sau mỗi lần thất bại</b>: exponential backoff.</span>
-        <span data-x="3">Sleep bị chặn bởi <b>cap</b> — nhưng ở cap, mọi client lại cùng nhịp.</span>
+        <span class="punch-pill gray">WAIT BEFORE THE RETRY</span>
+        <span data-x="1">After an error, <b>wait, then try again</b> — never at once.</span>
+        <span data-x="2">The sleep <b>doubles after each failure</b>: exponential backoff.</span>
+        <span data-x="3">The sleep is held back by <b>cap</b> — but at the cap, every client is in step again.</span>
       </div>
       <div class="links">
-        <div><span class="lnk-src">AWS BLOG · 2015</span><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff and Jitter — công thức sleep lấy nguyên văn từ bài</a></div>
-        <div><span class="lnk-src">MINH HỌA</span><span class="lnk-txt">Chuỗi 100 · 200 · 400 · 800 ms là ví dụ cho base = 100 ms, không phải số đo.</span></div>
+        <div><span class="lnk-src">AWS BLOG · 2015</span><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff and Jitter — the sleep formula, verbatim from the post</a></div>
+        <div><span class="lnk-src">ILLUSTRATIVE</span><span class="lnk-txt">The series 100 · 200 · 400 · 800 ms is an example for base = 100 ms, not a measurement.</span></div>
       </div>
     </section>
 
@@ -391,25 +391,25 @@ svg [data-step] { transform: none; }
     <section class="slide has-links" data-num="04">
       <div class="row-head">
         <div>
-          <div class="eyebrow">Phần 3 · Jitter</div>
-          <h2>Cùng chờ, cùng bấm lại — <span class="y">sửa thế nào</span>?</h2>
+          <div class="eyebrow">Part 3 · Jitter</div>
+          <h2>Waiting in step, retrying in step — <span class="y">how to fix it</span>?</h2>
         </div>
         <div class="legend" data-step="2">
-          <span><i style="background: var(--coral);"></i>không jitter</span>
+          <span><i style="background: var(--coral);"></i>no jitter</span>
           <span><i style="background: var(--sage);"></i>full jitter</span>
         </div>
       </div>
       <div class="svg-main">
-        <svg id="s04" viewBox="0 0 1152 380" aria-label="Hai hình thay nhau trên cùng một trục thời gian: không jitter thì các lần retry dồn thành cụm đều đặn; full jitter thì cùng số retry trải đều"></svg>
+        <svg id="s04" viewBox="0 0 1152 380" aria-label="Two pictures in turn on one time axis: without jitter the retries pile up in regular clusters; with full jitter the same number of retries is spread evenly"></svg>
       </div>
       <div class="punch" data-step="1" data-xgroup>
-        <span class="punch-pill gray">QUAN SÁT</span>
-        <span data-x="1">Tới cap, retry <b>vẫn dồn thành cụm</b> — tải chỉ dời giờ, không bớt.</span>
-        <span data-x="2">AWS đo với 100 client tranh chấp: full jitter <b>giảm tổng số call hơn một nửa</b>.</span>
+        <span class="punch-pill gray">OBSERVATION</span>
+        <span data-x="1">At the cap, the retries <b>still pile up in clusters</b> — the load moves in time, it does not shrink.</span>
+        <span data-x="2">AWS measured it with 100 contending clients: full jitter <b>cut the call count by more than half</b>.</span>
       </div>
       <div class="links">
         <div><span class="lnk-src">AWS BLOG · 2015</span><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff and Jitter — "reduced our call count by more than half" (100 contending clients)</a></div>
-        <div><span class="lnk-src">MINH HỌA</span><span class="lnk-txt">Hình vẽ minh họa mô tả định tính trong bài; số "hơn một nửa" là số đo của AWS trên simulation.</span></div>
+        <div><span class="lnk-src">ILLUSTRATIVE</span><span class="lnk-txt">The picture illustrates the qualitative description in the post; "more than half" is a number AWS measured in a simulation.</span></div>
       </div>
     </section>
 
@@ -420,20 +420,20 @@ svg [data-step] { transform: none; }
          ==================================================================== -->
     <section class="slide has-links" data-num="05">
       <div>
-        <div class="eyebrow">Phần 4 · Code</div>
-        <h2>Trong code: dùng <span class="y">bộ công thức nào</span>?</h2>
+        <div class="eyebrow">Part 4 · Code</div>
+        <h2>In code: which <span class="y">set of formulas</span>?</h2>
       </div>
       <div class="two-col">
         <div class="plug-col" data-step="1">
-          <div class="plug-sketch-sm"><svg id="s05a" viewBox="0 0 540 110" aria-label="Gọi gặp lỗi, vòng 1 thêm sleep ngẫu nhiên từ 0 tới cap trước khi gọi lại"></svg></div>
+          <div class="plug-sketch-sm"><svg id="s05a" viewBox="0 0 540 110" aria-label="A call fails; ring 1 adds a random sleep from 0 to the cap before the call is repeated"></svg></div>
           <div class="code-box">
-            <div class="code-bar"><span>Full Jitter · mặc định nên dùng</span></div>
+            <div class="code-bar"><span>Full Jitter · the default choice</span></div>
 <pre class="code-pre active" id="code-fj"><span class="t-c"># Full Jitter — AWS 2015</span>
 <span class="t-k">def</span> <span class="t-fn">sleep_ms</span>(attempt):
     <span class="t-k">return</span> <span class="t-fn">random_between</span>(0,
         <span class="t-fn">min</span>(CAP, BASE * 2 ** attempt))
 
-BASE, CAP = <span class="t-n">100</span>, <span class="t-n">2000</span>  <span class="t-c"># ms — minh họa</span>
+BASE, CAP = <span class="t-n">100</span>, <span class="t-n">2000</span>  <span class="t-c"># ms — illustrative</span>
 MAX_ATTEMPTS = <span class="t-n">3</span>       <span class="t-c"># Google SRE</span>
 
 <span class="t-k">for</span> attempt <span class="t-k">in</span> <span class="t-fn">range</span>(MAX_ATTEMPTS):
@@ -444,26 +444,26 @@ MAX_ATTEMPTS = <span class="t-n">3</span>       <span class="t-c"># Google SRE</
           </div>
         </div>
         <div class="plug-col" data-step="2">
-          <div class="plug-sketch-sm"><svg id="s05b" viewBox="0 0 540 110" aria-label="Vòng 2: hai biến thể jitter khác của cùng công thức backoff"></svg></div>
+          <div class="plug-sketch-sm"><svg id="s05b" viewBox="0 0 540 110" aria-label="Ring 2: two other jitter variants of the same backoff formula"></svg></div>
           <div class="code-box">
             <div class="code-bar">
-              <span>Hai biến thể khác</span>
+              <span>Two other variants</span>
               <div class="code-tabs">
                 <button class="stab active" data-tab="ej">equal jitter</button>
                 <button class="stab" data-tab="dj">decorrelated</button>
               </div>
             </div>
-<pre class="code-pre active" id="code-ej"><span class="t-c"># Equal Jitter — giữ một nửa sleep, random nửa còn lại</span>
+<pre class="code-pre active" id="code-ej"><span class="t-c"># Equal Jitter — keep half the sleep, randomise the other half</span>
 temp = <span class="t-fn">min</span>(CAP, BASE * 2 ** attempt)
 sleep = temp / 2 + <span class="t-fn">random_between</span>(0, temp / 2)</pre>
-<pre class="code-pre" id="code-dj"><span class="t-c"># Decorrelated — sleep sau dựa trên sleep trước</span>
+<pre class="code-pre" id="code-dj"><span class="t-c"># Decorrelated — the next sleep depends on the previous one</span>
 sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</span>(BASE, sleep * 3))</pre>
           </div>
         </div>
       </div>
       <div class="links">
-        <div><span class="lnk-src">AWS BLOG · 2015</span><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff and Jitter — ba công thức sleep, nguyên văn từ figure 6 · 10 · 11</a></div>
-        <div><span class="lnk-src">GOOGLE SRE BOOK</span><a href="https://sre.google/sre-book/handling-overload/">Handling Overload — per-request retry budget: tối đa 3 attempts</a></div>
+        <div><span class="lnk-src">AWS BLOG · 2015</span><a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">Exponential Backoff and Jitter — the three sleep formulas, verbatim from figures 6 · 10 · 11</a></div>
+        <div><span class="lnk-src">GOOGLE SRE BOOK</span><a href="https://sre.google/sre-book/handling-overload/">Handling Overload — per-request retry budget: at most 3 attempts</a></div>
       </div>
     </section>
 
@@ -473,11 +473,11 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
          ==================================================================== -->
     <section class="slide" data-num="06">
       <div>
-        <div class="eyebrow">Retry với exponential backoff và jitter</div>
-        <h2>Tổng kết &amp; <span class="y">Q&amp;A</span></h2>
+        <div class="eyebrow">Retry with exponential backoff and jitter</div>
+        <h2>Wrap-up &amp; <span class="y">Q&amp;A</span></h2>
       </div>
       <div class="svg-main">
-        <svg id="s06" viewBox="0 0 1152 545" aria-label="Tổng kết bốn phần: Hiện trạng, Exponential backoff, Jitter, Code và tham số; nhấn vào một phần để quay về slide của phần đó"></svg>
+        <svg id="s06" viewBox="0 0 1152 545" aria-label="The four parts of the talk: Today, Exponential backoff, Jitter, Code and parameters; press a part to jump back to the slide of that part"></svg>
       </div>
     </section>
 
@@ -486,9 +486,9 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
 
 <div class="pager">
   <div class="step-dots" id="stepDots"></div>
-  <button id="btnPrev" aria-label="Bước trước">&#8592;</button>
+  <button id="btnPrev" aria-label="Previous step">&#8592;</button>
   <span class="pager-num" id="pagerNum">01 / 06</span>
-  <button id="btnNext" aria-label="Bước tiếp">&#8594;</button>
+  <button id="btnNext" aria-label="Next step">&#8594;</button>
 </div>
 
 <script>
@@ -851,22 +851,22 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
     const Y = 150;
     const g = grp(svg, 0);
     drawDocCard(g, 60, Y - 25, 60, 50, C.amber, rng);
-    cap(g, 90, Y + 68, 'service A', 'gọi qua HTTP', C.amber);
+    cap(g, 90, Y + 68, 'service A', 'over HTTP', C.amber);
     sArrow(g, 128, Y, 240, Y, C.gray, 1.7, rng);
     sRect(g, 246, Y - 28, 140, 56, C.gray, 1.7, rng, 0.04);
     sText(g, 316, Y + 5, 'service B', C.chalk, 14, 'middle', 'mono-lbl');
     sArrow(g, 392, Y, 500, Y, C.gray, 1.7, rng);
     drawCross(g, 540, Y, 26, C.coral, rng);
-    cap(g, 540, Y + 68, 'lỗi tạm thời', 'timeout · 503', C.coral);
+    cap(g, 540, Y + 68, 'transient error', 'timeout · 503', C.coral);
     sArrow(g, 572, Y, 668, Y, C.gray, 1.7, rng);
     loopGlyph(g, 706, Y);
-    cap(g, 706, Y + 68, 'retry ngay', 'cùng lúc ở mọi client', C.gray);
+    cap(g, 706, Y + 68, 'retry at once', 'in every client at once', C.gray);
     sArrow(g, 738, Y, 880, Y, C.gray, 1.7, rng);
     drawBarStack(g, 886, Y - 30, 84, 60, 8, C.coral, rng);
     drawCross(g, 976, Y - 26, 16, C.coral, rng);
-    cap(g, 928, Y + 68, 'service quá tải', 'hàng đợi phình ra', C.coral);
+    cap(g, 928, Y + 68, 'service overloaded', 'the queue balloons', C.coral);
 
-    // vòng lặp "retry ngay": vòng tròn + đầu mũi tên để đọc là một vòng lặp
+    // the loop of "retry at once": a circle plus an arrow head, so that it reads as a loop
     function loopGlyph(k, cx) {
       sCircle(k, cx, Y, 19, C.gray, 2.2, rng);
       sArrow(k, cx + 15, Y - 11, cx + 26, Y - 4, C.gray, 1.9, rng);
@@ -880,28 +880,28 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
     const rng = makeRng(202);
     svg.style.setProperty('--cs-d', '0.1s');
     const X = [24, 406, 788], W = 340, Y0 = 30, H = 250;
-    function iconLoop(k, color) {          // retry ngay: cung tròn + đầu mũi tên
+    function iconLoop(k, color) {          // retry at once: an arc plus an arrow head
       el('path', { d: 'M 17 0 A 17 17 0 1 1 0 -17', fill: 'none', stroke: color, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, k);
       sArrow(k, 0, -17, 12, -17, color, 1.9, rng);
     }
-    function iconClock(k, color) {         // delay cố định: đồng hồ
+    function iconClock(k, color) {         // fixed delay: a clock
       sCircle(k, 0, 0, 19, color, 2.2, rng);
       sLine(k, 0, 0, 0, -11, color, 1.9, rng, 1);
       sLine(k, 0, 0, 8, 4, color, 1.9, rng, 1);
     }
-    function iconLayers(k, color) {        // retry ở mọi layer: 3 tầng, mỗi tầng một vòng
+    function iconLayers(k, color) {        // retry in every layer: three layers, one loop on each
       [-20, -2, 16].forEach(function (yy) {
         sRect(k, -26, yy, 30, 12, color, 1.7, rng);
         sCircle(k, 17, yy + 6, 6.5, color, 1.7, rng);
       });
     }
     const CARDS = [
-      ['1. Retry ngay lập tức', iconLoop,
-        ['thêm đòn vào service đang quá tải', 'client nào cũng bấm lại cùng lúc']],
-      ['2. Delay cố định', iconClock,
-        ['vẫn đồng bộ: cùng chờ, cùng bấm', 'đỉnh tải lặp lại đều theo chu kỳ']],
-      ['3. Retry ở mọi layer', iconLayers,
-        ['5 layer × 3 lần: load nhân 243×', 'không idempotent: nhân cả tác dụng phụ']]
+      ['1. Retry at once', iconLoop,
+        ['another blow to an overloaded service', 'every client retries at the same moment']],
+      ['2. Fixed delay', iconClock,
+        ['still in step: all wait, all retry', 'the load peak repeats on a cycle']],
+      ['3. Retry in every layer', iconLayers,
+        ['5 layers × 3 tries: load × 243', 'not idempotent: side effects multiply']]
     ];
     // beat 1: the three cards, one after another
     dg(svg, 1, function (G) {
@@ -943,13 +943,13 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
     }
     // beat 1: attempts with growing waits
     dg(svg, 1, function (G) {
-      sg(G, function (k) { callBox(k, 60, 110, 'gọi 1', C.amber); });
+      sg(G, function (k) { callBox(k, 60, 110, 'call 1', C.amber); });
       sg(G, function (k) { gap(k, 170, 250, '+100 ms', 210); });
-      sg(G, function (k) { callBox(k, 250, 110, 'gọi 2', C.gray); });
+      sg(G, function (k) { callBox(k, 250, 110, 'call 2', C.gray); });
       sg(G, function (k) { gap(k, 360, 615, '+200 ms', 487); });
-      sg(G, function (k) { callBox(k, 615, 110, 'gọi 3', C.gray); });
+      sg(G, function (k) { callBox(k, 615, 110, 'call 3', C.gray); });
       sg(G, function (k) { gap(k, 725, 845, '+400 ms', 785); });
-      sg(G, function (k) { callBox(k, 845, 110, 'gọi 4', C.gray); });
+      sg(G, function (k) { callBox(k, 845, 110, 'call 4', C.gray); });
       sg(G, function (k) { gap(k, 955, 1035, '+800 ms', 995); sText(k, 1070, L + 6, '…', C.dim, 19); });
     });
     // beat 2: the backoff ring on the second gap + the formula from the source
@@ -958,7 +958,7 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
         ring(k, 430, L, 22, '1', C.gold, rng);
         sText(k, 458, L - 24, 'exponential backoff', C.gold, 15, 'start');
       });
-      sg(G, function (k) { callout(k, 430, L - 52, 'sau mỗi lần thất bại, sleep nhân đôi', 300); });
+      sg(G, function (k) { callout(k, 430, L - 52, 'after each failure the sleep doubles', 300); });
       sg(G, function (k) { sText(k, 1128, 70, 'sleep = min(cap, base * 2 ** attempt)', C.gold, 14, 'end', 'mono-lbl'); });
     });
     // beat 3: the cap ring on the third gap + the wall that leads to jitter
@@ -967,8 +967,8 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
         ring(k, 760, L, 22, '2', C.gold, rng);
         sText(k, 788, L - 24, 'cap', C.gold, 16, 'start');
       });
-      sg(G, function (k) { callout(k, 760, L - 52, 'sleep không được vượt quá cap', 280); });
-      sg(G, function (k) { sText(k, 640, L + 78, '✕ tới cap: mọi client lại bấm cùng lúc theo chu kỳ', C.coral, 14, 'start'); });
+      sg(G, function (k) { callout(k, 760, L - 52, 'the sleep must not exceed cap', 280); });
+      sg(G, function (k) { sText(k, 640, L + 78, '✕ at the cap: every client retries together again, on a cycle', C.coral, 14, 'start'); });
     });
   })();
 
@@ -992,7 +992,7 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
           sText(j, x, AY + 30, String(t), C.dim, 12, 'middle', 'mono-lbl');
         }
       });
-      sg(k, function (j) { sText(j, X0 - 20, 96, 'mỗi vạch dọc = một lần retry đến service B', C.dim, 13.5, 'start'); });
+      sg(k, function (j) { sText(j, X0 - 20, 96, 'each vertical line = one retry reaching service B', C.dim, 13.5, 'start'); });
     }
     function burst(k, cx, n, color, up) {
       for (let i = 0; i < n; i++) {
@@ -1005,8 +1005,8 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
       dg(s, 1, function (g) {
         axis(g);
         sg(g, function (k) {
-          sText(k, X0 - 20, 56, 'không jitter', C.coral, 21, 'start', 'hand-num');
-          sText(k, X0 - 20, 132, 'retry dồn thành cụm, cách đều 2 s', C.coral, 14.5, 'start');
+          sText(k, X0 - 20, 56, 'no jitter', C.coral, 21, 'start', 'hand-num');
+          sText(k, X0 - 20, 132, 'retries pile up in clusters, 2 s apart', C.coral, 14.5, 'start');
         });
         sg(g, function (k) {
           burst(k, 168, 6, C.coral, 34);
@@ -1020,7 +1020,7 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
         axis(g);
         sg(g, function (k) {
           sText(k, X0 - 20, 56, 'full jitter', C.sage, 21, 'start', 'hand-num');
-          sText(k, X0 - 20, 132, 'cùng số retry, trải đều theo thời gian', C.sage, 14.5, 'start');
+          sText(k, X0 - 20, 132, 'the same retries, spread evenly over time', C.sage, 14.5, 'start');
         });
         sg(g, function (k) {
           burst(k, 168, 6, C.sage, 34);
@@ -1039,22 +1039,22 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
     if (a) {
       const rng = makeRng(501), g = grp(a, 0), Y = 50;
       sRect(g, 20, Y - 23, 108, 46, C.gray, 1.7, rng, 0.04);
-      sText(g, 74, Y + 5, 'gọi lỗi', C.chalk, 13, 'middle', 'mono-lbl');
+      sText(g, 74, Y + 5, 'failed call', C.chalk, 13, 'middle', 'mono-lbl');
       sArrow(g, 134, Y, 158, Y, C.gray, 1.7, rng);
       ring(g, 192, Y, 26, '1', C.gold, rng);
       sArrow(g, 224, Y, 282, Y, C.gold, 1.7, rng);
-      sText(g, 298, Y - 4, 'sleep ngẫu nhiên', C.sage, 15, 'start');
-      sText(g, 298, Y + 20, 'từ 0 tới cap, rồi gọi lại (tối đa 3 lần)', C.dim, 13, 'start');
+      sText(g, 298, Y - 4, 'random sleep', C.sage, 15, 'start');
+      sText(g, 298, Y + 20, 'from 0 to cap, then call again, at most 3 times', C.dim, 13, 'start');
     }
     const b = document.getElementById('s05b');
     if (b) {
       const rng = makeRng(502), g = grp(b, 0), Y = 50;
       sRect(g, 20, Y - 23, 108, 46, C.gray, 1.7, rng, 0.04);
-      sText(g, 74, Y + 5, 'gọi lỗi', C.chalk, 13, 'middle', 'mono-lbl');
+      sText(g, 74, Y + 5, 'failed call', C.chalk, 13, 'middle', 'mono-lbl');
       sArrow(g, 134, Y, 158, Y, C.gray, 1.7, rng);
       ring(g, 192, Y, 26, '2', C.gold, rng);
       sArrow(g, 224, Y, 282, Y, C.gold, 1.7, rng);
-      sText(g, 298, Y - 4, 'hai cách random khác', C.sage, 15, 'start');
+      sText(g, 298, Y - 4, 'two other ways to randomise', C.sage, 15, 'start');
       sText(g, 298, Y + 20, 'equal jitter · decorrelated jitter', C.dim, 13, 'start');
     }
   })();
@@ -1069,13 +1069,13 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
     const CX = [180, 456, 696, 972];
     // [part label, station name, accent, above the axis?, slide to jump to, miniature]
     const ST = [
-      ['PHẦN 1', 'Hiện trạng', C.coral, true, 2, function (g, cx, cy) {
+      ['PART 1', 'Today', C.coral, true, 2, function (g, cx, cy) {
         [-84, 0, 84].forEach(function (ox) {
           sRect(g, cx + ox - 26, cy - 22, 52, 44, C.gray, 1.6, rng, 0.04);
           drawCross(g, cx + ox, cy, 13, C.coral, rng);
         });
       }],
-      ['PHẦN 2', 'Exponential backoff', C.gold, false, 3, function (g, cx, cy) {
+      ['PART 2', 'Exponential backoff', C.gold, false, 3, function (g, cx, cy) {
         sRect(g, cx - 146, cy - 16, 56, 32, C.amber, 1.6, rng, 0.04);
         sArrow(g, cx - 88, cy, cx - 46, cy, C.gray, 1.5, rng);
         ring(g, cx - 22, cy, 14, '1', C.gold, rng);
@@ -1083,12 +1083,12 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
         sRect(g, cx + 46, cy - 16, 56, 32, C.gray, 1.5, rng, 0.04);
         sArrow(g, cx + 108, cy, cx + 136, cy, C.gray, 1.5, rng);
       }],
-      ['PHẦN 3', 'Jitter', C.sage, true, 4, function (g, cx, cy) {
+      ['PART 3', 'Jitter', C.sage, true, 4, function (g, cx, cy) {
         el('line', { x1: cx - 130, y1: cy + 40, x2: cx + 130, y2: cy + 40, stroke: C.gray, 'stroke-width': 1.4 }, g);
         for (let i = 0; i < 5; i++) sLine(g, cx - 98 + i * 3, cy + 34, cx - 98 + i * 3, cy + 8, C.coral, 1.8, rng, 1);
         for (let i = 0; i < 9; i++) sLine(g, cx - 40 + i * 21, cy + 34, cx - 40 + i * 21, cy + 12, C.sage, 1.8, rng, 1);
       }],
-      ['PHẦN 4', 'Code & tham số', C.gold, false, 5, function (g, cx, cy) {
+      ['PART 4', 'Code & parameters', C.gold, false, 5, function (g, cx, cy) {
         drawBarStack(g, cx - 128, cy - 26, 132, 52, 4, C.gray, rng);
         ring(g, cx + 62, cy, 18, '1', C.gold, rng);
         sText(g, cx + 62, cy + 46, 'random(0, …)', C.dim, 12, 'middle', 'mono-lbl');
@@ -1119,7 +1119,7 @@ sleep = <span class="t-fn">min</span>(CAP, <span class="t-fn">random_between</sp
             d: 'M ' + pts.map(function (q) { return q[0] + ' ' + q[1]; }).join(' L ') + ' Z',
             fill: 'transparent', stroke: 'none'
           }, g);
-          el('title', {}, hit).textContent = 'Nhấn để về ' + st[0] + ' · ' + st[1];
+          el('title', {}, hit).textContent = 'Press to go back to ' + st[0] + ' · ' + st[1];
         });
       });
     });

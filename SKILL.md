@@ -15,7 +15,7 @@ compatibility: >-
   playwright; python -m playwright install chromium) or a browser tool of the agent.
 metadata:
   author: khanhbq56
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Chalkboard slides
@@ -74,7 +74,9 @@ One row per slide, sent to the requester as text:
 ### 3. Build
 
 1. Copy `assets/template.html` to `<topic>-slides.html` in the workspace. Change `<title>`; remove
-   the words "bộ slide mẫu".
+   the words "sample deck". Write the deck in the language of the request: the samples are in
+   English and carry no language of their own; technical terms stay in English
+   (`references/design-rules.md`, section 8).
 2. For each slide of the outline take the nearest sample slide: copy its `<section>` and its JS block,
    then replace the content (`references/patterns.md`). Draw only with the functions of the library.
 3. Delete the sample slides that are not used, section and JS block together. Renumber `data-num`,
@@ -118,7 +120,9 @@ Follow `references/testing.md`; in short:
 
 Write it from `assets/script-template.md` after the slides are stable, in the conversation's
 language with technical terms in English. The script is carried by its lead-ins and does not read
-the slide aloud. Check it: `python -I scripts/check_script.py script.md slide_texts.txt`.
+the slide aloud. Check it: `python -I scripts/check_script.py script.md slide_texts.txt 150`
+(the last number is the speaking rate in words a minute: about 150 for English and 190 for
+Vietnamese, both assumed, neither timed).
 
 ## Rules
 

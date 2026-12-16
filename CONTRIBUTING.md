@@ -16,9 +16,9 @@ A rule with a case behind it goes straight in; a rule without one is discussed f
   described but not built yet: those are good first contributions.
 - **A deck built with the skill**, as an example. It must pass both checks, and every number on
   it must come from a source listed on the slide.
-- **A language.** The sample deck and the example are in Vietnamese. A deck in another language
-  that passes the checks would show that the template travels, and the copy conventions of that
-  language could be added next to the Vietnamese ones.
+- **A language.** The samples are in English; the copy conventions of English and Vietnamese are
+  in `references/design-rules.md`. A deck in another language that passes the checks would show
+  that the template travels, and the conventions of that language could be added next to those two.
 
 ## Before you open a pull request
 
@@ -45,10 +45,11 @@ Look at a picture of every beat you changed: `walk_headless.py --shots shots/` w
 | `assets/template.html` | The sample deck: styles, drawing library, engine, seven slides | The blocks `CORE STYLES`, `DECK LIB` and `ENGINE` change only with a reason in the commit |
 | `scripts/` | The checks | Each script explains itself at its top and fails with a message that says what to do |
 | `examples/` | Decks built with the skill, each with the text of its beats | Checked like the template |
-| `docs/media/` | The pictures of the README, and the script that makes them | `python docs/media/make_media.py` after a change to the template |
+| `docs/media/` | The pictures of the README, and the script that makes them | `python docs/media/make_media.py` after a change to the template or to the example |
 
-Documents are written in English. The sample content may be in any language. Every text file keeps
-LF line endings, which `.gitattributes` enforces.
+Documents and samples are written in English; the description of `SKILL.md` keeps the phrases that
+wake the skill in Vietnamese. Every text file keeps LF line endings, which `.gitattributes`
+enforces.
 
 ## Commits and releases
 

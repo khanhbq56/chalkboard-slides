@@ -31,8 +31,7 @@ warnings too). `<skills>` is where the agent keeps personal skills (`~/.agents/s
 python -I -X utf8 <skills>/vietnamese-tech-writing/scripts/validate_copy.py <deck>.html --register eng-impersonal
 ```
 
-The sample deck passes with 0 errors and 0 warnings; the copy rules it checks are in
-`design-rules.md`, section 8.
+The copy rules that validator checks are the Vietnamese ones in `design-rules.md`, section 8.
 
 ## 2. Walk the whole deck in the browser
 

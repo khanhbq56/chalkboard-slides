@@ -109,7 +109,7 @@ of stations: add or remove an entry in the `ST` array (it ends with a trailing c
 station is one more line) and the spacing, the frame width and the scale of the miniatures follow.
 Up to five stations keep frames 332 wide; six and seven get narrower frames, in which the
 miniatures shrink. Frames on the same side of the axis sit two steps apart, which is why they never
-touch. Each station, in one `sg`: the part label (`PHẦN n`, mono, dim); the name (`hand-num`,
+touch. Each station, in one `sg`: the part label (`PART n`, mono, dim); the name (`hand-num`,
 18.5 px); a `sRect` frame inside a `<g class="frame">`; a small picture of that part; a stem to the
 axis; a numbered node (`sCircle` r 15) on the axis; and a transparent `<path class="hit"
 data-goto="N">` over the name, the frame and the node. The station group has class `link`, which
@@ -134,5 +134,5 @@ with this template yet: budget a look at every beat, and apply the rules above.
   its chart. Current models from several providers, never a live leaderboard rank.
 - **A map that zooms out:** beat 1 the few things under talk, beat 2 the lines between them, beat 3
   the wider field drawn smaller and dimmer around them.
-- **A limitation slide:** the list under the plain word `Hạn chế:` (never a coined label), and a
+- **A limitation slide:** the list under the plain word `Limitations:` (never a coined label), and a
   closing card that says when the thing should be used.

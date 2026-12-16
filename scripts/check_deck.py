@@ -36,7 +36,7 @@ def main(path):
         print("PROBLEM: file is not valid UTF-8:", e)
         return 1
     if unicodedata.normalize("NFC", t) != t:
-        notes.append("file is not NFC-normalised (Vietnamese letters in two code forms)")
+        notes.append("file is not NFC-normalised (some letters are written in two code forms)")
 
     # ---- 1. the file carries everything ----
     if re.search(r"<script[^>]*\ssrc=", t):
@@ -154,8 +154,8 @@ def main(path):
         notes.append("a newline right before </pre> (the engine trims it; it would render as an empty line)")
     if re.search(r"\b(TODO|TBD|FIXME|lorem ipsum)\b", t, flags=re.I):
         notes.append("placeholder text found (TODO / TBD / FIXME / lorem ipsum)")
-    if "bộ slide mẫu" in t:
-        notes.append("the sample title is still there (Demo · bộ slide mẫu): the deck was not renamed")
+    if "Demo · sample deck" in t or "bộ slide mẫu" in t:
+        notes.append('the sample title is still there ("Demo · sample deck"): the deck was not renamed')
     no_comments = re.sub(r"<!--[\s\S]*?-->|/\*[\s\S]*?\*/", "", t)
     bare = len(re.findall(r"<svg\b(?![^>]*aria-)", no_comments))
     if bare:

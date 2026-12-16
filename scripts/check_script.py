@@ -5,10 +5,12 @@
     python -I scripts/check_script.py script.md slide_texts.txt [wpm]
 
 script.md        one "### SLIDE NN — <title>" section per slide; what is said is in straight double
-                 quotes ("…"); each beat is a "#### … Nhịp k — …" heading (see assets/script-template.md)
+                 quotes ("…"); each beat is a "#### … Beat k — …" heading ("Nhịp k" in a Vietnamese
+                 script; see assets/script-template.md)
 slide_texts.txt  the lines returned by __deckCheck.lines(report.texts) after
                  __deckCheck.run({ texts: true }) in the browser (scripts/deck_check.js)
-wpm              speaking rate for the duration estimate (default 190; an assumption, not a measurement)
+wpm              speaking rate for the duration estimate (default 150, a rate assumed for English;
+                 about 190 for Vietnamese; neither was measured)
 
 Checks per slide: the title equals the title of the deck; the beats equal the deck's; how much of
 what is said also appears on the slide (shared runs of 28 letters or more); numbers that are said
@@ -72,7 +74,7 @@ def main(script_path, dump_path, wpm):
         stitle = m.group(1) if m else ""
         if squash(stitle) != squash(titles[n]):
             problems.append(f"slide {n}: title differs: script {stitle!r}, deck {titles[n]!r}")
-        sbeats = [int(x) for x in re.findall(r"^#### .*?Nhịp (\d+) — ", body, flags=re.M)]
+        sbeats = [int(x) for x in re.findall(r"^#### .*?(?:Beat|Nhịp) (\d+) — ", body, flags=re.M)]
         if sbeats != list(range(1, beats[n] + 1)):
             problems.append(f"slide {n}: beats in the script {sbeats}, the deck has 1..{beats[n]}")
         shared, extra, words, said = [], [], 0, 0
@@ -117,4 +119,4 @@ if __name__ == "__main__":
     if len(sys.argv) not in (3, 4):
         print("usage: python -I scripts/check_script.py <script.md> <slide_texts.txt> [words per minute]")
         raise SystemExit(2)
-    raise SystemExit(main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) == 4 else 190))
+    raise SystemExit(main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) == 4 else 150))

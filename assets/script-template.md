@@ -1,58 +1,59 @@
-# Script nói — <Tên bài>
+# Speaking script — <Title of the talk>
 
-*(<N> slide · <K> nhịp · <P> lần bấm · khoảng <M> phút nếu nói 190 từ/phút — con số giả định, chưa bấm giờ)*
+*(<N> slides · <K> beats · <P> presses · about <M> minutes at 150 words a minute in English, 190 in Vietnamese — assumed rates, never timed)*
 
-**Cách dùng.** Mỗi slide: đọc câu *Vào slide* → từng nhịp (*Dẫn* rồi *Nói*) → câu *Nối* ngay trước khi bấm.
-Chữ trong ngoặc kép là chữ nói ra ngoài miệng. Phần còn lại là ghi chú cho người nói, không đọc.
+**How to use it.** For each slide: read the *Enter* line → each beat (*Lead*, then *Say*) → the *Bridge*
+line, right before the press. Text in straight quotes is spoken aloud. The rest is a note for the
+speaker and is not read.
 
-Nguyên tắc: script không đọc lại chữ trên slide. Chỉ vào cái có trên slide thì được, nhắc lại thì không.
+Rule: the script does not read the slide aloud. Pointing at what is on the slide is fine; repeating it is not.
 
-## Bảng dẫn dắt nhanh
+## Quick guide
 
-| Slide | Tiêu đề | Nhịp | Slide này xác lập điều gì | Câu để nối sang slide sau |
+| Slide | Title | Beats | What this slide establishes | The line that joins the next slide |
 |---|---|---|---|---|
-| **01** | `<Tiêu đề>` | 0 | <bối cảnh> | — |
-| **02** | `<Tiêu đề>` | 3 | <điều xác lập> | "<câu nối>" |
-| **NN** | `<Tiêu đề cuối>` | 1 | <tổng kết> | — |
+| **01** | `<Title>` | 0 | <context> | — |
+| **02** | `<Title>` | 3 | <what it establishes> | "<bridge>" |
+| **NN** | `<Title of the last slide>` | 1 | <summary> | — |
 
-## Nếu thiếu giờ, cắt theo thứ tự
+## If time runs short, cut in this order
 
-1. <nhịp ít quan trọng nhất> — còn đủ ý ở slide sau.
-2. <ví dụ thứ hai của một khái niệm>.
-3. <phần nào>.
+1. <the least important beat> — the next slide still carries the idea.
+2. <the second example of a concept>.
+3. <a whole part>.
 
-## <Phần 1> · <tên phần>
+## <Part 1> · <name of the part>
 
-### SLIDE 01 — `<Tiêu đề slide 1>`
-**Vào slide:** "<câu mở đầu: đây là bài về gì, dành cho ai, khoảng bao nhiêu phút>"
+### SLIDE 01 — `<Title of slide 1>`
+**Enter:** "<opening line: what the talk is about, for whom, about how many minutes>"
 
-### SLIDE 02 — `<Tiêu đề slide 2>` *(3 lần bấm)*
-**Vào slide:** "<câu dẫn từ slide trước sang>"
+### SLIDE 02 — `<Title of slide 2>` *(3 presses)*
+**Enter:** "<the line that leads over from the slide before>"
 
-#### `[BẤM →]` Nhịp 1 — <tên nhịp>
-**Dẫn:** <chỉ vào cái vừa xuất hiện, nửa câu>.
-**Nói:** "<nội dung>"
+#### `[PRESS →]` Beat 1 — <name of the beat>
+**Lead:** <point at what has just appeared, half a sentence>.
+**Say:** "<content>"
 
-#### `[BẤM →]` Nhịp 2 — <tên nhịp>
-**Dẫn:** <…>.
-**Nói:** "<nội dung>"
+#### `[PRESS →]` Beat 2 — <name of the beat>
+**Lead:** <…>.
+**Say:** "<content>"
 
-#### `[BẤM →]` Nhịp 3 — <tên nhịp>
-**Dẫn:** <…>.
-**Nói:** "<nội dung, chậm, là câu chốt của slide>"
-**Nối sang Slide 03:** "<câu hỏi tự nhiên mà slide sau trả lời>"
+#### `[PRESS →]` Beat 3 — <name of the beat>
+**Lead:** <…>.
+**Say:** "<content, slowly: the closing line of the slide>"
+**Bridge to Slide 03:** "<the natural question that the next slide answers>"
 
-### SLIDE NN — `<Tiêu đề slide cuối>` *(1 lần bấm)*
-**Vào slide:** "<tổng kết bằng một câu>"
+### SLIDE NN — `<Title of the last slide>` *(1 press)*
+**Enter:** "<the summary in one sentence>"
 
-#### `[BẤM →]` Nhịp 1 — Các trạm
-**Dẫn:** <vòng tay qua trục, từng trạm một>.
-**Nói:** "<nhắc lại mỗi phần trong nửa câu; mời câu hỏi; nhấn vào một trạm nếu có người hỏi về phần đó>"
+#### `[PRESS →]` Beat 1 — The stations
+**Lead:** <a sweep of the hand along the axis, station by station>.
+**Say:** "<each part recalled in half a sentence; invite questions; press a station if someone asks about that part>"
 
-## Hỏi & đáp
+## Questions and answers
 
-### <Câu hỏi 1>?
-<Trả lời ngắn, kèm số và nguồn; nếu chưa kiểm chứng thì ghi rõ.>
+### <Question 1>?
+<Short answer, with the number and its source; say so when it is not verified.>
 
-### <Câu hỏi 2>?
+### <Question 2>?
 <…>

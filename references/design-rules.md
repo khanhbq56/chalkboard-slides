@@ -7,10 +7,10 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
 ## 1. Titles
 
 - A title states the question the slide answers, or a neutral situation. It never states the finding
-  and it never carries the count ("Ba cách… đã sai ở đâu?", not "Ba cách đều lỗi thời").
+  and it never carries the count ("Where do the three ways fail?", not "All three ways are outdated").
 - An assertion is acceptable in a title only when the slide before has led the audience to it.
 - Put the key phrase of a title in gold (`<span class="y">`), one phrase, never the whole title.
-- A pronoun in a title ("cái gì", "ở đâu") must point at something shown on the slide just before.
+- A pronoun in a title ("what", "where") must point at something shown on the slide just before.
   Do not lean on a pronoun in three titles in a row, and do not stretch one point over three slides.
 - The title of the first slide is the name of the talk, short enough to stay on one line at 66 px
   (about 30 characters). The first question of the talk is asked by slide 2.
@@ -39,9 +39,9 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
 - Names of the things a slide walks through go in the title row, at near-title size (about 34 px),
   when the picture does not carry them. The bottom line keeps only the takeaway.
 - A block that cannot be read from the back of the room gets explained in two words or is removed.
-- No instruction or hint lines on a slide ("press → to continue", "chưa đo", "kỳ vọng"). What the
-  audience must know about a number is said, or it is in the source row.
-- Limitations are labelled with the plain word `Hạn chế:`, never with a coined label.
+- No instruction or hint lines on a slide ("press → to continue", "not measured", "expected"). What
+  the audience must know about a number is said, or it is in the source row.
+- Limitations are labelled with the plain word `Limitations:`, never with a coined label.
 - A code box appears only when the call or the schema is the topic. Never on a concept slide or a
   case-study slide.
 - One slide does not carry the proposals for several parts. Each part gets its own concluding slide;
@@ -92,10 +92,10 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
 - An attributed number names its source on the slide (a source row at the bottom edge). An
   unsourced number may stay only as an estimate, and the slide or the script must say it is one.
 - Numbers that must agree on one slide are reviewed as a set, not one by one:
-  - a ratio says what it counts ("giá input đắt hơn 2,4×", not just "đắt hơn 2,4×");
+  - a ratio says what it counts ("the input price is 2.4× higher", not just "2.4× higher");
   - parallel examples keep the same structure, and a number in a sketch equals the number in the
     code under it;
-  - no absolute claim without a source ("100%", "luôn", "không bao giờ");
+  - no absolute claim without a source ("100%", "always", "never");
   - when one number changes, sweep every label that was derived from it.
 - When the requester dictates a replacement figure and says the point must land, put the figure on
   the slide and put the emphasis in the script.
@@ -115,14 +115,26 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
 - **Wrap-up.** It summarises the whole talk as a picture row: one station per part, short noun names,
   a small picture of that part in each frame, no caption lines and no conclusion strip. Each station
   is a way back into its part. Offer two or three alternatives for the title of the talk.
-- **Limitations.** A list under `Hạn chế:`, then one card that says when the thing should be used.
+- **Limitations.** A list under `Limitations:`, then one card that says when the thing should be used.
 - **Links.** A link is white text followed by a coloured `↗`; the link text itself is never coloured.
   Footers and source rows sit at the bottom edge of the slide.
 
 ## 8. Language
 
-- Write in the language of the conversation; keep technical terms in English (model, embedding,
-  rerank, pipeline, token, benchmark, latency, confidence).
+- Write in the language of the request. The samples in this skill are in English and carry no
+  language of their own. Keep technical terms in English whichever language the deck is in (model,
+  embedding, rerank, pipeline, token, benchmark, latency, confidence).
+- English copy:
+  - In prose, a decimal point and a thousands comma (`2.4×`, `1,500 characters`; four digits and up
+    always get the comma).
+  - Inside code, the way the code writes it (`0.94`, `1500`).
+  - One spelling in the whole file, US or UK, never mixed (`color`, `colour`): one word of the
+    other is enough to make the copy look mixed.
+  - No superlative without a source (`the only`, `the best`, `the leading`); plain comparisons
+    (`highest`, `lowest`, `most important`) are fine.
+  - Plain words over jargon and over translated idioms.
+  - In a speaking script the speaker says "I" and addresses the audience as "you".
+  - The file is NFC and uses LF line endings.
 - Vietnamese copy:
   - In prose, a decimal comma and a thousands dot (`2,4×`, `1.500 ký tự`; four digits and up always
     get the dot). A percentage never takes a decimal point. A value with three decimals is written
@@ -169,8 +181,8 @@ It is written only when asked, after the slides are stable.
   sentence, the chart read out, the insight as a slow closing line, and the likely questions.
 - Numbers in the script equal the numbers on the slide. A number that is spoken but not shown must
   come from a source.
-- Estimate the duration from the word count (about 190 words a minute in Vietnamese, an assumption
-  that was never timed) and say that it is an estimate.
+- Estimate the duration from the word count (about 150 words a minute in English and 190 in
+  Vietnamese, assumptions that were never timed) and say that it is an estimate.
 
 ## Checklist before handover
 
