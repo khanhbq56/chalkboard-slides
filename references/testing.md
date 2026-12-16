@@ -165,6 +165,17 @@ Titles and beats must match the deck (a PROBLEM otherwise). The share of spoken 
 also appear on the slide should stay near zero; numbers that are spoken but not shown each need a
 source. The duration is an estimate from the word count.
 
+## What has not been verified with this template
+
+Never claim one of these in a report. Say that it was not checked, or check it with the requester:
+
+- print pagination on paper (the stylesheet prints every slide in its final state; the pagination
+  was not looked at in a print preview);
+- the motion on a real projector, and swipe on a touch screen (the engine has a handler for it);
+- a deck offline (the fonts come from Google Fonts and fall back to local ones, and that fallback
+  was not reviewed);
+- the four kinds of slide that `references/patterns.md` describes without a sample.
+
 ## What the ZCode in-app browser does to a test
 
 - A pane that is not in the foreground throttles timers (100 ms becomes about 1 s) and animations.

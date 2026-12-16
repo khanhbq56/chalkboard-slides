@@ -121,6 +121,29 @@ frame is that part's own diagram in miniature, with the same ring numbers. `data
 first slide of the part with every beat revealed. More than seven stations make the miniatures too
 small to read: group the parts instead.
 
+## 8. A flow that changes with its stages, a chart that changes scale — `examples/showcase/`
+
+**Use for:** one system seen through its stages over time (the parts that stay glide to their new
+place, and the next stage adds its own), and a comparison whose scale changes (one model on a
+scale of milliseconds, then a field of models on a scale of seconds). The sample deck does not show
+it; the showcase deck does, and `docs/media/demo.gif` is recorded from it.
+
+**Build:** the parts that stay are `dg()` groups as usual. Inside each one a `<g class="ev-move">`
+holds the icon and its name, and the hook of the slide places it: `svg.__apply = function (step,
+instant)` sets `style.transform = 'translate(x px, y px) scale(s)'` from a table with one
+`[x, y, scale]` per stage, and a transition on `transform` in `SLIDE STYLES` does the gliding. With
+`instant` the hook switches that transition off for one update (a class on the `<svg>`, removed
+after a forced style flush). A part that leaves again before the last stage (an arrow that no
+longer applies, a frame) carries no `data-step`: it is a plain group that the hook shows and hides
+with a class. A chart changes scale with the stage pattern: one picture per scale, and what sits on
+both scales outside the two pictures, moved by the same hook.
+
+**Rules:** a part is new in one stage and old in the next, and says so by its colour (chalk, then
+gray), never by opacity: at rest every text is fully opaque or fully invisible, or the walk reports
+it. An arrow between two gliding parts is redrawn on every frame from the transforms the browser
+shows, and that redrawing starts again at every beat. Four beats fit a slide only when each one is
+a whole stage; look at every beat for a text that overlaps where a part has just arrived.
+
 ## Variants the sample does not show
 
 Starting points for kinds of slide the sample leaves out. None of them has been built and checked

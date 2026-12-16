@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/demo.gif" alt="A slide of the sample deck: a flow draws itself, then a ring and a callout land on it, then two exits appear. Each step is one key press." width="800">
+<img src="docs/media/demo.gif" width="800" alt="The showcase deck in motion. Slide 1: one flow of retrieval-augmented generation changes with each of four stages; its parts glide to make room and the new ones draw themselves in. Slide 2: a chart widens its scale from milliseconds and cents to seconds and dollars, and seven LLMs appear. Each step is one key press.">
 
 # chalkboard-slides
 
@@ -13,14 +13,14 @@ diagrams that draw themselves, one key press per beat.**
 [![skills.sh](https://skills.sh/b/khanhbq56/chalkboard-slides)](https://skills.sh/khanhbq56/chalkboard-slides)
 
 [Install](#install) · [Use it](#use-it) · [How it works](#how-it-works) · [Design rules](#design-rules) ·
-[Checks](#checks) · [Examples](examples/) · [Contributing](CONTRIBUTING.md)
+[Checks](#checks) · [Examples](#examples) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ## What it makes
 
 A deck to present live from a browser: a dark board, strokes that wobble like chalk, handwriting
-for names and monospace for code. Each press of a key adds one idea, and the new strokes draw
+for names and monospace for code. Each key press adds one idea, and the new strokes draw
 themselves. The whole talk is one HTML file with no build step and no server: double-click it.
 
 The skill is more than the look. It carries a way of working that came out of many review rounds:
@@ -36,8 +36,7 @@ The skill follows the [Agent Skills](https://agentskills.io/specification) speci
 with a `SKILL.md`. The repository is that folder.
 
 ```bash
-# Any agent, with the skills CLI: Claude Code, Codex, Cursor, Copilot and 75 more.
-# It finds the agents on the machine; -g installs for every project of the user.
+# Any agent that the skills CLI knows: Claude Code, Codex, Cursor, Copilot and more
 npx skills add khanhbq56/chalkboard-slides
 
 # Codex, ZCode and every agent that reads ~/.agents/skills
@@ -58,10 +57,9 @@ On Windows, the same clone in PowerShell is
 `git clone https://github.com/khanhbq56/chalkboard-slides.git "$HOME/.agents/skills/chalkboard-slides"`.
 Without git, use **Code → Download ZIP** and copy the folder next to your other skills.
 
-To present a deck you need only a browser. The check scripts need Python 3.8 or later; the walk in
-a headless browser also needs [Playwright](https://playwright.python.org/):
-`pip install playwright && python -m playwright install chromium`. An agent with a browser tool can
-do the walk without it.
+To present a deck you need only a browser. The checks need Python 3.8 or later, and the walk in a
+headless browser also needs [Playwright](https://playwright.python.org/):
+`pip install playwright && python -m playwright install chromium`.
 
 ## Use it
 
@@ -103,15 +101,9 @@ when you ask for it.
 | 5. Deliver | Hands over one file, with a saved copy of the previous version for every round of edits. |
 | 6. Script | On request only: a lead-in for each slide, what is said at each beat, the sentence that joins the next slide. |
 
-The agent loads the skill in stages, so a deck does not cost more context than it needs:
-
-| File | When it is read | Size |
-|---|---|---|
-| `SKILL.md` | Its name and description at the start; its body when the skill is used | 143 lines |
-| `references/design-rules.md`, `patterns.md` | At the outline, and again for each slide that is built | 200 and 138 lines |
-| `references/library.md`, `testing.md` | While drawing; before the hand-over | 216 and 181 lines |
-| `assets/template.html` | When building: the nearest sample slide, never the whole file | 7 slides |
-| `scripts/` | Run, not read | 5 scripts |
+The agent loads the skill in stages (the rules at the outline, the nearest sample slide for each
+slide it builds), so a deck costs no more context than it needs. `SKILL.md` lists every file and
+when it is read.
 
 ## Design rules
 
@@ -123,7 +115,8 @@ The agent loads the skill in stages, so a deck does not cost more context than i
   seconds; everything else is spoken.
 - Two or three presses per slide, and a press adds one idea. Objects appear where they end up;
   arrows and labels come after.
-- An evolving flow is one drawing that transforms in place: nothing moves once it is placed.
+- A flow that gains a part transforms in place: nothing moves once it is placed. A flow seen
+  through its stages glides, one stage on screen at a time.
 - One colour means one thing in the whole deck: gold is what the talk introduces, sage is the
   result, coral is a risk, amber is the input.
 - A diagram is technically correct, with the standard names of its field.
@@ -147,49 +140,49 @@ error. It writes the visible text of every beat and a picture of each, so the ag
 what it built. Both scripts exit with code 1 when something is wrong, which is also what
 [CI](.github/workflows/ci.yml) runs on every push.
 
-## The sample deck
-
-`assets/template.html` is the deck every new deck starts from. Open it with a double-click.
-The samples are in English; the skill writes in the language of the request.
-
-| | |
-|---|---|
-| [![Slide 2: three cards with their limits](docs/media/slide-02.webp)](docs/media/slide-02.webp) | [![Slide 4: a stage with a miniature in the title row](docs/media/slide-04.webp)](docs/media/slide-04.webp) |
-| [![Slide 5: a chart with its source row](docs/media/slide-05.webp)](docs/media/slide-05.webp) | [![Slide 6: a schema with code](docs/media/slide-06.webp)](docs/media/slide-06.webp) |
-| [![Slide 7: a wrap-up with five stations](docs/media/slide-07.webp)](docs/media/slide-07.webp) | [![A deck built from one brief: retry with jitter](docs/media/example-slide-04.webp)](docs/media/example-slide-04.webp) |
-
-<details>
-<summary>The other slides of the sample deck, of the example, and the same style in Vietnamese</summary>
-
-| | |
-|---|---|
-| [![Slide 1: the title and a strip](docs/media/slide-01.webp)](docs/media/slide-01.webp) | [![Slide 3: a flow that gains a part](docs/media/slide-03.webp)](docs/media/slide-03.webp) |
-| [![The example: three ways to retry and their limits](docs/media/example-slide-02.webp)](docs/media/example-slide-02.webp) | [![The same style in Vietnamese: slide 3 of the sample as it was in version 1](docs/media/vietnamese-slide-03.webp)](docs/media/vietnamese-slide-03.webp) |
-
-</details>
-
 ## Examples
 
-- **The sample deck**: 7 slides, 15 beats, 21 presses, on approving an expense claim.
-- **[A deck built from one brief](examples/retry-backoff-jitter/)** in one unattended run: retry
-  with exponential backoff and jitter, 6 slides, 11 beats. Every figure on it was checked again on
-  its source page: [examples/README.md](examples/README.md) has the table.
+Three decks, each passing both checks.
 
-## Tested with, and not yet
+### The showcase: [`examples/showcase/`](examples/showcase/)
 
-Built and checked on Windows 11 with Python 3.12, Node.js 22, Chromium through Playwright, and
-the in-app browser of ZCode. The skill is documents, a template and scripts: any agent that can
-read files and run shell commands can use it.
+The two slides of the animation above, built for two things the sample deck does not show: a flow
+whose parts glide as it changes, and a chart that changes scale. 2 slides, 8 beats, 9 presses.
+The first slide follows retrieval-augmented generation through four stages, from Naive RAG to
+Agentic RAG. The second sets one System One model against seven LLMs on latency and input price.
+Every figure was checked on its source page: [examples/README.md](examples/README.md) has the
+table.
 
-Not verified yet:
+### The sample deck: `assets/template.html`
 
-- print on paper (the stylesheet prints every slide in its final state; the pagination was not
-  looked at in a print preview);
-- the motion on a real projector, and swipe on a touch screen (the engine has a handler for it);
-- a deck offline: the fonts come from Google Fonts and fall back to local ones, and that fallback
-  was not reviewed;
-- four kinds of slide that `references/patterns.md` describes without a sample: a 2 × 2 matrix,
-  several charts one per press, a map that zooms out, and a slide of limitations.
+The deck every new deck starts from; open it with a double-click. 7 slides, 15 beats, 21 presses,
+on approving an expense claim: a title with a strip, cards and their limits, a flow that gains a
+part on each beat, one picture per press, a chart with its source row, a schema with code, and a
+wrap-up with five clickable stations. The samples are in English; the skill writes in the language
+of the request.
+
+### A deck built from one brief: [`examples/retry-backoff-jitter/`](examples/retry-backoff-jitter/)
+
+Built by an agent from the skill in one unattended run, as a test of the skill: retry with
+exponential backoff and jitter for a backend team. 6 slides, 11 beats, 16 presses. Every figure on
+it was checked again on its source page.
+
+| | |
+|---|---|
+| [![The showcase: one flow of retrieval-augmented generation at its fourth stage, with an agent and the tools it calls](docs/media/showcase-slide-01.webp)](docs/media/showcase-slide-01.webp) | [![The showcase: a System One model against seven LLMs on latency and input price](docs/media/showcase-slide-02.webp)](docs/media/showcase-slide-02.webp) |
+| [![Slide 3 of the sample: a flow that gains a part on each beat](docs/media/slide-03.webp)](docs/media/slide-03.webp) | [![Slide 4 of the sample: a stage with one picture per press](docs/media/slide-04.webp)](docs/media/slide-04.webp) |
+| [![Slide 5 of the sample: a chart with its source row](docs/media/slide-05.webp)](docs/media/slide-05.webp) | [![Slide 6 of the sample: a schema with code](docs/media/slide-06.webp)](docs/media/slide-06.webp) |
+
+<details>
+<summary>The other slides of the sample deck, two of the example, and the same style in Vietnamese</summary>
+
+| | |
+|---|---|
+| [![Slide 1 of the sample: the title and a strip](docs/media/slide-01.webp)](docs/media/slide-01.webp) | [![Slide 2 of the sample: three cards with their limits](docs/media/slide-02.webp)](docs/media/slide-02.webp) |
+| [![Slide 7 of the sample: a wrap-up with five stations](docs/media/slide-07.webp)](docs/media/slide-07.webp) | [![The example: three ways to retry and their limits](docs/media/example-slide-02.webp)](docs/media/example-slide-02.webp) |
+| [![The example: the code and its parameters](docs/media/example-slide-04.webp)](docs/media/example-slide-04.webp) | [![The same style in Vietnamese: slide 3 of the sample as it was in version 1](docs/media/vietnamese-slide-03.webp)](docs/media/vietnamese-slide-03.webp) |
+
+</details>
 
 ## Contributing
 

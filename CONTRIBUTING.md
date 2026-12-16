@@ -10,7 +10,7 @@ A rule with a case behind it goes straight in; a rule without one is discussed f
   your machine. Open an issue with the smallest deck that shows it and the output of the checks.
 - **A rule.** A wording, a layout or a number rule that would have prevented a mistake you made.
   Say which slide it comes from.
-- **A kind of slide.** The skill builds seven kinds today. A new one needs a sample slide built
+- **A kind of slide.** The skill builds eight kinds today. A new one needs a sample slide built
   with the template and checked like the others (static check and layout walk), a section in
   `references/patterns.md`, and a picture. `references/patterns.md` lists four kinds that are
   described but not built yet: those are good first contributions.
@@ -45,7 +45,7 @@ Look at a picture of every beat you changed: `walk_headless.py --shots shots/` w
 | `assets/template.html` | The sample deck: styles, drawing library, engine, seven slides | The blocks `CORE STYLES`, `DECK LIB` and `ENGINE` change only with a reason in the commit |
 | `scripts/` | The checks | Each script explains itself at its top and fails with a message that says what to do |
 | `examples/` | Decks built with the skill, each with the text of its beats | Checked like the template |
-| `docs/media/` | The pictures of the README, and the script that makes them | `python docs/media/make_media.py` after a change to the template or to the example |
+| `docs/media/` | The pictures of the README, and the script that makes them | `python docs/media/make_media.py` after a change to the template, to the example or to the showcase |
 
 Documents and samples are written in English; the description of `SKILL.md` keeps the phrases that
 wake the skill in Vietnamese. Every text file keeps LF line endings, which `.gitattributes`

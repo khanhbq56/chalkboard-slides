@@ -3,6 +3,33 @@
 Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
 
+## [1.2.0] - 2026-12-16
+
+### Added
+
+- `examples/showcase/`: the two slides of the animation of the README. One flow of
+  retrieval-augmented generation changes with each of four stages; a chart widens its scale from
+  milliseconds and cents to seconds and dollars when seven LLMs arrive. Every figure on it was
+  checked on its source page: `examples/README.md` has the tables.
+- `references/patterns.md`, section 8: a flow that changes with its stages, and a chart that
+  changes scale. `references/design-rules.md` tells this flow apart from a flow that gains a part,
+  which still transforms in place.
+- `references/testing.md`: what has not been verified with the template, so that a report says it.
+
+### Changed
+
+- The README is written anew: shorter, with the three decks in one section. The section "Tested
+  with, and not yet" is gone; its list lives on in `references/testing.md`.
+- The animation and the link preview of the repository are made from the showcase. The animation is
+  recorded without dithering, which makes it a sixth smaller with no visible difference.
+
+### Fixed
+
+- `assets/template.html` and `examples/retry-backoff-jitter/`: `lang="en"`, the language of their
+  copy.
+
+[1.2.0]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.2.0
+
 ## [1.1.0] - 2026-12-16
 
 ### Changed

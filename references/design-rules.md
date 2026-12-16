@@ -58,6 +58,9 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
   a press should add one idea, at most about eight parts, and take about a second to draw.
 - A flow that evolves is one drawing that transforms in place: each lane and each node keep their
   position across the beats, and every stage stays visible in every beat.
+- A flow seen through its stages over time (versions, generations) is the other kind of flow: one
+  stage is on screen at a time, the parts that the next stage keeps glide to their new place, and
+  nothing else moves (`references/patterns.md`, section 8).
 - A `?` placeholder for the thing about to appear is optional. When the next slide is the explainer
   of that thing, name it on the slide before and let the next title ask the question.
 - A flow beat must not look tangled: few, clean exits from a fork; no line crossing another; no
@@ -189,7 +192,8 @@ It is written only when asked, after the slides are stable.
 1. Titles in a row form a chain of questions; none states a finding or a count.
 2. Every slide: one picture, one title, at most one bottom line; no hint lines.
 3. Every axis arrived with both end labels; every locator arrived with its first object.
-4. Two to three presses per slide; nothing moves that was already placed.
+4. Two to three presses per slide (one per stage on a slide of stages); nothing moves that was
+   already placed, except from one stage to the next on such a slide.
 5. Every number on a slide was checked at its source, or is marked as an estimate.
 6. Numbers that depend on each other agree (sketch, code, punch line, chart).
 7. Rings and stations keep the same numbers across slides.
