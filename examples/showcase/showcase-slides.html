@@ -410,7 +410,7 @@ svg [data-step] { transform: none; }
       </div>
       <div class="punch" data-step="2">
         <span class="punch-pill sage" id="s2Pill">DATACAMP 2026</span>
-        <span id="s2Text"><b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency measured in different environments.</span>
+        <span id="s2Text"><b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency from different environments.</span>
       </div>
     </section>
   </div>
@@ -1203,9 +1203,9 @@ svg [data-step] { transform: none; }
     // ---------- the caption at the bottom + the name of the stage in the header ----------
     const CAPTIONS = [
       ['RAG from 2020 to 2026: one flow, and each stage adds a new part to that same flow.', '', ''],
-      ['The top-k chunks go into the context for the LLM to read. Limit: a long, noisy context and the LLM answers wrongly or invents (hallucination).', 'Stage 1 · 2020–2023', 'Naive RAG'],
-      ['Rewrite before retrieval, rerank and compress after it, so the context is right and just enough. Limit: every query still takes one fixed straight line.', 'Stage 2 · 2023–2024', 'Advanced RAG'],
-      ['Modules that plug together: a route that branches, a loop under a fixed rule. Limit: flow and rules are wired in advance, hard to bend outside the script.', 'Stage 3 · 2024–2025', 'Modular RAG'],
+      ['The top-k chunks go into the context for the LLM to read. Limit: a noisy context makes the LLM answer wrongly or invent (hallucination).', 'Stage 1 · 2020–2023', 'Naive RAG'],
+      ['Rewrite before retrieval, rerank and compress after it, so the context is right and enough. Limit: every query still takes one fixed straight line.', 'Stage 2 · 2023–2024', 'Advanced RAG'],
+      ['Plug-in modules: a route that branches, a loop under a fixed rule. Limit: flow and rules are wired in advance, hard to bend outside the script.', 'Stage 3 · 2024–2025', 'Modular RAG'],
       ['An LLM agent plans, picks its tools and decides when to stop, at run time. Limit: 8–15 seconds per question.', 'Stage 4 · 2025–2026', 'Agentic RAG']
     ];
     const txtEl = document.getElementById('s1Text');
@@ -1511,8 +1511,8 @@ svg [data-step] { transform: none; }
     // Mammoth-1 is no longer called "in the lead": its rank on the Jev Decision Index has changed (see the
     // comment at the Mammoth-1 point).
     const PUNCH = [
-      ['DATACAMP 2026', 'sage', '<b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency measured in different environments.'],
-      ['AGAINST LLMS', 'sky', 'With reasoning low or off, the LLMs are still <b>3.6–83× slower</b>; their <b>input price is 2.4×</b> (the cheapest LLM) <b>to 95×</b> (the flagships) higher.'],
+      ['DATACAMP 2026', 'sage', '<b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency from different environments.'],
+      ['AGAINST LLMS', 'sky', 'Reasoning low or off, the LLMs are still <b>3.6–83× slower</b>; their <b>input price 2.4×</b> (the cheapest) <b>to 95×</b> (the flagships) higher.'],
     ];
     const pill = document.getElementById('s2Pill');
     const line = document.getElementById('s2Text');

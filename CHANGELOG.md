@@ -3,6 +3,19 @@
 Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
 
+## [1.2.2] - 2026-12-20
+
+### Changed
+
+- `examples/showcase/`: the captions and the bottom lines of the two slides are shorter, so that
+  each keeps at least 7 % of the width of the slide free in English (the longest had filled 99 %).
+  The same meaning in fewer words. `slide_texts.txt`, the animation, the two showcase stills and
+  the link preview are made again.
+- The layout walk step of CI prints the report to the log, and when the walk fails it writes the
+  failing deck and its problems as an annotation of the job, so the reason shows on the run page.
+
+[1.2.2]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.2.2
+
 ## [1.2.1] - 2026-12-20
 
 ### Changed

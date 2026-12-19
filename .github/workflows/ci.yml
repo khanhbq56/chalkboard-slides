@@ -43,6 +43,13 @@ jobs:
           python -m playwright install --with-deps --only-shell chromium
           for deck in assets/template.html examples/*/*.html; do
             echo "::group::$deck"
-            python scripts/walk_headless.py "$deck" --timeout 240 || exit 1
+            if python scripts/walk_headless.py "$deck" --timeout 240 > walk.log 2>&1; then
+              cat walk.log
+            else
+              cat walk.log
+              echo "::endgroup::"
+              echo "::error title=Walk failed in $(basename "$deck")::$(grep -E '^- |^RESULT|^walk_headless|^SHOTS|^texts' walk.log | head -n 10 | tr '\n' ';' | tr -d '\r' | cut -c1-900)"
+              exit 1
+            fi
             echo "::endgroup::"
           done
