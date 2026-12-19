@@ -30,8 +30,8 @@ EXAMPLE = ROOT / "examples" / "retry-backoff-jitter" / "retry-backoff-jitter-sli
 EXAMPLE_SHOTS = (2, 4)               # the slides of the example that the README shows
 SHOWCASE = ROOT / "examples" / "showcase" / "showcase-slides.html"
 OUT = pathlib.Path(__file__).resolve().parent
-GIF_PLAN = ((1, 4), (2, 4))          # the GIF: slide 1, four beats; then slide 2, four beats
-STEP_MS, TILL_MS = 100, 1300         # one frame every 100 ms up to 1.3 s after a press
+GIF_PLAN = ((1, 4), (2, 3))          # the GIF: slide 1, four beats; then slide 2, three beats
+STEP_MS, TILL_MS = 100, 1000         # one frame every 100 ms up to 1 s after a press
 START_HOLD, HOLD, END_HOLD = 4, 3, 12   # frames of rest before the first press, after a beat, at the end
 
 # Only the animations that started with the press are held and moved (a finished one, such as the
@@ -42,8 +42,9 @@ PAUSE = """() => {
   return window.__gif.length;
 }"""
 SEEK = """t => window.__gif.forEach(function (a) { try { a.currentTime = t; } catch (e) {} })"""
-# After a seek, the arrows of a flow whose nodes glide are redrawn for the new time (svg.__wire of the slide).
-WIRE = """() => document.querySelectorAll('svg').forEach(function (s) { if (s.__wire) s.__wire(); })"""
+# After a seek, two frames of the page: the tween of the flow in slide 1 reads its progress from the
+# animation that was just moved, and draws the new time on its own next frame.
+SETTLE = """() => new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); })"""
 
 
 def last_beats(browser, deck, tmp):
@@ -109,7 +110,7 @@ def frames(browser, tmp):
             count.append(press())
             for t in range(0, TILL_MS + 1, STEP_MS):
                 page.evaluate(SEEK, t)
-                page.evaluate(WIRE)
+                page.evaluate(SETTLE)
                 shot()
             for _ in range(HOLD):
                 shot()                                                 # a short rest at the end of each beat

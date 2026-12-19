@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/media/demo.gif" width="800" alt="The showcase deck in motion. Slide 1: one flow of retrieval-augmented generation changes with each of four stages; its parts glide to make room and the new ones draw themselves in. Slide 2: a chart widens its scale from milliseconds and cents to seconds and dollars, and seven LLMs appear. Each step is one key press.">
+<img src="docs/media/demo.gif" width="800" alt="The showcase deck in motion. Slide 1: one flow of retrieval-augmented generation transforms itself through four stages, Naive, Advanced, Modular and Agentic; the parts that stay move to their new place and the next stage adds its own. Slide 2: a chart of latency and price on the System One ecosystem of 2026 widens its scale from milliseconds and cents to seconds and dollars, and twelve LLMs of seven providers appear beside ten System One models. Each step is one key press.">
 
 # chalkboard-slides
 
@@ -146,12 +146,12 @@ Three decks, each passing both checks.
 
 ### The showcase: [`examples/showcase/`](examples/showcase/)
 
-The two slides of the animation above, built for two things the sample deck does not show: a flow
-whose parts glide as it changes, and a chart that changes scale. 2 slides, 8 beats, 9 presses.
-The first slide follows retrieval-augmented generation through four stages, from Naive RAG to
-Agentic RAG. The second sets one System One model against seven LLMs on latency and input price.
-Every figure was checked on its source page: [examples/README.md](examples/README.md) has the
-table.
+The two slides of the animation above, from a talk on retrieval-augmented generation and System
+One models: 2 slides, 7 beats, 8 presses. The first follows RAG through four stages, Naive,
+Advanced, Modular and Agentic, in one flow that transforms itself at each beat. The second plots
+ten System One models and twelve LLMs of seven providers on latency and input price, then widens
+the scale to set them side by side. [examples/README.md](examples/README.md) lists the sources and
+the caveats.
 
 ### The sample deck: `assets/template.html`
 
@@ -169,7 +169,7 @@ it was checked again on its source page.
 
 | | |
 |---|---|
-| [![The showcase: one flow of retrieval-augmented generation at its fourth stage, with an agent and the tools it calls](docs/media/showcase-slide-01.webp)](docs/media/showcase-slide-01.webp) | [![The showcase: a System One model against seven LLMs on latency and input price](docs/media/showcase-slide-02.webp)](docs/media/showcase-slide-02.webp) |
+| [![The showcase: one flow of retrieval-augmented generation at its fourth stage, an LLM agent with a tray of tools](docs/media/showcase-slide-01.webp)](docs/media/showcase-slide-01.webp) | [![The showcase: ten System One models against twelve LLMs of seven providers, on latency and input price](docs/media/showcase-slide-02.webp)](docs/media/showcase-slide-02.webp) |
 | [![Slide 3 of the sample: a flow that gains a part on each beat](docs/media/slide-03.webp)](docs/media/slide-03.webp) | [![Slide 4 of the sample: a stage with one picture per press](docs/media/slide-04.webp)](docs/media/slide-04.webp) |
 | [![Slide 5 of the sample: a chart with its source row](docs/media/slide-05.webp)](docs/media/slide-05.webp) | [![Slide 6 of the sample: a schema with code](docs/media/slide-06.webp)](docs/media/slide-06.webp) |
 

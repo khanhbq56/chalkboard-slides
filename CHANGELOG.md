@@ -3,6 +3,22 @@
 Notable changes to the skill. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version is the `metadata.version` of `SKILL.md`, and every version has a tag `vX.Y.Z`.
 
+## [1.2.1] - 2026-12-20
+
+### Changed
+
+- `examples/showcase/`: the two slides the animation was asked for, in English: the stages of RAG
+  (Naive, Advanced, Modular, Agentic, one flow that transforms itself at each beat) and the System
+  One ecosystem of 2026 on latency and price, widened on the last beat to twelve LLMs of seven
+  providers. The flow is a tween that follows an `Animation`; the chart changes scale with a
+  transition on `transform`. `docs/media/demo.gif`, the two showcase stills and the link preview
+  are made from them again.
+- `references/patterns.md`, section 8, describes what the showcase does now.
+- `docs/media/make_media.py`: the beat plan of the GIF is 4 + 3 beats; after a seek it waits two
+  frames of the page, so that a tween that follows an `Animation` draws the new time.
+
+[1.2.1]: https://github.com/khanhbq56/chalkboard-slides/releases/tag/v1.2.1
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

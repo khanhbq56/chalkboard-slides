@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Showcase — RAG through its stages, System One against System Two</title>
+<title>Showcase — the stages of RAG, the System One ecosystem against the LLMs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playpen+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -311,26 +311,51 @@ svg [data-step] { transform: none; }
    SLIDE STYLES — rules for your own slides go here.
    ========================================================================== */
 
-/* ---- slides whose parts glide: the flow of slide 01 and the chart of slide 02 ----
-   .ev-move, .ev-bar, .ev-cap and .ev-label are placed by the hook of the slide (svg.__apply) with a
-   CSS transform, so they glide from the place of one beat to the next; .ev-instant on the <svg>
-   switches the gliding off for one update. .ev-part is shown by the hook with the class .shown. */
-.stage-tag { --x-display: block; text-align: right; line-height: 1.3; white-space: nowrap; }
-.stage-tag small { display: block; font: 600 11.5px var(--font-mono); letter-spacing: 0.12em; color: var(--chalk-faint); }
-.stage-tag b { display: block; font: 700 27px/1.2 var(--font-hand); color: var(--chalk); }
-.punch { --x-display: flex; }
-.punch [data-x] { align-items: center; gap: 14px; min-width: 0; }
-.punch-pill { min-width: 132px; text-align: center; }
-.ev-move, .ev-bar, .ev-cap, .ev-label { transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
-.ev-move path, .ev-move line, .ev-move circle, .ev-move ellipse, .ev-under path { transition: stroke 0.5s ease; }
-.ev-move rect { transition: fill 0.5s ease; }
-.ev-move text, .ev-label text { transition: fill 0.5s ease, opacity 0.3s ease; }
-.cs-draw.shown .ev-move text, .cs-draw.shown .ev-label text { animation: none; opacity: 1; }
-.ev-part { opacity: 0; transition: opacity 0.25s ease; }
-.ev-part.shown { opacity: 1; }
-.ev-instant .ev-move, .ev-instant .ev-bar, .ev-instant .ev-cap, .ev-instant .ev-label, .ev-instant .ev-part, .ev-instant .ev-under path { transition: none; }
+/* ---- slide 01: one flow that transforms itself. The hook of the slide (svg.__apply) places every
+   node with a CSS transform and runs a tween; --nc is the colour of a node. .s1-m3 is the overlay of
+   beat 3 and .s1-late the overlay of beat 4, a [data-step] group the engine reveals. */
+#s01 .s1-node { --nc: var(--chalk-dim); }
+#s01 .s1-node.off { --nc: var(--chalk-faint); }
+#s01 .s1-node.gen { --nc: var(--sky); }
+#s01 .s1-node.new { --nc: var(--chalk); }
+#s01 .s1-node.gen.new { --nc: var(--sky); }                 /* the LLM stays cyan, also when just added */
+#s01 .s1-node.q, #s01 .s1-node.q.new { --nc: var(--amber); } /* the query: where the flow starts */
+#s01 .s1-node.a, #s01 .s1-node.a.new { --nc: var(--sage); }  /* the answer: the result with the tick */
+#s01 .s1-node path,
+#s01 .s1-node line,
+#s01 .s1-node circle,
+#s01 .s1-node ellipse,
+#s01 .s1-node rect { stroke: var(--nc); transition: stroke 0.5s ease; }
+#s01 .s1-node text { fill: var(--nc); transition: fill 0.5s ease; }
+#s01 .s1-sub { fill: var(--chalk-faint); transition: fill 0.5s ease, opacity 0.3s ease; }
+#s01 .s1-sub.new { fill: var(--chalk); }
+#s01 .s1-arrow { transition: opacity 0.3s ease; }
+#s01 .s1-arrow path { transition: stroke 0.5s ease; }
+#s01 .s1-node path.s1-fill { stroke: none !important; }
+#s01 [data-step].s1-late { transition-delay: 0.5s; }
+#s01 .s1-m3 { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+#s01 .s1-m3.on { opacity: 1; transition-delay: 0.45s; }
+#s01 .s1-m3.instant { transition: none !important; transition-delay: 0s !important; }
+/* the caption and the stage name come in again at each beat (the class is removed and added back) */
+.cap-fade { animation: capFade 0.4s ease both; }
+@keyframes capFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+#s1Head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+#s1Gen { flex: none; display: flex; flex-direction: column; align-items: flex-end; padding-bottom: 3px; opacity: 0; transition: opacity 0.3s ease; }
+#s1Gen.on { opacity: 1; }
+#s1Gen .k { font: 600 12px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--chalk-faint); white-space: nowrap; }
+#s1Gen .n { font-size: 34px; font-weight: 700; line-height: 1.15; letter-spacing: -0.018em; color: var(--chalk); white-space: nowrap; }
+/* ---- slide 02: beat 3 widens the scale. The System One points fly into the corner; the grid and
+   the labels of the near scale give way. Only the labels and the tie lines of the System One cluster
+   are hidden (.s2-llm are the LLM points: they do not fly, and their labels stay). */
+#s02 .s2-grid { transition: opacity 0.4s ease; }
+#s02 .s2-pt { transition: transform 0.8s cubic-bezier(0.4, 0.8, 0.4, 1); }
+#s02 .s2-pt text, #s02 .s2-pt line { transition: opacity 0.35s ease; }
+#s02.s2-wide-on .s2-grid,
+#s02.s2-wide-on .s2-pt:not(.s2-llm) text,
+#s02.s2-wide-on .s2-pt:not(.s2-llm) line { opacity: 0; }
+#s02.s2-noanim, #s02.s2-noanim * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .ev-move, .ev-bar, .ev-cap, .ev-label, .ev-part, .ev-move *, .ev-label *, .ev-part * { transition: none; }
+  #s02 .s2-pt, #s02 .s2-grid, #s02 .s2-pt text, #s02 .s2-pt line { transition: none; }
 }
 </style>
 </head>
@@ -342,66 +367,50 @@ svg [data-step] { transform: none; }
   <div id="deck">
 
     <!-- ====================================================================
-         SLIDE 01 — one flow that changes with each stage of RAG.
-         Pattern: an evolving flow. The parts of a stage stay where they are or
-         glide to make room, and the next stage adds its own parts. The stage
-         tag and the punch line change on every beat.
-         beat 1 Naive RAG · beat 2 Advanced RAG · beat 3 Modular RAG · beat 4 Agentic RAG
+         SLIDE 01 — the stages of RAG. Pattern: one flow that transforms itself on each
+         beat (4 beats, svg.__apply).
          ==================================================================== -->
-    <section class="slide has-links active" data-num="01">
-      <div class="row-head">
+    <section class="slide active" data-num="01">
+      <div id="s1Head">
         <div>
-          <div class="eyebrow">Showcase · Retrieval-augmented generation</div>
-          <h2>How did RAG <span class="y">evolve</span>?</h2>
+          <div class="eyebrow">Part 1 · Context</div>
+          <h2>The stages of RAG</h2>
         </div>
-        <div class="stage-tag" data-step="1" data-xgroup>
-          <span data-x="1"><small>STAGE 1 OF 4</small><b>Naive RAG</b><small>Gao et al., 2023</small></span>
-          <span data-x="2"><small>STAGE 2 OF 4</small><b>Advanced RAG</b><small>Gao et al., 2023</small></span>
-          <span data-x="3"><small>STAGE 3 OF 4</small><b>Modular RAG</b><small>Gao et al., 2024</small></span>
-          <span data-x="4"><small>STAGE 4 OF 4</small><b>Agentic RAG</b><small>Singh et al., 2025</small></span>
+        <div id="s1Gen" aria-live="polite">
+          <span class="k" id="s1GenK"></span>
+          <span class="n" id="s1GenN"></span>
         </div>
       </div>
       <div class="svg-main">
-        <svg id="s01" viewBox="0 0 1152 410" aria-label="One flow of retrieval-augmented generation that changes with each stage. Naive RAG: documents become chunks and embeddings, a query retrieves chunks and the LLM generates an answer. Advanced RAG adds a rewrite before retrieval and a rerank and a compress after it. Modular RAG adds a route that can skip retrieval and two extra sources, a graph and the web. Agentic RAG replaces the fixed flow with an agent that calls tools and decides when to stop"></svg>
+        <svg id="s01" viewBox="0 0 1152 470" aria-label="One flow of retrieval-augmented generation changes through four stages: Naive, Advanced, Modular, Agentic"></svg>
       </div>
-      <div class="punch" data-step="1" data-xgroup>
-        <span data-x="1"><span class="punch-pill gray">NAIVE RAG</span><span>Retrieve the top-k chunks and pass them to the LLM as its context. <b>Limit:</b> irrelevant chunks, missing facts, hallucinations.</span></span>
-        <span data-x="2"><span class="punch-pill">ADVANCED RAG</span><span>Rewrite the query before retrieval; rerank and compress the chunks after it. <b>Limit:</b> still one chain.</span></span>
-        <span data-x="3"><span class="punch-pill">MODULAR RAG</span><span>Independent modules: a route, extra sources. <b>Limit:</b> the workflow is still fixed in advance.</span></span>
-        <span data-x="4"><span class="punch-pill sky">AGENTIC RAG</span><span>The agent decides when to retrieve, with what, and when to stop. <b>Limit:</b> each extra step adds latency and cost.</span></span>
-      </div>
-      <div class="links">
-        <div><span class="lnk-src">SOURCES</span><a href="https://arxiv.org/abs/2312.10997">Gao et al., 2023: the three stages of RAG</a><a href="https://arxiv.org/abs/2407.21059">Gao et al., 2024: Modular RAG</a><a href="https://arxiv.org/abs/2501.09136">Singh et al., 2025: Agentic RAG</a></div>
+      <div class="punch">
+        <span id="s1Text">RAG from 2020 to 2026: one flow, and each stage adds a new part to that same flow.</span>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 02 — one chart whose scale changes. Pattern: chart, a scatter.
-         beat 1 the axes, on a scale of milliseconds and cents · beat 2 the System
-         One model lands · beat 3 the scale widens to seconds and dollars, and the
-         LLMs appear · beat 4 the guide at the slowest answer of Jev, and the punch
+         SLIDE 02 — the System One ecosystem against the LLMs. Pattern: a chart that changes
+         scale (3 beats, svg.__apply).
          ==================================================================== -->
-    <section class="slide has-links" data-num="02">
+    <section class="slide" data-num="02">
       <div class="row-head">
         <div>
-          <div class="eyebrow">Showcase · System One against System Two: one judgment</div>
-          <h2>How fast, and at what <span class="y">price</span>?</h2>
+          <div class="eyebrow">Part 2 · The market</div>
+          <h2>The <span class="m">System One</span> ecosystem (2026)</h2>
         </div>
         <div class="legend">
-          <span data-step="2"><i style="background: var(--gold);"></i>System One · Jev</span>
-          <span data-step="3"><i style="background: var(--sky);"></i>System Two · LLMs</span>
+          <span><i style="background: var(--gold);"></i>Cloud API</span>
+          <span><i style="background: var(--sage);"></i>Open-weight (on-prem)</span>
+          <span data-step="3"><i style="background: var(--sky);"></i>LLM (System 2)</span>
         </div>
       </div>
       <div class="svg-main">
-        <svg id="s02" viewBox="0 0 1152 364" aria-label="Scatter plot: latency along the bottom, input price per million tokens up the side. On a scale of milliseconds and cents, the System One model Jev answers in 70 to 500 milliseconds at 4.2 cents per million input tokens. On a scale of seconds and dollars, seven LLMs of OpenAI, Google and Anthropic lie between 1.7 and 13.1 seconds to their first answer token at the lowest reasoning effort, and between 10 cents and 4 dollars per million input tokens"></svg>
+        <svg id="s02" viewBox="0 0 1152 465" aria-label="A chart of latency and cost in the System One ecosystem of 2026; the last beat widens the scale to set it against the LLMs"></svg>
       </div>
-      <div class="punch" data-step="4">
-        <span class="punch-pill sky">LOWEST EFFORT</span>
-        <span>These LLMs answer in <b>1.7–13.1 s</b>, Jev in <b>70–500 ms</b>, and their input price is <b>2.4× to 95×</b> Jev&rsquo;s.</span>
-      </div>
-      <div class="links">
-        <div><span class="lnk-src">Jev</span><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe, Introducing System One models and Jev (Sep 2026)</a><span class="lnk-txt">70–500 ms end to end · $0.042 per 1M input tokens, output free</span></div>
-        <div><span class="lnk-src">LLMs</span><a href="https://artificialanalysis.ai/leaderboards/models">latency: Artificial Analysis, time to first answer token</a><a href="https://developers.openai.com/api/docs/pricing">OpenAI</a><a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a><a href="https://aistudio.google.com/docs/pricing">Google</a><span class="lnk-txt">input prices, read on 16 Dec 2026</span></div>
+      <div class="punch" data-step="2">
+        <span class="punch-pill sage" id="s2Pill">DATACAMP 2026</span>
+        <span id="s2Text"><b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency measured in different environments.</span>
       </div>
     </section>
   </div>
@@ -768,350 +777,760 @@ svg [data-step] { transform: none; }
 
   /* ========================================================================
      SLIDES — one block per slide. Each block draws into its <svg id="sNN">.
-     The showcase of the README: a flow that changes with each stage, and a chart that
-     changes scale. Built from the samples with the functions of the library.
+     The showcase of the README: a flow that changes with each of its stages, and a chart that
+     changes scale. Each slide has its own block and its hook svg.__apply.
      ======================================================================== */
 
-  // ---- SLIDE 01: one flow that changes with each stage of RAG ----
+  // ---- SLIDE 01: the stages of RAG, one flow that transforms itself (4 beats) ----
+  // It runs on its own: each node is placed by a tween, and the arrows are redrawn on every frame.
+  //   1  Naive RAG            documents → chunks → embeddings · query → retrieve → generate → answer
+  //   2  Advanced RAG         + rewrite (before retrieval), rerank + compress (after it)
+  //   3  Modular · Graph · MM + three index branches (embeddings, GraphRAG, multimodal) that feed one retrieve
+  //   4  Agentic RAG         the LLM becomes an agent + a tray of tools (vector search, GraphRAG, web search):
+  //                          tool calling → the tool at work → the result passes the gate "enough?" → agent loop
+  //                          The online row keeps y = 330 as in beat 3; the tray of tools sits above it.
+  // Colour rule: bright white = added at this stage; grey = already there; cyan = the LLM; amber = the query; sage = the answer.
+  // =========================================================================
   (function () {
     const svg = document.getElementById('s01');
     if (!svg) return;
-    const rng = makeRng(111);
-    svg.style.setProperty('--cs-d', '0.07s');
-    const UNDER = el('g', { 'class': 'ev-under' }, svg);   // arrows and frames, under the nodes
-    const NODES = el('g', {}, svg);
-    const LAST = 4;                            // the last stage
-    const r1 = function (v) { return (+v).toFixed(1); };
+    const rng = makeRng(303);
+    const L_A = el('g', { class: 's1-arrows' }, svg);
+    const L_N = el('g', { class: 's1-nodes' }, svg);
+    const L_T = el('g', { class: 's1-over' }, svg); // the layer on top (the tray of tools, the gate)
 
-    // A part that arrives with stage `from` and stays is a dg() group: the engine reveals it, as in the
-    // samples, and apply() only sets its colour. A part that leaves again before the last stage (an
-    // arrow or a frame of one stage) is an .ev-part group without data-step, which apply() shows and
-    // hides with the class .shown.
-    const PARTS = [];
-    function part(from, to, draw) {
-      if (to === LAST) return dg(UNDER, from, draw);
-      const g = el('g', { 'class': 'ev-part cs-draw' }, UNDER);
-      draw(g);
-      g.querySelectorAll('path').forEach(function (p) { if (!p.classList.contains('cs-plain')) p.setAttribute('pathLength', '1'); });
-      PARTS.push({ g: g, from: from, to: to });
-      return g;
-    }
-
-    // ---- nodes: an icon drawn around (0,0), its name under it, and where each stage puts it ----
-    const N = {};
-    // l, r = how far the icon reaches left and right of its centre (where an arrow may start or end)
-    function node(G, id, first, l, r, hh, ly, place, draw, name, sub) {
-      const n = N[id] = { id: id, first: first, l: l, r: r, hh: hh, place: place, strokes: [], fills: [] };
-      n.m = el('g', { 'class': 'ev-move' }, G);
-      sg(n.m, function (k) {
-        draw(k);
-        k.querySelectorAll('path, line, circle, ellipse, rect').forEach(function (e) {   // drawn in the ink colour
-          if (e.getAttribute('stroke') === C.chalk) n.strokes.push(e);
-          if (e.getAttribute('fill') === C.chalk) n.fills.push(e);
-        });
-      });
-      sg(n.m, function (k) {
-        n.label = sText(k, 0, ly, name, C.chalk, 15.5);
-        if (sub) n.subT = sText(k, 0, ly + 19, sub, C.dim, 11.5, 'middle', 'mono-lbl');
-      });
-    }
-    // The centre of each node in every stage from the one that brings it: [x, y, scale]; a fourth 0 = without its name.
-    const P = {
-      docs:     { 1: [250, 70, 1],     2: [130, 66, 0.8],   3: [120, 58, 0.8],   4: [50, 46, 0.55, 0] },
-      chunk:    { 1: [400, 70, 1],     2: [240, 66, 0.8],   3: [236, 58, 0.8],   4: [118, 46, 0.55, 0] },
-      embed:    { 1: [550, 70, 1],     2: [350, 66, 0.8],   3: [352, 58, 0.8],   4: [190, 46, 0.55, 0] },
-      query:    { 1: [96, 262, 1.1],   2: [66, 262, 1],     3: [70, 262, 0.8],   4: [150, 310, 1] },
-      rewrite:  {                      2: [186, 262, 1],    3: [300, 262, 0.8],  4: [271, 104, 0.5, 0] },
-      retrieve: { 1: [330, 262, 1.15], 2: [336, 262, 1],    3: [404, 262, 0.8],  4: [335, 104, 0.5, 0] },
-      rerank:   {                      2: [486, 262, 1],    3: [520, 262, 0.8],  4: [401, 104, 0.5, 0] },
-      compress: {                      2: [620, 262, 1],    3: [630, 262, 0.8],  4: [463, 104, 0.5, 0] },
-      route:    {                                           3: [180, 262, 0.8],  4: [180, 262, 0.8] },
-      graph:    {                                           3: [590, 52, 0.85],  4: [574, 104, 0.9, 0] },
-      web:      {                                           3: [760, 52, 0.85],  4: [724, 104, 0.9, 0] },
-      generate: { 1: [620, 262, 1.15], 2: [800, 262, 1],    3: [775, 262, 0.8],  4: [520, 310, 1] },
-      answer:   { 1: [880, 262, 1.15], 2: [990, 262, 1],    3: [930, 262, 0.8],  4: [900, 310, 1] }
-    };
-    dg(NODES, 1, function (G) { node(G, 'docs', 1, 30, 30, 25, 52, P.docs, function (k) { icon.docs(k, C.chalk, rng); }, 'documents'); });
-    dg(NODES, 1, function (G) {
-      node(G, 'chunk', 1, 40, 40, 21, 52, P.chunk, function (k) { [-40, -13, 14].forEach(function (x) { drawDocCard(k, x, -21, 26, 42, C.chalk, rng); }); }, 'chunks');
-    });
-    dg(NODES, 1, function (G) { node(G, 'embed', 1, 35, 35, 25, 52, P.embed, function (k) { icon.embed(k, C.chalk, rng); }, 'embeddings'); });
-    dg(NODES, 1, function (G) { node(G, 'query', 1, 32, 32, 25, 52, P.query, function (k) { drawDocCard(k, -32, -25, 64, 50, C.chalk, rng); }, 'query'); });
-    dg(NODES, 1, function (G) { node(G, 'retrieve', 1, 48, 48, 52, 74, P.retrieve, function (k) { icon.search(k, C.chalk, rng); }, 'retrieve', 'top-k'); });
-    dg(NODES, 1, function (G) { node(G, 'generate', 1, 58, 58, 33, 56, P.generate, function (k) { icon.gen(k, C.chalk, rng); }, 'generate'); });
-    dg(NODES, 1, function (G) { node(G, 'answer', 1, 32, 36, 25, 52, P.answer, function (k) { icon.answer(k, C.chalk, rng); }, 'answer'); });
-    dg(NODES, 2, function (G) { node(G, 'rewrite', 2, 40, 28, 34, 56, P.rewrite, function (k) { icon.pencil(k, C.chalk, rng); }, 'rewrite'); });
-    dg(NODES, 2, function (G) { node(G, 'rerank', 2, 30, 40, 27, 52, P.rerank, function (k) { icon.rerank(k, C.chalk, rng); }, 'rerank'); });
-    dg(NODES, 2, function (G) { node(G, 'compress', 2, 40, 40, 20, 52, P.compress, function (k) { icon.compress(k, C.chalk, rng); }, 'compress'); });
-    dg(NODES, 3, function (G) { node(G, 'route', 3, 23, 23, 23, -34, P.route, function (k) { icon.route(k, C.chalk, rng); }, 'route'); });
-    N.route.gone = 4;                         // at stage 4 the agent decides itself: the route leaves
-    dg(NODES, 3, function (G) { node(G, 'graph', 3, 33, 33, 24, 52, P.graph, function (k) { icon.graph(k, C.chalk, rng); }, 'GraphRAG'); });
-    dg(NODES, 3, function (G) { node(G, 'web', 3, 22, 22, 22, 52, P.web, function (k) { icon.globe(k, C.chalk, rng); }, 'web search'); });
-
-    // ---- arrows: their ends follow the nodes while these glide ----
-    const at = function (id) {                 // where a node is now, read from the transform the browser shows
-      const t = getComputedStyle(N[id].m).transform;
-      const a = t && t !== 'none' ? t.slice(7, -1).split(',').map(Number) : [1, 0, 0, 1, 0, 0];
-      return { x: a[4], y: a[5], s: a[0] };
-    };
-    const right = function (id) { const p = at(id); return [p.x + N[id].r * p.s + 6, p.y]; };
-    const left = function (id) { const p = at(id); return [p.x - N[id].l * p.s - 8, p.y]; };
-    const under = function (id) { const p = at(id); return [p.x + 0.3 * N[id].r * p.s, p.y + 52 * p.s + 8]; };
-    const over = function (id) { const p = at(id); return [p.x - 0.5 * N[id].l * p.s, p.y - N[id].hh * p.s - 8]; };
-    const LINKS = [];
-    // ends(stage) gives [x1, y1, x2, y2]. dim: a line of the offline index, always faint.
-    function link(from, to, ends, dim) {
-      const g = part(from, to, function () {});
-      g.classList.add('ev-arrow');
-      const a = { g: g, from: from, ends: ends, dim: !!dim, p: [], h: [] };
-      for (let i = 0; i < 2; i++) {
-        a.p.push(el('path', { fill: 'none', stroke: C.gray, 'stroke-linecap': 'round', 'stroke-width': (1.8 * (i ? 0.72 : 1)).toFixed(2), 'stroke-opacity': i ? '0.62' : '0.95', pathLength: '1' }, g));
+    // ---------- icons (drawn around (0,0); the colour comes from the CSS variable --nc) ----------
+    function iconDocs(g) { drawDocCard(g, -30, -25, 60, 50, C.dim, rng); }
+    function iconChunk(g) { drawDocCard(g, -33, -25, 66, 50, C.gray, rng); }
+    function iconEmbed(g) {
+      sRect(g, -35, -25, 70, 50, C.gray, 1.9, rng);
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          el('circle', { cx: -24 + c * 16, cy: -13 + r * 13, r: 2.7, fill: 'none', stroke: C.gray, 'stroke-width': 1.7 }, g);
+        }
       }
-      for (let i = 0; i < 2; i++) a.h.push(el('path', { fill: 'none', stroke: C.gray, 'stroke-linecap': 'round', 'stroke-width': 1.8, pathLength: '1' }, g));
-      const r = makeRng(900 + LINKS.length * 17);
-      a.j = [0, 1, 2, 3, 4, 5].map(function () { return (r() - 0.5) * 4; });   // the wobble of one arrow never changes
-      LINKS.push(a);
     }
-    function drawLink(a, e) {
-      const x1 = e[0], y1 = e[1], x2 = e[2], y2 = e[3];
-      const bow = Math.min(2.4, Math.hypot(x2 - x1, y2 - y1) * 0.016);
-      const mx = (x1 + x2) / 2 + a.j[0] * bow * 0.9, my = (y1 + y2) / 2 + a.j[1] * bow * 0.9;
-      a.p[0].setAttribute('d', 'M ' + r1(x1) + ' ' + r1(y1) + ' Q ' + r1(mx) + ' ' + r1(my) + ', ' + r1(x2) + ' ' + r1(y2));
-      a.p[1].setAttribute('d', 'M ' + r1(x1 + 1.2) + ' ' + r1(y1 + 0.8) + ' Q ' + r1(mx + a.j[4] * 0.6) + ' ' + r1(my + a.j[5] * 0.6) + ', ' + r1(x2 - 0.6) + ' ' + r1(y2 + 0.5));
-      const an = Math.atan2(y2 - my, x2 - mx), hd = 9;
-      a.h[0].setAttribute('d', 'M ' + r1(x2) + ' ' + r1(y2) + ' L ' + r1(x2 - hd * Math.cos(an - 0.44)) + ' ' + r1(y2 - hd * Math.sin(an - 0.44)));
-      a.h[1].setAttribute('d', 'M ' + r1(x2) + ' ' + r1(y2) + ' L ' + r1(x2 - hd * Math.cos(an + 0.44)) + ' ' + r1(y2 - hd * Math.sin(an + 0.44)));
+    function iconGraph(g) {
+      const p = [[-26, -14], [24, -20], [-14, 18], [28, 14]];
+      [[0, 1], [0, 2], [1, 3], [2, 3], [1, 2]].forEach(function (k) {
+        sLine(g, p[k[0]][0], p[k[0]][1], p[k[1]][0], p[k[1]][1], C.gray, 1.7, rng, 1);
+      });
+      p.forEach(function (q) { sCircle(g, q[0], q[1], 5.5, C.gray, 2.0, rng); });
     }
-    // stage 1: the index on top, the flow underneath
-    link(1, 4, function () { return right('docs').concat(left('chunk')); }, true);
-    link(1, 4, function () { return right('chunk').concat(left('embed')); }, true);
-    link(1, 4, function (s) {                                   // the index feeds the retriever; at stage 4, the vector-search tool
-      if (s >= 4) { const e = at('embed'); return [e.x + N.embed.r * e.s + 6, e.y + 8, 236, 104]; }
-      return under('embed').concat(over('retrieve'));   // under: below its name
-    }, true);
-    link(1, 1, function () { return right('query').concat(left('retrieve')); });
-    link(1, 1, function () { return right('retrieve').concat(left('generate')); });
-    link(1, 4, function () { return right('generate').concat(left('answer')); });
-    // stage 2: rewrite before, rerank and compress after
-    link(2, 2, function () { return right('query').concat(left('rewrite')); });
-    link(2, 4, function () { return right('rewrite').concat(left('retrieve')); });
-    link(2, 4, function () { return right('retrieve').concat(left('rerank')); });
-    link(2, 4, function () { return right('rerank').concat(left('compress')); });
-    link(2, 3, function () { return right('compress').concat(left('generate')); });
-    // stage 3: a route, and two extra sources
-    link(3, 3, function () { return right('query').concat(left('route')); });
-    link(3, 3, function () { return right('route').concat(left('rewrite')); });
-    // stage 4: the question goes to the agent
-    link(4, 4, function () { return right('query').concat(left('generate')); });
+    function iconMM(g) {
+      sRect(g, -38, -26, 76, 52, C.gray, 1.9, rng);
+      el('path', { d: 'M -31 14 Q -20 0 -12 -8 Q -5 -1 2 6 Q 9 -1 16 -8 Q 24 2 31 14', fill: 'none', stroke: C.gray, 'stroke-width': 1.9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      sCircle(g, 19, -13, 4.2, C.gray, 1.7, rng);
+    }
+    function iconGlobe(g) {
+      // the globe: the web search tool
+      sCircle(g, 0, 0, 22, C.gray, 1.9, rng);
+      el('ellipse', { cx: 0, cy: 0, rx: 9.5, ry: 22, fill: 'none', stroke: C.gray, 'stroke-width': 1.7 }, g);
+      sLine(g, -22, 0, 22, 0, C.gray, 1.7, rng, 1);
+      sLine(g, -19.3, -10.5, 19.3, -10.5, C.gray, 1.7, rng, 1);
+      sLine(g, -19.3, 10.5, 19.3, 10.5, C.gray, 1.7, rng, 1);
+    }
+    function iconQuery(g) { drawDocCard(g, -32, -25, 64, 50, C.gray, rng); }
+    function iconRewrite(g) {
+      drawDocCard(g, -40, -16, 60, 46, C.gray, rng);
+      // a pencil over the top right corner
+      sLine(g, 6, -34, 28, -12, C.gray, 1.9, rng, 1);
+      sLine(g, 0, -28, 22, -6, C.gray, 1.9, rng, 1);
+      sLine(g, 6, -34, 0, -28, C.gray, 1.9, rng, 1);
+      sLine(g, 28, -12, 25, -3, C.gray, 1.9, rng, 1);
+      sLine(g, 22, -6, 25, -3, C.gray, 1.9, rng, 1);
+    }
+    function iconSearch(g) { drawFunnel(g, 0, 0, 96, 104, C.gray, rng); }
+    function iconRerank(g) {
+      [[-30, 30], [-12, 12], [-22, 22], [-7, 7]].forEach(function (b, i) {
+        sLine(g, b[0], -19 + i * 13, b[1], -19 + i * 13, C.gray, 2.1, rng, 1);
+      });
+      sArrow(g, 38, -8, 38, -22, C.gray, 1.7, rng);
+      sArrow(g, 38, 10, 38, 24, C.gray, 1.7, rng);
+    }
+    function iconCompress(g) {
+      sRect(g, -22, -20, 44, 40, C.gray, 1.9, rng);
+      sLine(g, -12, -8, 12, -8, C.gray, 1.8, rng, 1);
+      sLine(g, -12, 0, 8, 0, C.gray, 1.8, rng, 1);
+      sLine(g, -12, 8, 12, 8, C.gray, 1.8, rng, 1);
+      sLine(g, -40, -16, -28, 0, C.gray, 1.9, rng, 1);
+      sLine(g, -28, 0, -40, 16, C.gray, 1.9, rng, 1);
+      sLine(g, 40, -16, 28, 0, C.gray, 1.9, rng, 1);
+      sLine(g, 28, 0, 40, 16, C.gray, 1.9, rng, 1);
+    }
+    function iconGen(g) { drawNeuralBox(g, -58, -33, 116, 66, C.sky, rng); }
+    function iconAnswer(g) {
+      drawDocCard(g, -32, -25, 64, 50, C.gray, rng);
+      sCircle(g, 26, 21, 10, C.gray, 1.9, rng);
+      drawCheck(g, 26, 21, 11, C.gray, rng);
+    }
+    function iconRoute(g) {
+      // the route diamond (beat 3): a small three-way branch inside
+      const r = 23;
+      el('path', { class: 's1-fill', d: 'M 0 ' + (-r) + ' L ' + r + ' 0 L 0 ' + r + ' L ' + (-r) + ' 0 Z', fill: C.bg }, g);
+      sLine(g, 0, -r, r, 0, C.gray, 1.9, rng, 2);
+      sLine(g, r, 0, 0, r, C.gray, 1.9, rng, 2);
+      sLine(g, 0, r, -r, 0, C.gray, 1.9, rng, 2);
+      sLine(g, -r, 0, 0, -r, C.gray, 1.9, rng, 2);
+      sLine(g, -11, 0, -2, 0, C.gray, 1.65, rng, 1);
+      sLine(g, -2, 0, 9, -7, C.gray, 1.65, rng, 1);
+      sLine(g, -2, 0, 10, 0, C.gray, 1.65, rng, 1);
+      sLine(g, -2, 0, 9, 7, C.gray, 1.65, rng, 1);
+    }
+    function iconRule(g) {
+      // the gate of a fixed rule (beat 3)
+      const r = 22;
+      el('path', { class: 's1-fill', d: 'M 0 ' + (-r) + ' L ' + r + ' 0 L 0 ' + r + ' L ' + (-r) + ' 0 Z', fill: C.bg }, g);
+      sLine(g, 0, -r, r, 0, C.gray, 1.9, rng, 2);
+      sLine(g, r, 0, 0, r, C.gray, 1.9, rng, 2);
+      sLine(g, 0, r, -r, 0, C.gray, 1.9, rng, 2);
+      sLine(g, -r, 0, 0, -r, C.gray, 1.9, rng, 2);
+      sText(g, 0, 6.5, '?', C.gray, 18, 'middle');
+    }
 
-    // ---- what stands still within its stage ----
-    part(3, 3, function (g) {                 // the two extra sources, each in a frame, on one line into the retriever
-      sRect(g, 515, 10, 150, 112, C.chalk, 1.7, rng, 0.04);
-      sRect(g, 685, 10, 150, 112, C.chalk, 1.7, rng, 0.04);
-      sLine(g, 590, 128, 590, 150, C.chalk, 1.8, rng, 2);
-      sLine(g, 760, 128, 760, 150, C.chalk, 1.8, rng, 2);
-      sLine(g, 520, 150, 760, 150, C.chalk, 1.8, rng, 2);
-      sArrow(g, 520, 150, 440, 208, C.chalk, 1.8, rng);
-      el('circle', { cx: 520, cy: 150, r: 4, fill: C.chalk }, g);
-    });
-    part(3, 3, function (g) {                 // the route can leave retrieval out: the line joins the one before the LLM
-      sLine(g, 180, 282, 180, 356, C.chalk, 1.8, rng, 2);
-      sLine(g, 180, 356, 697, 356, C.chalk, 1.8, rng, 2);
-      sLine(g, 697, 356, 697, 274, C.chalk, 1.8, rng, 2);
-      sLine(g, 697, 266, 693, 275, C.chalk, 1.8, rng, 1);
-      sLine(g, 697, 266, 701, 275, C.chalk, 1.8, rng, 1);
-      el('circle', { cx: 697, cy: 262, r: 4, fill: C.chalk }, g);
-      sText(g, 610, 350, 'no retrieval needed', C.chalk, 13);
-    });
-    dg(UNDER, 4, function (g) {                 // the tools the agent can call
-      dashed(g, 'M 240 22 L 800 22 Q 812 22 812 34 L 812 174 Q 812 186 800 186 L 240 186 Q 228 186 228 174 L 228 34 Q 228 22 240 22', C.chalk, 1.8);
-      sText(g, 244, 44, 'tools', C.chalk, 13.5, 'start', 'mono-lbl');
-      sRect(g, 244, 58, 250, 112, C.chalk, 1.6, rng, 0.04);
-      sRect(g, 509, 58, 130, 112, C.chalk, 1.6, rng, 0.04);
-      sRect(g, 654, 58, 140, 112, C.chalk, 1.6, rng, 0.04);
-      sText(g, 369, 158, 'vector search', C.chalk, 14.5);
-      sText(g, 574, 158, 'GraphRAG', C.chalk, 14.5);
-      sText(g, 724, 158, 'web search', C.chalk, 14.5);
-    });
-    dg(UNDER, 4, function (g) {                 // the agent calls a tool and reads the result
-      sArrow(g, 498, 271, 498, 194, C.chalk, 1.8, rng);
-      sArrow(g, 542, 194, 542, 271, C.chalk, 1.8, rng);
-      sText(g, 488, 234, 'call a tool', C.chalk, 13, 'end');
-      sText(g, 554, 234, 'result', C.chalk, 13, 'start');
-    });
-    dg(UNDER, 4, function (g) {                 // the loop of the agent
-      sLine(g, 588, 330, 606, 400, C.chalk, 1.8, rng, 2);
-      sLine(g, 606, 400, 434, 400, C.chalk, 1.8, rng, 2);
-      sLine(g, 434, 400, 434, 330, C.chalk, 1.8, rng, 2);
-      sArrow(g, 434, 330, 450, 330, C.chalk, 1.8, rng);
-      sText(g, 520, 393, 'not enough: call again', C.chalk, 13);
-      sText(g, 722, 298, 'enough', C.chalk, 13);
-    });
+    // ---------- node ----------
+    const NODES = {};
+    // opt.hideLabel: the beat from which the name of the node is hidden (the node sits in a card that is named)
+    function node(id, hw, newStep, oldCls, draw, label, sub, opt) {
+      const o = opt || {};
+      const g = el('g', { class: 's1-node ' + oldCls }, L_N);
+      draw(g);
+      const lab = sText(g, 0, 74, label, C.gray, 15);
+      lab.style.transition = 'fill 0.5s ease, opacity 0.4s ease';
+      let subT = null;
+      if (sub && sub.t) subT = sText(g, 0, 93, sub.t, C.dim, 11.5, 'middle', 's1-sub mono-lbl');
+      NODES[id] = { id: id, g: g, hw: hw, newStep: newStep, label: lab, labelText: label, sub: sub || null, subT: subT, hideLabel: o.hideLabel || 99, cur: null };
+    }
+    // newStep = 1 for every block of the Naive flow: the whole flow is what stage 1 adds (white at beats 0 and 1)
+    node('docs', 30, 1, 'off', iconDocs, 'documents');
+    node('chunk', 33, 1, 'off', iconChunk, 'chunks');
+    node('embed', 35, 1, 'off', iconEmbed, 'embeddings');
+    // graph & mm: shown in the offline cluster at beat 4 (faint grey, feeding the tray of tools)
+    node('graph', 34, 0, 'off', iconGraph, 'GraphRAG');
+    node('mm', 40, 0, 'off', iconMM, 'Multimodal');
+    node('query', 32, 1, 'q', iconQuery, 'query'); // amber at every beat
+    node('route', 25, 3, '', iconRoute, 'route');
+    // the name sits to the left: the branch upwards starts at the top of the diamond
+    NODES.route.label.setAttribute('x', '-14');
+    NODES.route.label.setAttribute('text-anchor', 'end');
+    node('rewrite', 40, 2, '', iconRewrite, 'rewrite');
+    node('search', 48, 1, '', iconSearch, 'retrieve', { from: 1, to: 3, t: 'top-k', hot: 2, t2: 'hybrid search' }, { hideLabel: 4 });
+    node('rerank', 46, 2, '', iconRerank, 'rerank', null, { hideLabel: 4 });
+    node('compress', 42, 2, '', iconCompress, 'compress', null, { hideLabel: 4 });
+    node('rule', 24, 3, '', iconRule, 'rule?');
+    node('generate', 58, 1, 'gen', iconGen, 'generate', { from: 4, label: 'agent (LLM)' });
+    node('answer', 34, 1, 'a', iconAnswer, 'answer'); // in all four stages: every flow ends with an answer; sage at every beat
+    // two other retrieval modules (white at the top in beat 3; two cards of the tray in grey at beat 4)
+    node('toolG', 30, 3, '', iconGraph, 'GraphRAG');
+    node('toolW', 23, 3, '', iconGlobe, 'web search');
 
-    // ---- the hook of the slide: the engine calls it on every beat ----
-    const tone = function (n, step) {         // one colour means one thing: chalk = new in this stage
-      if (n.id === 'query') return C.amber;
-      if (n.id === 'generate') return C.sky;
-      if (n.id === 'answer') return C.sage;
-      if (n.id === 'docs' || n.id === 'chunk' || n.id === 'embed') return C.dim;
-      return step === n.first ? C.chalk : C.gray;
-    };
-    let cur = 0;
-    function wire() {                         // redraw every arrow that is on screen
-      LINKS.forEach(function (a) {
-        if (a.g.classList.contains('shown')) drawLink(a, a.ends(cur));
+    // ---------- the layout of each beat ----------
+    const COLX = 402; // the column where the three index branches meet (beat 4)
+    const OFF3 = { docs: [96, 124], chunk: [220, 46], embed: [350, 46], graph: [330, 124], mm: [330, 202] };
+    // beat 3 (Modular):
+    //   - the offline row (documents → chunks → embeddings) moves up left; GraphRAG is not repeated there
+    //   - path 1 (top): [GraphRAG | web search] at the top right
+    //   - path 2 (middle, y = 296): the vector row [rewrite → retrieve → rerank → compress] on the axis of beat 2
+    //   - the loop (y = 406): the inner arc returns to the start of the branch after the route
+    //   - path 3 (bottom, y = 452): skip retrieval, route → generate directly
+    const ROW3 = 296;
+    const M3_VEC = { x1: 260, x2: 706, y1: 236, y2: 384 };
+    const M3_ALT = { x1: 468, x2: 724, y1: 40, y2: 164 };
+    const M3_CG = { x1: 480, x2: 584, y1: 48, y2: 154 };
+    const M3_CW = { x1: 608, x2: 712, y1: 48, y2: 154 };
+
+    // ---------- the frame of beat 4: the tray of tools ----------
+    const ROW4 = 330, S4 = 1;
+    const VS = 0.6, VGAP = 22;
+    const CARD = { y1: 60, y2: 168, cy: 104, ly: 50 };
+    const AX = 730;
+    const V4 = (function () {
+      const hw = [NODES.search.hw, NODES.rerank.hw, NODES.compress.hw].map(function (v) { return v * VS; });
+      const half = hw[0] + hw[1] + hw[2] + VGAP;
+      const p = {};
+      let x = AX - half;
+      ['search', 'rerank', 'compress'].forEach(function (id, i) { p[id] = x + hw[i]; x += 2 * hw[i] + VGAP; });
+      return { p: p, x1: AX - half - 16, x2: AX + half + 16 };
+    })();
+    const CARDG = { x1: V4.x1 - 14 - 104, x2: V4.x1 - 14 };
+    const CARDW = { x1: V4.x2 + 14, x2: V4.x2 + 14 + 104 };
+    const RACK = { x1: CARDG.x1 - 15, x2: CARDW.x2 + 15, y1: 46, y2: 182 };
+    const AXL = AX - 62, AXR = AX + 62;
+    const AY0 = ROW4 - 33 * S4 - 5, AY1 = RACK.y2 + 5;
+    function place(ids, gap, y, s, x0) {
+      const w = ids.map(function (id) { return NODES[id].hw * 2 * s; });
+      const total = w.reduce(function (a, b) { return a + b; }, 0) + gap * (ids.length - 1);
+      let x = (x0 === undefined ? (1152 - total) / 2 : x0 - total / 2);
+      const out = {};
+      ids.forEach(function (id, i) {
+        out[id] = { x: x + w[i] / 2, y: y, s: s, ly: 74 };
+        x += w[i] + gap;
+      });
+      return out;
+    }
+    function layout(step) {
+      let L = {};
+      if (step <= 1) {
+        L = place(['query', 'search', 'generate', 'answer'], 72, 320, 1.15);
+        L.docs = { x: 110, y: 150, s: 1.15, ly: 74 };
+        L.chunk = { x: 250, y: 150, s: 1.15, ly: 74 };
+        L.embed = { x: 395, y: 150, s: 1.15, ly: 74 };
+      } else if (step === 2) {
+        L = place(['query', 'rewrite', 'search', 'rerank', 'compress', 'generate', 'answer'], 60, 310, 1);
+        L.docs = { x: 96, y: 140, s: 1, ly: 74 };
+        L.chunk = { x: 220, y: 140, s: 1, ly: 74 };
+        L.embed = { x: 350, y: 140, s: 1, ly: 74 };
+      } else if (step === 3) {
+        // the offline row sits right above the vector cluster (where it was in beats 1–2) and drops into retrieve
+        L.docs = { x: 244, y: 170, s: 0.68, ly: 67.6 };
+        L.chunk = { x: 318, y: 170, s: 0.68, ly: 67.6 };
+        L.embed = { x: 384, y: 170, s: 0.68, ly: 67.6 };
+        // path 1 (top right): GraphRAG | web search
+        L.toolG = { x: (M3_CG.x1 + M3_CG.x2) / 2, y: 92, s: 0.94, ly: 51 };
+        L.toolW = { x: (M3_CW.x1 + M3_CW.x2) / 2, y: 92, s: 0.94, ly: 51 };
+        // path 2 (the middle axis, y = 296): query → route → [rewrite → retrieve → rerank → compress] → rule? → generate → answer
+        L.query = { x: 76, y: ROW3, s: 0.86, ly: 65 };
+        L.route = { x: 184, y: ROW3, s: 1, ly: -34 };
+        L.rewrite = { x: 314, y: ROW3, s: 0.78, ly: 71.8 };
+        L.search = { x: 422, y: ROW3, s: 0.78, ly: 71.8 };
+        L.rerank = { x: 534, y: ROW3, s: 0.78, ly: 71.8 };
+        L.compress = { x: 644, y: ROW3, s: 0.78, ly: 71.8 };
+        L.rule = { x: 788, y: ROW3, s: 1, ly: 56 };
+        L.generate = { x: 918, y: ROW3, s: 0.86, ly: 65 };
+        L.answer = { x: 1054, y: ROW3, s: 0.86, ly: 65 };
+      } else {
+        // beat 4: the online row at the bottom, the tray of tools above; the query moves close to the agent
+        L.query = { x: 540, y: ROW4, s: S4, ly: 74 };
+        L.generate = { x: AX, y: ROW4, s: S4, ly: 74 };
+        L.answer = { x: 922, y: ROW4, s: S4, ly: 74 };
+        L.search = { x: V4.p.search, y: CARD.cy, s: VS, ly: 0 };
+        L.rerank = { x: V4.p.rerank, y: CARD.cy, s: VS, ly: 0 };
+        L.compress = { x: V4.p.compress, y: CARD.cy, s: VS, ly: 0 };
+        L.toolG = { x: (CARDG.x1 + CARDG.x2) / 2, y: CARD.cy, s: 1, ly: CARD.ly };
+        L.toolW = { x: (CARDW.x1 + CARDW.x2) / 2, y: CARD.cy, s: 1, ly: CARD.ly };
+        Object.keys(OFF3).forEach(function (id) { L[id] = { x: OFF3[id][0], y: OFF3[id][1], s: 1, ly: 42 }; });
+      }
+      return L;
+    }
+
+    // ---------- arrows, redrawn on every frame ----------
+    function S(id) { return NODES[id].cur; }
+    function hArrow(a, b) {
+      return function () {
+        const A = S(a), B = S(b), m = 5 * Math.min(A.s, B.s);
+        return [A.x + NODES[a].hw * A.s + m, A.y, B.x - NODES[b].hw * B.s - m, B.y];
+      };
+    }
+    function embSearch() {
+      const E = S('embed'), F = S('search');
+      if (Math.abs(E.y - F.y) < 2) return [E.x + 35 * E.s + 5, E.y, F.x - 48 * F.s - 5, F.y];
+      if (stepCur === 3) return [E.x + 35 * E.s + 4, E.y + 8, F.x - 14, F.y - 52 * F.s - 3];
+      return [E.x + 24 * E.s, E.y + 27 * E.s, F.x - 22, F.y - 50 * F.s];
+    }
+    function docsTo(b, dy1, dy2) {
+      return function () {
+        const D = S('docs'), B = S(b);
+        if (Math.abs(D.y - B.y) < 2) return [D.x + 30 * D.s + 5, D.y, B.x - NODES[b].hw * B.s - 5, B.y];
+        return [D.x + 30 * D.s + 4, D.y + dy1, B.x - NODES[b].hw * B.s - 6, B.y + dy2];
+      };
+    }
+    function toCol(id) {
+      return function () {
+        const A = S(id);
+        return [A.x + NODES[id].hw * A.s + 4, A.y, COLX - 3, A.y];
+      };
+    }
+    function colLine() { return [COLX, S('embed').y, COLX, S('mm').y]; }
+    function colRack() { return [COLX + 4, OFF3.graph[1], RACK.x1 - 6, OFF3.graph[1]]; }
+    function agentToTool() { return [AXR, AY0, AXR, AY1]; }
+    function toolToAgent() { return [AXL, AY1, AXL, AY0]; }
+
+    const ARROWS = [];
+    function arrow(a, b, from, to, ends, opt) {
+      const o = opt || {};
+      const r = makeRng(700 + ARROWS.length * 13);
+      const g = el('g', { class: 's1-arrow' }, L_A);
+      const paths = [];
+      for (let i = 0; i < 2; i++) {
+        paths.push(el('path', { fill: 'none', 'stroke-linecap': 'round', 'stroke-width': (1.9 * (i === 0 ? 1 : 0.72)).toFixed(2), 'stroke-opacity': i === 0 ? '0.95' : '0.62' }, g));
+      }
+      const heads = [];
+      if (!o.noHead) {
+        heads.push(el('path', { fill: 'none', 'stroke-linecap': 'round', 'stroke-width': '1.9' }, g));
+        heads.push(el('path', { fill: 'none', 'stroke-linecap': 'round', 'stroke-width': '1.9' }, g));
+      }
+      let labelT = null;
+      if (o.label) labelT = sText(g, 0, 0, o.label.t, C.chalk, 14, o.label.anchor || 'middle');
+      ARROWS.push({
+        a: a, b: b, from: from, to: to, ends: ends, g: g, paths: paths, heads: heads,
+        labelT: labelT, label: o.label || null, hot: o.hot || 0, hotAt: o.hotAt || null, dimAlways: !!o.dimAlways,
+        j: [0, 1, 2, 3, 4, 5].map(function () { return (r() - 0.5) * 4; })
       });
     }
-    let raf = 0, until = 0;
-    function wake() {                         // follow the gliding nodes; the window opens again at every beat
-      until = performance.now() + 900;
-      if (!raf) raf = requestAnimationFrame(tick);
+    // beat 1: Naive
+    arrow('docs', 'chunk', 1, 99, docsTo('chunk', -6, 6));
+    arrow('chunk', 'embed', 1, 99, hArrow('chunk', 'embed'));
+    arrow('embed', 'search', 1, 3, embSearch);
+    arrow('query', 'search', 1, 1, hArrow('query', 'search'));
+    arrow('search', 'generate', 1, 1, hArrow('search', 'generate'));
+    arrow('generate', 'answer', 1, 99, hArrow('generate', 'answer'), { label: { t: 'enough', dx: 0, dy: -12, anchor: 'middle', from: 4 }, hotAt: [1, 4] });
+    // beat 2: Advanced
+    arrow('query', 'rewrite', 2, 2, hArrow('query', 'rewrite'));
+    arrow('rewrite', 'search', 2, 3, hArrow('rewrite', 'search'));
+    arrow('search', 'rerank', 2, 99, hArrow('search', 'rerank'));
+    arrow('rerank', 'compress', 2, 99, hArrow('rerank', 'compress'));
+    arrow('compress', 'generate', 2, 2, hArrow('compress', 'generate'));
+    // beat 3: Modular — the middle row goes straight through the vector cluster + the gate rule?
+    arrow('query', 'route', 3, 3, hArrow('query', 'route'));
+    arrow('route', 'rewrite', 3, 3, hArrow('route', 'rewrite'));
+    arrow('compress', 'rule', 3, 3, hArrow('compress', 'rule'));
+    arrow('rule', 'generate', 3, 3, hArrow('rule', 'generate'));
+    // beat 4: three offline sources join sideways into the tray of tools + the agent loop
+    arrow('docs', 'graph', 4, 99, docsTo('graph', 0, 0), { dimAlways: true });
+    arrow('docs', 'mm', 4, 99, docsTo('mm', 6, -6), { dimAlways: true });
+    arrow('embed', 'collector', 4, 99, toCol('embed'), { dimAlways: true });
+    arrow('graph', 'collector', 4, 99, toCol('graph'), { dimAlways: true });
+    arrow('mm', 'collector', 4, 99, toCol('mm'), { dimAlways: true });
+    arrow('collector', 'collector', 4, 99, colLine, { noHead: true, dimAlways: true });
+    arrow('collector', 'search', 4, 99, colRack, { dimAlways: true });
+    arrow('query', 'generate', 4, 99, hArrow('query', 'generate'));
+    arrow('generate', 'search', 4, 99, agentToTool, { label: { t: 'tool calling', dx: 13, dy: 4, anchor: 'start' }, hot: 4 });
+    arrow('search', 'generate', 4, 99, toolToAgent, { hot: 4 });
+
+    // ---------- when an arrow counts as just added ----------
+    function arrowHot(a, step) {
+      if (a.dimAlways) return false;
+      if (a.hotAt) return a.hotAt.indexOf(step) >= 0;
+      if (a.hot) return a.hot === step;
+      const s = step || 1;
+      return NODES[a.a].newStep === s || NODES[a.b].newStep === s;
     }
-    function tick() {
-      wire();
-      raf = performance.now() < until ? requestAnimationFrame(tick) : 0;
+
+    // ---------- the icon of a loop and the hand-drawn double stroke ----------
+    function loopArrow(g, cx, cy, r, color) {
+      for (let i = 0; i < 2; i++) {
+        const rr = r + i * 0.9, a0 = (300 + i * 5) * Math.PI / 180, a1 = (243 - i * 4) * Math.PI / 180;
+        el('path', { d: 'M ' + (cx + rr * Math.cos(a0)).toFixed(1) + ' ' + (cy + rr * Math.sin(a0)).toFixed(1) + ' A ' + rr.toFixed(1) + ' ' + rr.toFixed(1) + ' 0 1 1 ' + (cx + rr * Math.cos(a1)).toFixed(1) + ' ' + (cy + rr * Math.sin(a1)).toFixed(1), fill: 'none', stroke: color, 'stroke-width': i ? 1.3 : 1.9, 'stroke-opacity': i ? 0.6 : 0.95, 'stroke-linecap': 'round' }, g);
+      }
+      const a1 = 243 * Math.PI / 180, p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)], t = [-Math.sin(a1), Math.cos(a1)];
+      [-0.5, 0.5].forEach(function (ph) {
+        const bx = t[0] * Math.cos(ph) - t[1] * Math.sin(ph), by = t[0] * Math.sin(ph) + t[1] * Math.cos(ph);
+        el('path', { d: 'M ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L ' + (p1[0] - 8 * bx).toFixed(1) + ' ' + (p1[1] - 8 * by).toFixed(1), fill: 'none', stroke: color, 'stroke-width': 1.9, 'stroke-linecap': 'round' }, g);
+      });
     }
+    function drawHead(g, x, y, ang, color) {
+      const hd = 9;
+      el('path', { d: 'M ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L ' + (x - hd * Math.cos(ang - 0.44)).toFixed(1) + ' ' + (y - hd * Math.sin(ang - 0.44)).toFixed(1), fill: 'none', stroke: color, 'stroke-width': 1.9, 'stroke-linecap': 'round' }, g);
+      el('path', { d: 'M ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L ' + (x - hd * Math.cos(ang + 0.44)).toFixed(1) + ' ' + (y - hd * Math.sin(ang + 0.44)).toFixed(1), fill: 'none', stroke: color, 'stroke-width': 1.9, 'stroke-linecap': 'round' }, g);
+    }
+    function twinPath(g, d1, d2, color) {
+      el('path', { d: d1, fill: 'none', stroke: color, 'stroke-width': 1.9, 'stroke-opacity': 0.95, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      el('path', { d: d2, fill: 'none', stroke: color, 'stroke-width': 1.35, 'stroke-opacity': 0.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    }
+
+    // ---------- the overlay of beat 3 (Modular: GraphRAG | web search on top · the vector cluster in the middle · skip below · the loop) ----------
+    const m3Overlay = (function () {
+      const mrng = makeRng(323), k = C.chalk;
+      const g3 = el('g', { class: 's1-m3' }, L_T);
+
+    // 1. Dashed frames like building blocks: top = other sources, middle = the vector cluster
+      el('rect', { x: M3_ALT.x1, y: M3_ALT.y1, width: M3_ALT.x2 - M3_ALT.x1, height: M3_ALT.y2 - M3_ALT.y1, rx: 14, fill: 'none', stroke: k, 'stroke-width': 1.6, 'stroke-dasharray': '7 6', 'stroke-opacity': 0.9 }, g3);
+      sRect(g3, M3_CG.x1, M3_CG.y1, M3_CG.x2 - M3_CG.x1, M3_CG.y2 - M3_CG.y1, k, 1.5, mrng);
+      sRect(g3, M3_CW.x1, M3_CW.y1, M3_CW.x2 - M3_CW.x1, M3_CW.y2 - M3_CW.y1, k, 1.5, mrng);
+      el('rect', { x: M3_VEC.x1, y: M3_VEC.y1, width: M3_VEC.x2 - M3_VEC.x1, height: M3_VEC.y2 - M3_VEC.y1, rx: 14, fill: 'none', stroke: k, 'stroke-width': 1.6, 'stroke-dasharray': '7 6', 'stroke-opacity': 0.85 }, g3);
+
+    // 2. Path 1 (top): route → [GraphRAG | web search] → rule? (it goes round above the index cluster and crosses no line)
+      const dUp = 'M 184 275 C 184 130, 270 62, 463 62';
+      twinPath(g3, dUp, 'M 185 275 C 185 131, 271 63, 462 63', k);
+      drawHead(g3, 463, 62, 0, k);
+
+      twinPath(g3,
+        'M 729 102 C 774 104, 788 176, 788 269',
+        'M 730 103 C 775 105, 789 177, 787 269',
+        k);
+      drawHead(g3, 788, 269, Math.PI / 2, k);
+
+    // 3. The loop of a fixed rule (the inner arc at y = 406): from rule? back to the start of the branch after route
+      twinPath(g3,
+        'M 772 312 C 754 338, 748 406, 718 406 L 266 406 C 242 406, 236 364, 236 300',
+        'M 773 313 C 755 339, 749 407, 719 407 L 267 407 C 243 407, 237 365, 237 301',
+        k);
+      drawHead(g3, 236, 300, -Math.PI / 2, k);
+      el('rect', { x: 452, y: 391, width: 88, height: 30, rx: 8, fill: C.bg }, g3);
+      loopArrow(g3, 474, 406, 10, k);
+      sText(g3, 494, 411, '≤ N', k, 13, 'start', 'mono-lbl');
+
+    // 4. Path 3 (bottom, the outer arc at y = 452): skip retrieval, route → generate directly
+      twinPath(g3,
+        'M 184 323 C 184 426, 198 452, 232 452 L 844 452 C 874 452, 878 418, 878 328',
+        'M 185 323 C 185 427, 199 453, 233 453 L 845 453 C 875 453, 879 419, 879 329',
+        k);
+      drawHead(g3, 878, 328, -Math.PI / 2, k);
+      sText(g3, 500, 441, 'skip retrieval', C.chalk, 12.5, 'middle', 'mono-lbl');
+
+      return g3;
+    })();
+
+    // ---------- the overlay of beat 4 (shown once the nodes have stopped) ----------
+    (function () {
+      const orng = makeRng(333), k = C.chalk;
+      function wrench(g, x, y, color) {
+        const r = 4.8, cx = 5.2, cy = -5.2, a0 = 353 * Math.PI / 180, a1 = 277 * Math.PI / 180;
+        const tr = 'translate(' + x + ' ' + y + ')';
+        el('path', { d: 'M ' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + ' A ' + r + ' ' + r + ' 0 1 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1), fill: 'none', stroke: color, 'stroke-width': 2.1, 'stroke-linecap': 'round', transform: tr }, g);
+        el('path', { d: 'M 1.9 -1.9 L -7.4 7.4', fill: 'none', stroke: color, 'stroke-width': 2.8, 'stroke-linecap': 'round', transform: tr }, g);
+      }
+      const g1 = grp(L_T, 4, { class: 's1-late' });
+      el('rect', { x: RACK.x1.toFixed(1), y: RACK.y1, width: (RACK.x2 - RACK.x1).toFixed(1), height: RACK.y2 - RACK.y1, rx: 16, fill: 'none', stroke: k, 'stroke-width': 1.7, 'stroke-dasharray': '8 7', 'stroke-opacity': 0.9 }, g1);
+      sRect(g1, CARDG.x1, CARD.y1, CARDG.x2 - CARDG.x1, CARD.y2 - CARD.y1, C.dim, 1.6, orng);
+      sRect(g1, CARDW.x1, CARD.y1, CARDW.x2 - CARDW.x1, CARD.y2 - CARD.y1, C.dim, 1.6, orng);
+      sRect(g1, V4.x1, CARD.y1, V4.x2 - V4.x1, CARD.y2 - CARD.y1, k, 2.3, orng);
+      sText(g1, AX, CARD.cy + CARD.ly, 'vector search', k, 15);
+      wrench(g1, RACK.x2 - 8, RACK.y1 - 14, k);
+      sText(g1, RACK.x2 - 24, RACK.y1 - 9, 'tools', k, 12.5, 'end', 'mono-lbl');
+      const dy = (AY0 + AY1) / 2 + 2, dh = 21;
+      el('path', { d: 'M ' + AXL + ' ' + (dy - dh) + ' L ' + (AXL + dh) + ' ' + dy + ' L ' + AXL + ' ' + (dy + dh) + ' L ' + (AXL - dh) + ' ' + dy + ' Z', fill: C.bg }, g1);
+      sLine(g1, AXL, dy - dh, AXL + dh, dy, k, 1.9, orng, 2);
+      sLine(g1, AXL + dh, dy, AXL, dy + dh, k, 1.9, orng, 2);
+      sLine(g1, AXL, dy + dh, AXL - dh, dy, k, 1.9, orng, 2);
+      sLine(g1, AXL - dh, dy, AXL, dy - dh, k, 1.9, orng, 2);
+      sText(g1, AXL, dy + 6, '?', k, 18, 'middle');
+      sText(g1, AXL - dh - 9, dy + 5, 'enough?', k, 13.5, 'end');
+      loopArrow(g1, AX, dy - 2, 15, k);
+      sText(g1, AX, dy + 31, 'agent loop', k, 13, 'middle');
+    })();
+
+    // ---------- the caption at the bottom + the name of the stage in the header ----------
+    const CAPTIONS = [
+      ['RAG from 2020 to 2026: one flow, and each stage adds a new part to that same flow.', '', ''],
+      ['The top-k chunks go into the context for the LLM to read. Limit: a long, noisy context and the LLM answers wrongly or invents (hallucination).', 'Stage 1 · 2020–2023', 'Naive RAG'],
+      ['Rewrite before retrieval, rerank and compress after it, so the context is right and just enough. Limit: every query still takes one fixed straight line.', 'Stage 2 · 2023–2024', 'Advanced RAG'],
+      ['Modules that plug together: a route that branches, a loop under a fixed rule. Limit: flow and rules are wired in advance, hard to bend outside the script.', 'Stage 3 · 2024–2025', 'Modular RAG'],
+      ['An LLM agent plans, picks its tools and decides when to stop, at run time. Limit: 8–15 seconds per question.', 'Stage 4 · 2025–2026', 'Agentic RAG']
+    ];
+    const txtEl = document.getElementById('s1Text');
+    const genEl = document.getElementById('s1Gen'), genK = document.getElementById('s1GenK'), genN = document.getElementById('s1GenN');
+    function caption(step) {
+      const c = CAPTIONS[step] || CAPTIONS[0];
+      if (txtEl) txtEl.textContent = c[0];
+      if (genEl) {
+        genEl.classList.toggle('on', !!c[1]);
+        if (genK) genK.textContent = c[1];
+        if (genN) genN.textContent = c[2];
+      }
+      [txtEl, genK, genN].forEach(function (n) {
+        if (!n) return;
+        n.classList.remove('s1-cap');
+        void n.offsetWidth;
+        n.classList.add('s1-cap');
+      });
+    }
+
+    // ---------- the tween ----------
+    // Its progress is read from an Animation, so that "finish every animation" (the walk, print, a recorder
+    // that pauses and seeks) carries the tween along with the strokes.
+    const DUR = 720;
+    const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let stepCur = 0, raf = 0, anim = null;
+    function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeBack(t) { return 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2); }
+    function copy(s) { return { x: s.x, y: s.y, s: s.s, ly: s.ly, o: s.o }; }
+
     function apply(step, instant) {
-      cur = step;
-      svg.classList.toggle('ev-instant', !!instant);
-      Object.keys(N).forEach(function (id) {
-        const n = N[id];
-        const q = step < n.first ? n.place[n.first] : n.place[Math.min(step, LAST)];
-        const s = step < n.first ? q[2] * 0.6 : q[2];             // not on screen yet: parked where it will appear, smaller
-        n.m.style.transform = 'translate(' + r1(q[0]) + 'px, ' + r1(q[1]) + 'px) scale(' + s.toFixed(3) + ')';
-        n.m.style.opacity = n.gone && step >= n.gone ? 0 : 1;
-        const named = step < n.first || q.length < 4;
-        n.label.style.opacity = named ? 1 : 0;
-        if (n.subT) n.subT.style.opacity = named ? 1 : 0;
-        if (id === 'generate') n.label.textContent = step >= 4 ? 'agent (LLM)' : 'generate';
-        const c = tone(n, step);
-        n.strokes.forEach(function (e) { e.style.stroke = c; });
-        n.fills.forEach(function (e) { e.style.fill = c; });
-        n.label.style.fill = c;
+      stepCur = step;
+      const T = layout(step);
+      const items = [];
+      Object.keys(NODES).forEach(function (id) {
+        const n = NODES[id];
+        const to = T[id] ? { x: T[id].x, y: T[id].y, s: T[id].s, ly: T[id].ly, o: 1 } : null;
+        const from = n.cur ? copy(n.cur) : null;
+        const hidden = !from || from.o <= 0.001;
+        const target = to || (from ? { x: from.x, y: from.y, s: from.s, ly: from.ly, o: 0 } : { x: 576, y: 235, s: 0.6, ly: 74, o: 0 });
+        items.push([n, from || { x: target.x, y: target.y, s: target.s * 0.55, ly: target.ly, o: 0 }, target, hidden]);
+        n.g.classList.toggle('new', (step || 1) === n.newStep && !!to);
+        n.label.style.opacity = step >= n.hideLabel ? 0 : 1;
+        if (n.sub && n.sub.label) n.label.textContent = step >= n.sub.from ? n.sub.label : n.labelText;
+        if (n.subT) {
+          const sub = n.sub;
+          n.subT.textContent = (sub.t2 && step >= sub.hot) ? sub.t2 : sub.t;
+          n.subT.classList.toggle('new', step === (sub.hot || sub.from) && (!!sub.hot || n.newStep === step));
+          n.subT.style.opacity = (step >= sub.from && step <= (sub.to || 99)) ? 1 : 0;
+        }
       });
-      PARTS.forEach(function (p) { p.g.classList.toggle('shown', step >= p.from && step <= p.to); });
-      LINKS.forEach(function (a) {
-        const c = a.dim ? C.dim : step === a.from ? C.chalk : C.gray;
-        a.p.concat(a.h).forEach(function (e) { e.style.stroke = c; });
+      ARROWS.forEach(function (a) {
+        const color = arrowHot(a, step) ? C.chalk : C.dim;
+        a.paths.concat(a.heads).forEach(function (p) { p.style.stroke = color; });
+        if (a.labelT) {
+          const on = step >= a.from && step <= a.to && step >= (a.label.from || 0);
+          a.labelT.style.fill = on ? color : C.dim;
+          a.labelT.style.opacity = on ? 1 : 0;
+        }
       });
-      void svg.getBoundingClientRect();       // the styles above are applied before transitions are allowed again
-      svg.classList.remove('ev-instant');
-      wire();
-      wake();
+      if (m3Overlay) {
+        m3Overlay.classList.toggle('instant', !!instant);
+        m3Overlay.classList.toggle('on', step === 3);
+      }
+      caption(step);
+      if (anim) { cancelAnimationFrame(raf); anim.clock.cancel(); anim = null; }
+      if (instant || REDUCED) {
+        items.forEach(function (it) { it[0].cur = copy(it[2]); });
+        render();
+        return;
+      }
+      anim = { clock: svg.animate({ opacity: [1, 1] }, { duration: DUR }), items: items };
+      raf = requestAnimationFrame(frame);
     }
+
+    function frame() {
+      if (!anim) return;
+      const now = anim.clock.currentTime;          // null before the animation has started
+      let t = now === null ? 0 : now / DUR;
+      if (t > 1) t = 1;
+      const e = easeOut(t), eb = easeBack(t);
+      anim.items.forEach(function (it) {
+        const n = it[0], f = it[1], to = it[2];
+        if (it[3] && to.o > 0) {
+          n.cur = { x: to.x, y: to.y, ly: to.ly, s: to.s * (0.55 + 0.45 * eb), o: e };
+        } else if (to.o === 0) {
+          n.cur = { x: f.x, y: f.y, ly: f.ly, s: f.s, o: f.o * (1 - e) };
+        } else {
+          n.cur = { x: f.x + (to.x - f.x) * e, y: f.y + (to.y - f.y) * e, ly: f.ly + (to.ly - f.ly) * e, s: f.s + (to.s - f.s) * e, o: 1 };
+        }
+      });
+      render();
+      if (t < 1) raf = requestAnimationFrame(frame);
+      else { anim.clock.cancel(); anim = null; }
+    }
+
+    function render() {
+      Object.keys(NODES).forEach(function (id) {
+        const n = NODES[id], st = n.cur;
+        if (!st) return;
+        n.g.style.transform = 'translate(' + st.x.toFixed(2) + 'px,' + st.y.toFixed(2) + 'px) scale(' + st.s.toFixed(4) + ')';
+        n.g.style.opacity = st.o.toFixed(3);
+        n.label.setAttribute('y', st.ly.toFixed(1));
+        if (n.subT) n.subT.setAttribute('y', (st.ly + 19).toFixed(1));
+      });
+      ARROWS.forEach(function (a) {
+        const on = stepCur >= a.from && stepCur <= a.to;
+        let op = on ? 1 : 0;
+        if (on) {
+          ['a', 'b'].forEach(function (k) {
+            const n = NODES[a[k]];
+            if (n && n.cur) op = Math.min(op, n.cur.o);
+          });
+        }
+        a.g.style.opacity = op.toFixed(3);
+        if (op <= 0.001) return;
+        const p = a.ends();
+        const x1 = p[0] + a.j[0] * 0.3, y1 = p[1] + a.j[1] * 0.3, x2 = p[2] + a.j[2] * 0.3, y2 = p[3] + a.j[3] * 0.3;
+        const mx = (x1 + x2) / 2 + a.j[0], my = (y1 + y2) / 2 + a.j[1];
+        const d0 = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ', ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+        const mx2 = (x1 + x2) / 2 + a.j[4] * 0.6, my2 = (y1 + y2) / 2 + a.j[5] * 0.6;
+        const d1 = 'M ' + (x1 + 1.2).toFixed(1) + ' ' + (y1 + 0.8).toFixed(1) + ' Q ' + mx2.toFixed(1) + ' ' + my2.toFixed(1) + ', ' + (x2 - 0.6).toFixed(1) + ' ' + (y2 + 0.5).toFixed(1);
+        a.paths[0].setAttribute('d', d0);
+        a.paths[1].setAttribute('d', d1);
+        if (a.heads.length) {
+          const an = Math.atan2(y2 - my, x2 - mx), hd = 9;
+          a.heads[0].setAttribute('d', 'M ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 - hd * Math.cos(an - 0.44)).toFixed(1) + ' ' + (y2 - hd * Math.sin(an - 0.44)).toFixed(1));
+          a.heads[1].setAttribute('d', 'M ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L ' + (x2 - hd * Math.cos(an + 0.44)).toFixed(1) + ' ' + (y2 - hd * Math.sin(an + 0.44)).toFixed(1));
+        }
+        if (a.labelT) {
+          a.labelT.setAttribute('x', ((x1 + x2) / 2 + a.label.dx).toFixed(1));
+          a.labelT.setAttribute('y', ((y1 + y2) / 2 + a.label.dy).toFixed(1));
+        }
+      });
+    }
+
     svg.__apply = apply;
-    svg.__wire = wire;                        // make_media.py calls it after it has moved an animation to a fixed time
   })();
 
-  // ---- SLIDE 02: one chart whose scale changes on the third press ----
+  // ---- SLIDE 02: the System One ecosystem against the LLMs, a chart that changes scale (3 beats) ----
+  //   1  Cloud APIs (gold): the figures of DataCamp
+  //   2  Open-weight, on-prem (sage): the figures of DataCamp
+  //   3  the scale widens (0–10 s, $0–4): the whole System One cluster fits in a corner, and the LLMs of
+  //      seven providers appear to the right (two models slower than 10 s are drawn beyond the right edge)
+  // =========================================================================
   (function () {
     const svg = document.getElementById('s02');
     if (!svg) return;
-    const rng = makeRng(222);
-    svg.style.setProperty('--cs-d', '0.07s');
-    const X0 = 112, X1 = 1112, Y0 = 328, Y1 = 36;   // the plot area; the x-axis sits a little under zero
-    const NEAR = { ms: 600, base: -0.004, usd: 0.06 };   // beats 1 and 2: milliseconds, up to six cents
-    const FAR = { ms: 15000, base: -0.25, usd: 4.5 };    // beats 3 and 4: up to 15 s and $4.50
-    const px = function (sc, ms) { return X0 + (ms / sc.ms) * (X1 - X0); };
-    const py = function (sc, usd) { return Y0 - ((usd - sc.base) / (sc.usd - sc.base)) * (Y0 - Y1); };
-    const r1 = function (v) { return (+v).toFixed(1); };
-    // Guides, ticks and their labels for one scale. xl and yl write the value under a tick.
-    function grid(g, sc, xs, xl, ys, yl, unit) {
-      xs.forEach(function (v) {
-        const x = px(sc, v);
-        el('line', { x1: r1(x), y1: Y1, x2: r1(x), y2: Y0, stroke: C.faint, 'stroke-dasharray': '4 6', 'stroke-opacity': '0.55' }, g);
-        sLine(g, x, Y0, x, Y0 + 8, C.gray, 1.5, rng, 1);
-        sText(g, x, Y0 + 24, xl(v), C.dim, 12, 'middle', 'mono-lbl');
-      });
-      ys.forEach(function (v) {
-        const y = py(sc, v);
-        el('line', { x1: X0, y1: r1(y), x2: X1, y2: r1(y), stroke: C.faint, 'stroke-dasharray': '4 6', 'stroke-opacity': '0.55' }, g);
-        sLine(g, X0 - 8, y, X0, y, C.gray, 1.5, rng, 1);
-        sText(g, X0 - 12, y + 4, yl(v), C.dim, 12, 'end', 'mono-lbl');
-      });
-      sText(g, X1 + 20, Y0 - 12, 'Latency (' + unit + ') →', C.gray, 13, 'end');
-    }
-    const money = function (v) { return '$' + (v >= 1 ? String(v) : v.toFixed(2)); };
+    const rng = makeRng(707);
+    const x0 = 96, y0 = 392, w = 980, h = 336;
+    const ZM = 10000, ZC = 4;            // the limits of the axes on the far scale (beat 3)
+    const pts = [];
 
-    // beat 1: the two axes, drawn once; they stay on both scales
-    dg(svg, 1, function (G) {
-      sg(G, function (k) { sArrow(k, X0 - 30, Y0, X1 + 22, Y0, C.gray, 1.9, rng); });
-      sg(G, function (k) { sArrow(k, X0, Y0 + 8, X0, Y1 - 20, C.gray, 1.9, rng); });
-      sg(G, function (k) { sText(k, X0 - 98, 16, 'Input price · $ per 1M tokens ↑', C.gray, 12.5, 'start', 'mono-lbl'); });
+    // The place of a point on the near scale (ms, $ per 1M input tokens) or on the far scale.
+    function pos(ms, cost, far) {
+      return { x: x0 + (ms / (far ? ZM : 520)) * w, y: y0 - (cost / (far ? ZC : 0.175)) * h };
+    }
+
+    // the axes: two arrows that stay on both scales
+    const gAxis = grp(svg, 0);
+    sArrow(gAxis, x0, y0, x0 + w + 24, y0, C.gray, 1.9, rng);
+    sArrow(gAxis, x0, y0, x0, y0 - h - 16, C.gray, 1.9, rng);
+
+    // ---- the near scale: grid, ticks and the names of the axes (they give way at beat 3) ----
+    const gGrid = grp(svg, 0, { class: 's2-grid' });
+    sText(gGrid, x0 + w + 22, y0 - 12, 'Latency (ms) →', C.gray, 13, 'end');
+    sText(gGrid, x0 - 12, y0 - h - 20, 'Cost ($ / 1M input) ↑', C.gray, 13.5, 'start');
+    [100, 200, 300, 400, 500].forEach(function (ms) {
+      const gx = pos(ms, 0).x;
+      el('line', { x1: gx, y1: y0 - h, x2: gx, y2: y0, stroke: C.faint, 'stroke-dasharray': '4 5', 'stroke-opacity': '0.5' }, gGrid);
+      sText(gGrid, gx, y0 + 22, ms + ' ms', C.gray, 12, 'middle', 'mono-lbl');
     });
-    // beats 1 and 2: the scale of milliseconds and cents
-    stage(svg, 1, function (s) {
-      dg(s, 1, function (G) {
-        grid(G, NEAR, [100, 200, 300, 400, 500, 600], String, [0.02, 0.04, 0.06], money, 'ms');
-      });
+    [0.05, 0.10, 0.15].forEach(function (cost) {
+      const gy = pos(0, cost).y;
+      el('line', { x1: x0, y1: gy, x2: x0 + w, y2: gy, stroke: C.faint, 'stroke-dasharray': '4 5', 'stroke-opacity': '0.5' }, gGrid);
+      sText(gGrid, x0 - 12, gy + 4, '$' + cost.toFixed(2), C.gray, 12, 'end', 'mono-lbl');
     });
-    // beats 3 and 4: the scale of seconds and dollars; print keeps this picture
-    // [latency, input price, name, the two values under the name, dx, dy, anchor of the label]
-    const LLMS = [
-      [1730, 0.10, 'GPT-6 Luna', '1.7 s · $0.10', 18, -9, 'start'],
-      [1720, 2.00, 'GPT-6.2 Sol', '1.7 s · $2', 18, -9, 'start'],
-      [6410, 1.50, 'Gemini 4 Hydrogen', '6.4 s · $1.50', 18, -9, 'start'],
-      [8100, 0.10, 'Claude Haiku 5.5', '8.1 s · $0.10', 18, -9, 'start'],
-      [6140, 4.00, 'Claude Opus 5.5', '6.1 s · $4', -17, -18, 'end'],
-      [7170, 4.00, 'Gemini 4 Carbon', '7.2 s · $4', 17, -18, 'start'],
-      [13070, 3.00, 'Gemini 4 Neon', '13.1 s · $3', 18, -9, 'start']
+
+    // track = true: a point of the System One cluster; at beat 3 it flies to its place on the far scale.
+    function plot(g, ms, cost, name, note, color, dx, dy, anchor, note2, track) {
+      const far = !track;
+      const p = pos(ms, cost, far);
+      const px = p.x, py = p.y;
+      const pg = el('g', { class: track ? 's2-pt' : 's2-pt s2-llm' }, g);   // .s2-llm: an LLM point; it does not fly, and its label is not hidden
+      sCircle(pg, px, py, 9.5, color, 2.2, rng, color);
+      const lx = px + (dx || 0);
+      const ly = py + (dy || -18);
+      if (Math.hypot(dx || 0, dy || 0) > 34) {
+        el('line', { x1: px, y1: py, x2: lx, y2: ly - 5, stroke: color, 'stroke-width': '1', 'stroke-opacity': '0.45', 'stroke-dasharray': '2 3' }, pg);
+      }
+      sText(pg, lx, ly, name, color, 14.5, anchor || 'middle', 'hand-num');
+      if (note) sText(pg, lx, ly + 16, note, C.gray, 11.5, anchor || 'middle');
+      if (note2) sText(pg, lx, ly + 32, note2, C.dim, 11.5, anchor || 'middle');
+      if (track) {
+        const q = pos(ms, cost, true);
+        pts.push({ el: pg, dx: q.x - px, dy: q.y - py });
+      }
+    }
+
+    // Step 1: Proprietary Cloud APIs (Gold) — exact DataCamp numbers
+    const g1 = grp(svg, 1);
+    // RLCD is the training method of TypeSafe (its blog "Introducing System One Models and Jev")
+    plot(g1, 220, 0.042, 'TypeSafe Jev 1.14', '220 ms · $0.042 · RLCD', C.gold, 82, -34, 'start', 'RLCD = Reinforcement Learning for Calibrated Decisions', true);
+    plot(g1, 230, 0.042, 'Liquid d1-ultra', '230 ms · 92.6% When2Call', C.gold, 70, 26, 'start', null, true);
+    plot(g1, 460, 0.042, 'MS-Decision-1', '460 ms · $0.042', C.gold, -16, 32, 'middle', null, true);
+    plot(g1, 470, 0.050, 'SubQ Snap', '470 ms · 384K context', C.gold, -8, -36, 'middle', null, true);
+    plot(g1, 360, 0.150, 'Fastino GLiDE', '360 ms · $0.15 · adaptive', C.gold, 0, -34, 'middle', null, true);
+
+    // Step 2: Open-Weight On-Prem (Sage) — exact DataCamp numbers
+    const g2 = grp(svg, 2);
+    plot(g2, 63, 0.090, 'H2O-Lightning-31B', '63 ms · ~$0.09* · non-commercial', C.sage, 20, -28, 'start', null, true);
+    plot(g2, 114, 0.020, 'Elephant-1 (9B)', '114 ms · ~$0.02*', C.sage, -22, -36, 'middle', null, true);
+    // Perplexity: the label sits right above its point; towards the right it would cover the tie line of TypeSafe Jev
+    plot(g2, 144, 0.020, 'Perplexity Decider 1.2', '144 ms · $0.020 · 27B', C.sage, 0, -81, 'middle', null, true);
+    // Mammoth-1 carries no rank: the Jev Decision Index changes ranks constantly (arXiv 2611.00505 writes "third"
+    // on 25 Oct 2026; version 0.4.1 of 4 Dec 2026 ranks it 31 of 363 by main score, 8 of 363 by public score), so
+    // the "rank 1 of 208" of DataCamp is out of date.
+    plot(g2, 220, 0.050, 'Mammoth-1 (27B MIT)', '220 ms · ~$0.05*', C.sage, -20, -64, 'end', null, true);
+    plot(g2, 190, 0.100, 'D3 Turbo (27B)', '190 ms · $0.10 · vLLM', C.sage, 22, -26, 'start', null, true);
+
+    // ---- beat 3: the far scale ----
+    function dashRect(g, x, y, w2, h2, color) {
+      const seg = 14, pts2 = [];
+      const push = function (px, py) { pts2.push([(px + (rng() - 0.5) * 1.6).toFixed(1) + ' ' + (py + (rng() - 0.5) * 1.6).toFixed(1)]); };
+      for (let px = x; px <= x + w2; px += seg) push(px, y);
+      for (let py = y; py <= y + h2; py += seg) push(x + w2, py);
+      for (let px = x + w2; px >= x; px -= seg) push(px, y + h2);
+      for (let py = y + h2; py >= y; py -= seg) push(x, py);
+      el('path', {
+        d: 'M ' + pts2.join(' L '), fill: 'none', stroke: color, 'stroke-width': '2.2',
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '9 8'
+      }, g);
+    }
+    const g3 = grp(svg, 3, { class: 's2-wide' });
+    [2, 4, 6, 8, 10].forEach(function (sec) {
+      const gx = pos(sec * 1000, 0, true).x;
+      el('line', { x1: gx, y1: y0 - h, x2: gx, y2: y0, stroke: C.faint, 'stroke-dasharray': '4 5', 'stroke-opacity': '0.5' }, g3);
+      sText(g3, gx, y0 + 22, sec + ' s', C.gray, 12, 'middle', 'mono-lbl');
+    });
+    [1, 2, 3, 4].forEach(function (cost) {
+      const gy = pos(0, cost, true).y;
+      el('line', { x1: x0, y1: gy, x2: x0 + w, y2: gy, stroke: C.faint, 'stroke-dasharray': '4 5', 'stroke-opacity': '0.5' }, g3);
+      sText(g3, x0 - 12, gy + 4, '$' + cost, C.gray, 12, 'end', 'mono-lbl');
+    });
+    sText(g3, x0 + w + 22, y0 - 12, 'Latency (s) →', C.gray, 13, 'end');
+    sText(g3, x0 - 12, y0 - h - 20, 'Cost ($ / 1M input) ↑', C.gray, 13.5, 'start');
+
+    // the System One cluster: ten points have just flown into the corner (63–470 ms = 46 px on a 10 s scale;
+    // $0.02–0.15 = 11 px on a $4 scale). A dashed box hugs the cluster. Its caption sits between the $2 and the $1
+    // grid lines; a vertical tie line drops to the box and passes no LLM label.
+    dashRect(g3, x0 + 2, y0 - 26, 56, 26, C.gold);
+    sText(g3, x0 + 8, 246, 'System One · 10 models', C.gold, 14.5, 'start', 'hand-num');
+    sText(g3, x0 + 8, 262, '63–470 ms · $0.02–0.15', C.gray, 11.5, 'start');
+    el('line', { x1: x0 + 54, y1: 270, x2: x0 + 54, y2: y0 - 30, stroke: C.gold, 'stroke-width': '1', 'stroke-opacity': '0.45', 'stroke-dasharray': '2 3' }, g3);
+
+    // Ten LLMs on the scale + two LLMs beyond it, seven providers. The list price of the API (USD per 1M input
+    // tokens) and the time to first token with reasoning low or off (6 Dec 2026). The points are crowded, so a
+    // label is the name of the model only; [ms, $, name, dx, dy, anchor]. Two $8 models (GPT-6.2 Astra, Claude
+    // Fable 5.2) are not drawn, so that the vertical scale stops at $4.
+    const LLM = [
+      [790, 0.30, 'DeepSeek V4.1 Flash', 14, -15, 'start'],
+      [1290, 0.10, 'GPT-6 Luna', 14, -4, 'start'],
+      [2080, 1.32, 'DeepSeek V4 Pro', 14, 1, 'start'],
+      [2250, 2.00, 'GPT-6.2 Sol', 0, -20, 'middle'],
+      [3780, 0.15, 'Mistral Small 4', 0, -20, 'middle'],
+      [4840, 4.00, 'Claude Opus 5.5', 0, -20, 'middle'],
+      [5790, 1.50, 'Gemini 4 Hydrogen', 0, -20, 'middle'],
+      [6730, 1.40, 'GLM-5.3', 14, -5, 'start'],
+      [6930, 0.10, 'Claude Haiku 5.5', 14, -4, 'start'],
+      [9870, 4.00, 'Gemini 4 Carbon', 0, -20, 'end']
     ];
-    stage(svg, 3, function (s) {
-      dg(s, 3, function (G) {
-        grid(G, FAR, [5000, 10000, 15000], function (v) { return (v / 1000) + ' s'; }, [1, 2, 3, 4], money, 's');
-        LLMS.forEach(function (m) {
-          const x = px(FAR, m[0]), y = py(FAR, m[1]);
-          sg(G, function (k) {
-            sCircle(k, x, y, 9, C.sky, 2.4, rng, C.sky);
-            sText(k, x + m[4], y + m[5], m[2], C.sky, 14.5, m[6], 'hand-num');
-            sText(k, x + m[4], y + m[5] + 18, m[3], C.gray, 11.5, m[6], 'mono-lbl');
-          });
-        });
-      });
-    }, true);
-    // beat 2: the System One model. It is outside the two pictures because it stays on both scales;
-    // apply() below moves it from the middle of the near scale into the corner of the far one.
-    const W = px(NEAR, 500) - px(NEAR, 70);   // the length of its range on the near scale
-    let bar, capL, capR, lead, nearL, farL;
-    dg(svg, 2, function (G) {
-      bar = el('g', { 'class': 'ev-bar' }, G);
-      sg(bar, function (k) { el('rect', { x: 0, y: -5, width: r1(W), height: 10, rx: 5, fill: C.gold, 'fill-opacity': '0.45' }, k); });
-      capL = el('g', { 'class': 'ev-cap' }, G);
-      sg(capL, function (k) { sCircle(k, 0, 0, 5.5, C.gold, 2.2, rng, C.gold); });
-      capR = el('g', { 'class': 'ev-cap' }, G);
-      sg(capR, function (k) { sCircle(k, 0, 0, 5.5, C.gold, 2.2, rng, C.gold); });
-      lead = el('g', { 'class': 'ev-cap' }, G);
-      sg(lead, function (k) { dashed(k, 'M 0 -14 L 0 -40', C.gold, 1.5); });
-      nearL = el('g', { 'class': 'ev-label' }, G);
-      sg(nearL, function (k) { sText(k, 0, 0, 'Jev', C.gold, 19, 'middle', 'hand-num'); });
-      sg(nearL, function (k) { sText(k, 0, 52, '70–500 ms · $0.042 per 1M input tokens', C.chalk, 12.5, 'middle', 'mono-lbl'); });
-      farL = el('g', { 'class': 'ev-label' }, G);
-      sg(farL, function (k) { sText(k, 0, 0, 'Jev', C.gold, 17, 'start', 'hand-num'); });
-      sg(farL, function (k) { sText(k, 0, 18, '70–500 ms · $0.042', C.chalk, 12, 'start', 'mono-lbl'); });
+    LLM.forEach(function (m) {
+      plot(g3, m[0], m[1], m[2], null, C.sky, m[3], m[4], m[5], null, false);
     });
-    // beat 4: a guide at the slowest answer of Jev: everything to its right is slower
-    dg(svg, 4, function (G) {
-      sg(G, function (k) {
-        dashed(k, 'M ' + r1(px(FAR, 500)) + ' ' + Y0 + ' L ' + r1(px(FAR, 500)) + ' ' + Y1, C.dim, 1.6);
-        sText(k, px(FAR, 500) + 14, 150, 'slower than Jev at its slowest →', C.chalk, 14, 'start');
+
+    // Beyond the scale: two models slower than 10 s (at the low level) are drawn right of the axis arrow; the two
+    // chevrons say that the points lie further on; the label gives the measured number. [ms, $, label]
+    const OFF = [
+      [11000, 2.00, 'Grok 4.7 · 11.0 s'],
+      [18210, 3.00, 'Gemini 4 Neon · 18.2 s']
+    ];
+    OFF.forEach(function (m) {
+      const oy = pos(0, m[1], true).y;
+      const og = el('g', { class: 's2-pt s2-llm' }, g3);
+      sCircle(og, x0 + w + 32, oy, 9.5, C.sky, 2.2, rng, C.sky);
+      [x0 + w + 47, x0 + w + 54].forEach(function (cx) {
+        el('path', { d: 'M ' + cx + ' ' + (oy - 5) + ' L ' + (cx + 6) + ' ' + oy + ' L ' + cx + ' ' + (oy + 5), fill: 'none', stroke: C.sky, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, og);
       });
+      sText(og, x0 + w + 18, oy + 5, m[2], C.sky, 14.5, 'end', 'hand-num');
     });
-    const put = function (e, x, y, sx) { e.style.transform = 'translate(' + r1(x) + 'px, ' + r1(y) + 'px)' + (sx ? ' scale(' + sx.toFixed(4) + ', 1)' : ''); };
+
+    sText(g3, x0, 432, 'List API prices, 6 Dec 2026 · LLM latency = time to first token, reasoning low or off', C.dim, 11, 'start', 'mono-lbl');
+    sText(g3, x0, 449, 'Sources: the price lists of OpenAI, Anthropic, Google, DeepSeek, Mistral, xAI, Z.ai · Artificial Analysis', C.dim, 11, 'start', 'mono-lbl');
+    // 26 s = Mistral Small 4 (reasoning), 321 s = Claude Opus 5.5 (max)
+    sText(g3, 1000, 440, '→ reasoning at its maximum: 26–321 s', C.coral, 12.5, 'middle');
+
+    // ---- the bottom line changes with the beat: DATACAMP 2026 at beat 2, AGAINST LLMS at beat 3 ----
+    // 3.6× = DeepSeek V4.1 Flash 0.79 s / the 220 ms of Jev; 83× = Gemini 4 Neon 18.21 s / 220 ms.
+    // Input price: 2.4× = GPT-6 Luna, Claude Haiku 5.5 ($0.10) against Jev (4.2 cents); 95× = Claude Opus 5.5,
+    // Gemini 4 Carbon ($4), the two most expensive models drawn. Input price only: the LLMs also charge for
+    // output tokens and Jev does not (with 20 output tokens per 2,000 input tokens the ratio is 2.5× … 100×).
+    // The line of beat 2 sums up the open-weight group with exactly the points drawn: 63–220 ms, about $0.02–0.10.
+    // Mammoth-1 is no longer called "in the lead": its rank on the Jev Decision Index has changed (see the
+    // comment at the Mammoth-1 point).
+    const PUNCH = [
+      ['DATACAMP 2026', 'sage', '<b>Open-weight, on-prem:</b> 63–220 ms · ~$0.02–0.10 / 1M input tokens · *estimated prices; latency measured in different environments.'],
+      ['AGAINST LLMS', 'sky', 'With reasoning low or off, the LLMs are still <b>3.6–83× slower</b>; their <b>input price is 2.4×</b> (the cheapest LLM) <b>to 95×</b> (the flagships) higher.'],
+    ];
+    const pill = document.getElementById('s2Pill');
+    const line = document.getElementById('s2Text');
     function apply(step, instant) {
-      svg.classList.toggle('ev-instant', !!instant);
-      const sc = step >= 3 ? FAR : NEAR;
-      const y = py(sc, 0.042), xL = px(sc, 70), xR = px(sc, 500);
-      put(bar, xL, y, (xR - xL) / W);
-      put(capL, xL, y);
-      put(capR, xR, y);
-      put(lead, px(FAR, 500) + 12, py(FAR, 0.042));
-      put(farL, px(FAR, 500) + 22, py(FAR, 0.042) - 74);
-      if (step < 3) put(nearL, (xL + xR) / 2, y - 30);
-      nearL.style.opacity = step >= 3 ? 0 : 1;
-      farL.style.opacity = step >= 3 ? 1 : 0;
-      lead.style.opacity = step >= 3 ? 1 : 0;
-      void svg.getBoundingClientRect();
-      svg.classList.remove('ev-instant');
+      const wide = step >= 3;
+      svg.classList.toggle('s2-wide-on', wide);
+      svg.classList.toggle('s2-noanim', !!instant);
+      pts.forEach(function (p) {
+        p.el.style.transform = wide ? 'translate(' + p.dx.toFixed(1) + 'px, ' + p.dy.toFixed(1) + 'px)' : '';
+      });
+      if (!pill || !line) return;
+      const k = wide ? 1 : 0;
+      if (pill.textContent !== PUNCH[k][0]) {
+        pill.textContent = PUNCH[k][0];
+        pill.className = 'punch-pill ' + PUNCH[k][1];
+        line.innerHTML = PUNCH[k][2];
+        [pill, line].forEach(function (n) { n.classList.remove('cap-fade'); void n.offsetWidth; n.classList.add('cap-fade'); });
+      }
     }
     svg.__apply = apply;
   })();

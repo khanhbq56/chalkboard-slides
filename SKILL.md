@@ -15,7 +15,7 @@ compatibility: >-
   playwright; python -m playwright install chromium) or a browser tool of the agent.
 metadata:
   author: khanhbq56
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Chalkboard slides

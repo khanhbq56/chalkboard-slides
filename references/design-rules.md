@@ -58,9 +58,9 @@ the end before handing a deck over. `patterns.md` says how to build each kind of
   a press should add one idea, at most about eight parts, and take about a second to draw.
 - A flow that evolves is one drawing that transforms in place: each lane and each node keep their
   position across the beats, and every stage stays visible in every beat.
-- A flow seen through its stages over time (versions, generations) is the other kind of flow: one
-  stage is on screen at a time, the parts that the next stage keeps glide to their new place, and
-  nothing else moves (`references/patterns.md`, section 8).
+- A flow seen through its stages over time (versions, generations) is the other kind of flow: at
+  each beat the flow becomes the next stage, the parts that stay glide to their new place, and the
+  stage adds its own (`references/patterns.md`, section 8).
 - A `?` placeholder for the thing about to appear is optional. When the next slide is the explainer
   of that thing, name it on the slide before and let the next title ask the question.
 - A flow beat must not look tangled: few, clean exits from a fork; no line crossing another; no

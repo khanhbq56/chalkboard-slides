@@ -123,26 +123,39 @@ small to read: group the parts instead.
 
 ## 8. A flow that changes with its stages, a chart that changes scale — `examples/showcase/`
 
-**Use for:** one system seen through its stages over time (the parts that stay glide to their new
-place, and the next stage adds its own), and a comparison whose scale changes (one model on a
-scale of milliseconds, then a field of models on a scale of seconds). The sample deck does not show
-it; the showcase deck does, and `docs/media/demo.gif` is recorded from it.
+**Use for:** one system seen through its stages over time (the parts that stay move to their new
+place, and the next stage adds its own), and a comparison whose scale changes (a field of points
+on a scale of milliseconds and cents, then the same field on a scale of seconds and dollars). The
+sample deck does not show it; the showcase deck does, and `docs/media/demo.gif` is recorded from it.
 
-**Build:** the parts that stay are `dg()` groups as usual. Inside each one a `<g class="ev-move">`
-holds the icon and its name, and the hook of the slide places it: `svg.__apply = function (step,
-instant)` sets `style.transform = 'translate(x px, y px) scale(s)'` from a table with one
-`[x, y, scale]` per stage, and a transition on `transform` in `SLIDE STYLES` does the gliding. With
-`instant` the hook switches that transition off for one update (a class on the `<svg>`, removed
-after a forced style flush). A part that leaves again before the last stage (an arrow that no
-longer applies, a frame) carries no `data-step`: it is a plain group that the hook shows and hides
-with a class. A chart changes scale with the stage pattern: one picture per scale, and what sits on
-both scales outside the two pictures, moved by the same hook.
+**Build:** both slides keep their state in a table and run it from the hook of the engine,
+`svg.__apply = function (step, instant)`.
 
-**Rules:** a part is new in one stage and old in the next, and says so by its colour (chalk, then
-gray), never by opacity: at rest every text is fully opaque or fully invisible, or the walk reports
-it. An arrow between two gliding parts is redrawn on every frame from the transforms the browser
-shows, and that redrawing starts again at every beat. Four beats fit a slide only when each one is
-a whole stage; look at every beat for a text that overlaps where a part has just arrived.
+- A flow that transforms itself (slide 01): every node is a `<g>` drawn once with the library, with
+  its name below it, and a table gives each node its `[x, y, scale]` for every beat. The hook
+  starts a tween of about 0.7 s over a list of `from → to` per node: a node that stays glides to
+  its new place, a node new at this stage grows in from 0.55 of its scale with a small overshoot,
+  and a node that leaves fades out. The tween reads its progress from an `Animation` (`svg.animate({
+  opacity: [1, 1] }, { duration })`) on its own `requestAnimationFrame` loop, so that `finish()`
+  (the walk, print) and `pause()` / `currentTime` (a recorder) carry the tween along with the
+  strokes. Every arrow is a `<g>` with two strokes and two head strokes, redrawn on every frame
+  from the current places of the two nodes it joins; a name beside an arrow is placed from the
+  middle of the line. Colour says what is new: a node added at this stage is chalk, an earlier one
+  gray, the LLM sky, the query amber, the answer sage at every beat. A diagram that belongs to one
+  beat only (the overlay of beat 3, the tray of tools of beat 4) is a group the hook shows and
+  hides with a class; the tray of the last beat is a `[data-step]` group, so that the engine
+  counts the last beat.
+- A chart that changes scale (slide 02): the axes are drawn once; each scale is its own
+  `grp(svg, N)` with its grid, its ticks and its axis names; the points of the near scale are moved
+  by the hook and fly to their far-scale place through a CSS transition on `transform`; the grid
+  and the names of the near scale fade through a class on the `<svg>`; the LLM points sit in the
+  group of the last beat. The bottom line changes with the beat: the hook swaps the pill and the
+  text of the punch line, and a CSS animation brings them in again.
+
+**Rules:** at rest every text is fully opaque or fully invisible, and every `[data-step]` group
+that is shown is fully shown, or the walk reports it. Everything a picture draws must be complete
+when the animations finish: check every beat after `finish()`, and look at frames in between, where
+two scales cross-fade. Four beats fit a slide only when each one is a whole stage.
 
 ## Variants the sample does not show
 
