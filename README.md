@@ -116,7 +116,8 @@ when it is read.
 - Two or three presses per slide, and a press adds one idea. Objects appear where they end up;
   arrows and labels come after.
 - A flow that gains a part transforms in place: nothing moves once it is placed. A flow seen
-  through its stages glides, one stage on screen at a time.
+  through its stages glides: the parts that stay move to their new place and the stage adds its
+  own.
 - One colour means one thing in the whole deck: gold is what the talk introduces, sage is the
   result, coral is a risk, amber is the input.
 - A diagram is technically correct, with the standard names of its field.

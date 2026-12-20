@@ -1,8 +1,9 @@
 # Slide patterns
 
-Every pattern names the sample slide of `assets/template.html` that shows it. To build a slide, copy
-that slide's `<section>` and its JS block, then change the content; delete the sample slides you do
-not use (both the `<section>` and the JS block) and renumber what is left.
+Every pattern names the deck that shows it: a sample slide of `assets/template.html`, or
+`examples/showcase/` for section 8. To build a slide, copy the `<section>` and the JS block of the
+slide that shows it, then change the content; delete the sample slides you do not use (both the
+`<section>` and the JS block) and renumber what is left.
 `references/design-rules.md` says what may go on a slide; this file says how to build it.
 
 A deck of this style usually has two to three presses per slide. A slide whose picture is simple
@@ -145,12 +146,13 @@ sample deck does not show it; the showcase deck does, and `docs/media/demo.gif` 
   beat only (the overlay of beat 3, the tray of tools of beat 4) is a group the hook shows and
   hides with a class; the tray of the last beat is a `[data-step]` group, so that the engine
   counts the last beat.
-- A chart that changes scale (slide 02): the axes are drawn once; each scale is its own
-  `grp(svg, N)` with its grid, its ticks and its axis names; the points of the near scale are moved
-  by the hook and fly to their far-scale place through a CSS transition on `transform`; the grid
-  and the names of the near scale fade through a class on the `<svg>`; the LLM points sit in the
-  group of the last beat. The bottom line changes with the beat: the hook swaps the pill and the
-  text of the punch line, and a CSS animation brings them in again.
+- A chart that changes scale (slide 02): the axes are drawn once. The near scale is a plain
+  group with its grid, its ticks and its axis names: the ten points of the System One cluster sit
+  in the `[data-step]` groups of the beats they arrive at, the hook moves them to their far-scale
+  place with a CSS transition on `transform`, and a class on the `<svg>` fades the near grid and
+  their names out. The far scale — its grid, its ticks, the LLM points and the footnotes — is one
+  `grp(svg, 3)`, shown on the last beat. The bottom line changes with the beat: the hook swaps the
+  pill and the text of the punch line, and a CSS animation brings them in again.
 
 **Rules:** at rest every text is fully opaque or fully invisible, and every `[data-step]` group
 that is shown is fully shown, or the walk reports it. Everything a picture draws must be complete

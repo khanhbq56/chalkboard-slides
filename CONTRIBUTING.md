@@ -40,7 +40,7 @@ Look at a picture of every beat you changed: `walk_headless.py --shots shots/` w
 |---|---|---|
 | `SKILL.md` | The workflow, and pointers to everything else | Under 500 lines; no rule is written here and in a reference file both |
 | `references/design-rules.md` | Every design rule | Each rule says what it prevents |
-| `references/patterns.md` | How to build each kind of slide | Each pattern names its sample slide |
+| `references/patterns.md` | How to build each kind of slide | Each pattern names a deck that shows it |
 | `references/library.md`, `references/testing.md` | The drawing library; the checks | Kept in step with the template and the scripts |
 | `assets/template.html` | The sample deck: styles, drawing library, engine, seven slides | The blocks `CORE STYLES`, `DECK LIB` and `ENGINE` change only with a reason in the commit |
 | `scripts/` | The checks | Each script explains itself at its top and fails with a message that says what to do |
